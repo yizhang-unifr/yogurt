@@ -75,6 +75,7 @@ import { setGenericTitles } from './titles'
 import { installAppMenu } from './appMenu'
 import { backendOrder, engineShim, SHIM, UtilityEngine } from './engine'
 import { externalLlmSetting, modelForPhase, releasesSpeechBeforeLoad, RemoteEngine } from './remoteEngine'
+import { hookExternalLlm, type LastLlmError } from './externalLlmIpc'
 import { createNotesModel } from './notes/model'
 import { FakeEngine } from './notes/fake'
 import { hookNotes } from './notes'
@@ -662,6 +663,14 @@ app.whenReady().then(() => {
   }) : null
   if (calendarLinks) setCalendarLinkSource(calendarLinks, { alongside: !caps.calendarLink })
   const usedGranola = isFake() ? process.env.YOGURT_FAKE_GRANOLA === '1' : granolaUsed()
+  // never mid-meeting: quitting would end the recording
+  const relaunchApp = (): boolean => {
+    if (activeMeeting()) return false
+    if (isFake()) { relaunched++; return true }
+    stripAppImageEnv()
+    app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit()
+    return true
+  }
   const preferences = hookPreferences({
     detectionChanged: on => detectionChanged(on),
     usedGranola,
@@ -676,14 +685,7 @@ app.whenReady().then(() => {
     setDockVisible: (on) => setDockVisible(on, win),
     loginOn: (saved) => (isFake() ? !!saved : loginItemOn(saved)),
     macName,
-    // never mid-meeting: quitting would end the recording
-    relaunch: () => {
-      if (activeMeeting()) return false
-      if (isFake()) { relaunched++; return true }
-      stripAppImageEnv()
-      app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit()
-      return true
-    },
+    relaunch: relaunchApp,
     slowStartMs: isFake() ? Number(process.env.YOGURT_FAKE_BOOT_MS ?? 0) : 0,
     onSpoken: () => { spokenChanged(); if (wantsWhisper()) setup.wantWhisper() },
   })
@@ -814,7 +816,11 @@ app.whenReady().then(() => {
     ...(saved.notesGpuLayers ? { gpuLayers: saved.notesGpuLayers } : {}), onGpuLayers: (l) => updateSettings(settingsFile, { notesGpuLayers: l }),
   })
   // embeddings for search stay on the local engine either way
-  const engine = external ? new RemoteEngine({ baseUrl: external.baseUrl, apiKey: external.apiKey, local: localEngine, contextSize: external.contextSize }) : localEngine
+  // the last failure of the external model, for Settings (cleared by the next reply)
+  let lastLlmError: LastLlmError = null
+  const engine = external ? new RemoteEngine({ baseUrl: external.baseUrl, apiKey: external.apiKey, local: localEngine, contextSize: external.contextSize,
+    report: (r) => { lastLlmError = r.ok ? null : { kind: r.kind, at: Date.now() } } }) : localEngine
+  hookExternalLlm({ file: settingsFile, env: process.env, inUse: external, lastError: () => lastLlmError, relaunch: relaunchApp })
   if (localEngine instanceof UtilityEngine) probeGpu = () => localEngine.probe().then((g) => {
     console.info('NOTES', `graphics: ${g.gpuType || 'none'}${g.gpuNames.length ? ` (${g.gpuNames.join(', ')})` : ''}, ${g.vramTotalGB.toFixed(1)} GB`)
     return g

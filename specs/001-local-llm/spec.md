@@ -16,7 +16,7 @@ Yogurt 默认用 node-llama-cpp 在进程内跑一个 GGUF 模型。我们改为
 ## 范围
 
 - 新增 `openaiEngine`，实现 `Engine` 的 `load / unload / count / chat / preload`
-- 设置（`settings.json` 的 `externalLlm`）：开关、base URL、key、实时阶段模型、会后阶段模型、上下文长度。key 也可以用环境变量 `YOGURT_LLM_API_KEY` 提供。都只存在本机；测试只用假 key。改设置后重启 Yogurt 生效
+- 设置界面（LLM-16 至 LLM-20），保存在 `settings.json` 的 `externalLlm`：开关、base URL、key、实时阶段模型、会后阶段模型、上下文长度。key 也可以用环境变量 `YOGURT_LLM_API_KEY` 提供。都只存在本机；测试只用假 key。改设置后重启 Yogurt 生效
 - 内存与调度：保证 Flash 不和会议中的转写同时驻留
 
 ## 非范围
@@ -51,6 +51,14 @@ Yogurt 默认用 node-llama-cpp 在进程内跑一个 GGUF 模型。我们改为
 - **LLM-12** 实时阶段（录音期间：问答等）和会后阶段（摘要、标题、问答）的模型分别配置；会后模型未设置时用实时模型。代码里不写死任何模型名。
 - **LLM-13** Given 外部 LLM 已开启，When 切换到另一个模型（例如从实时模型换到会后模型）前，Then 先释放空闲的语音服务器（`releaseIdleSpeech`；仍在转写时它什么都不做）。摘要排在转写之后由现有队列保证。
 - **LLM-15** base URL 只接受本机回环地址（`127.0.0.1`、`localhost`、`::1`）。其他地址不启用外部 LLM，并在日志里说明原因：会议内容不离开这台电脑。`remoteEngine.ts` 登记在网络访问白名单里（`catalog.test.ts`）。
+### 设置界面（Settings → Recording & notes）
+
+- **LLM-16** 有一个"Local AI server"区块：开关、服务器地址、API key（密码框）、录音期间的模型、会后的模型（下拉框，选项来自服务器的模型列表；会后模型可选"和录音期间相同"）、"Test connection"按钮、"Save"按钮。界面上的所有文字在每种界面语言里都有翻译。
+- **LLM-17** 点"Test connection"后，主进程向 `{地址}/models` 请求模型列表，界面显示结果：已连接（并填充两个下拉框）、连不上、key 被拒、服务器出错、不是本机地址。没有输入新 key 时用已保存的 key 测试。
+- **LLM-18** key 永远不传给界面：界面只知道"已保存了一个 key"或"key 来自环境变量 `YOGURT_LLM_API_KEY`"。保存时 key 输入框为空表示保留原来的 key；"Remove"清除已保存的 key。
+- **LLM-19** 保存时由主进程校验（不信任界面）：地址必须是本机回环地址，开启时必须选了录音期间的模型；不合格时不写入，界面显示原因。保存的设置和正在使用的不同时，界面提示需要重启，并提供"Restart Yogurt"按钮；正在录音时不能重启，界面说明原因。
+- **LLM-20** 区块里显示最近一次外部 LLM 请求失败的原因和时间（例如"连不上服务器"），之后有一次成功的请求就清除。
+
 - **LLM-14（压力测试，`app/eval/`）** 用 fake capture 回放 60 分钟会议：每 5 秒记录 `memory_pressure` 和 swap。通过条件：swap 不持续增长，且没有出现 `live-paused`。
 
 ## 已定
@@ -60,5 +68,4 @@ Yogurt 默认用 node-llama-cpp 在进程内跑一个 GGUF 模型。我们改为
 ## 开放问题
 
 1. 会后摘要最终用 27B 还是 Flash？用同一批会议对比摘要质量和耗时后再定。
-2. 设置界面（目前手动编辑 `settings.json`），以及 LLM-06 的界面提示。
-3. 会议中有别的程序通过 10310 请求 Flash 时怎么办？Yogurt 管不了。先在 README 里说明，不做技术处理。
+2. 会议中有别的程序通过 10310 请求 Flash 时怎么办？Yogurt 管不了。先在 README 里说明，不做技术处理。

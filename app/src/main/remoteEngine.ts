@@ -1,5 +1,6 @@
 import { streamCleaner } from '../engine/control'
 import type { EngineMessage } from '../shared/engine-protocol'
+import type { RemoteLlmErrorKind } from '../shared/externalLlm'
 import type { ChatRequest, Engine } from './engine'
 
 /**
@@ -42,7 +43,7 @@ export const modelForPhase = (x: ExternalLlm, recording: boolean): string => (re
 /** idle whisper and parakeet servers go before a model is (re)loaded: always with an external model (LLM-13), else on a small Mac */
 export const releasesSpeechBeforeLoad = (external: boolean, smallMacReleases: boolean): boolean => external || smallMacReleases
 
-export type RemoteLlmErrorKind = 'unreachable' | 'unauthorized' | 'server' | 'model-missing' | 'timeout'
+export type { RemoteLlmErrorKind }
 export class RemoteLlmError extends Error {
   name = 'RemoteLlmError'
   constructor(public kind: RemoteLlmErrorKind, detail: string) { super(`external LLM: ${kind} (${detail})`) }
@@ -57,6 +58,18 @@ const fail = (kind: RemoteLlmErrorKind, detail: string): RemoteLlmError => {
 const kindOf = (status: number): RemoteLlmErrorKind => (status === 401 || status === 403 ? 'unauthorized' : 'server')
 const aborted = () => new DOMException('The notes job was stopped', 'AbortError')
 
+const auth = (key: string): Record<string, string> => (key ? { authorization: `Bearer ${key}` } : {})
+
+/** the models the server offers; a RemoteLlmError when it can't say */
+export async function listModels(baseUrl: string, apiKey: string, fetchFn: typeof fetch = fetch): Promise<string[]> {
+  let res: Response
+  try { res = await fetchFn(`${baseUrl.replace(/\/+$/, '')}/models`, { headers: auth(apiKey), signal: AbortSignal.timeout(15_000) }) }
+  catch (e) { throw fail('unreachable', (e as Error).name) }
+  if (!res.ok) throw fail(kindOf(res.status), `HTTP ${res.status} listing models`)
+  const data = ((await res.json().catch(() => ({}))) as { data?: Array<{ id?: unknown }> }).data
+  return (Array.isArray(data) ? data : []).map((m) => m.id).filter((id): id is string => typeof id === 'string')
+}
+
 export class RemoteEngine implements Engine {
   readonly limits: { firstTokenMs: number; idleMs: number }
   private model: string | undefined
@@ -67,23 +80,21 @@ export class RemoteEngine implements Engine {
     firstTokenMs?: number
     /** how long a reply may stall after that */
     idleMs?: number
-    fetch?: typeof fetch }) {
+    fetch?: typeof fetch
+    /** each reply's outcome (a stopped job is neither): the last failure shows in Settings (LLM-20) */
+    report?: (r: { ok: true } | { ok: false; kind: RemoteLlmErrorKind }) => void }) {
     this.limits = { firstTokenMs: o.firstTokenMs ?? 180_000, idleMs: o.idleMs ?? 60_000 }
     this.contextSize = o.contextSize ?? DEFAULT_REMOTE_CONTEXT
   }
 
   private get fetch() { return this.o.fetch ?? fetch }
   private headers(json = false): Record<string, string> {
-    return { ...(this.o.apiKey ? { authorization: `Bearer ${this.o.apiKey}` } : {}), ...(json ? { 'content-type': 'application/json' } : {}) }
+    return { ...auth(this.o.apiKey), ...(json ? { 'content-type': 'application/json' } : {}) }
   }
 
   /** checks the server offers this model; the server loads it itself on the first request. The context is the configured one. */
   async load(model: string, _contextSize?: number, _minContext?: number): Promise<{ contextSize: number }> {
-    let res: Response
-    try { res = await this.fetch(`${this.o.baseUrl}/models`, { headers: this.headers(), signal: AbortSignal.timeout(15_000) }) }
-    catch (e) { throw fail('unreachable', (e as Error).name) }
-    if (!res.ok) throw fail(kindOf(res.status), `HTTP ${res.status} listing models`)
-    const ids = (((await res.json().catch(() => ({}))) as { data?: Array<{ id?: string }> }).data ?? []).map((m) => m.id)
+    const ids = await listModels(this.o.baseUrl, this.o.apiKey, this.fetch)
     if (!ids.includes(model)) throw fail('model-missing', `the server does not offer ${model}`)
     this.model = model
     return { contextSize: this.contextSize }
@@ -98,6 +109,17 @@ export class RemoteEngine implements Engine {
   async preload(_messages: EngineMessage[]): Promise<number> { return 0 }
 
   async chat(req: ChatRequest, onToken: (text: string) => void, signal?: AbortSignal): Promise<string> {
+    try {
+      const text = await this.reply(req, onToken, signal)
+      this.o.report?.({ ok: true })
+      return text
+    } catch (e) {
+      if (e instanceof RemoteLlmError) this.o.report?.({ ok: false, kind: e.kind })
+      throw e
+    }
+  }
+
+  private async reply(req: ChatRequest, onToken: (text: string) => void, signal?: AbortSignal): Promise<string> {
     if (!this.model) throw new Error('No notes model loaded')
     if (signal?.aborted) throw aborted()
     const ctl = new AbortController()

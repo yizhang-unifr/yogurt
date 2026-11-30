@@ -1,0 +1,58 @@
+import { _electron as electron, expect, test } from '@playwright/test'
+import { mkdtempSync, readFileSync } from 'node:fs'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+// specs/001-local-llm, LLM-16 to LLM-19: Settings → Local AI server against a stand-in server on this computer.
+// The key is made up; the window never gets it back.
+test('turns on a local AI server: test, pick models, save, restart', async ({}, info) => {
+  const seenAuth: string[] = []
+  const server = createServer((req, res) => {
+    seenAuth.push(String(req.headers.authorization))
+    res.setHeader('content-type', 'application/json')
+    res.end(JSON.stringify({ data: [{ id: 'fast-model' }, { id: 'large-model' }] }))
+  })
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r))
+  const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}/v1`
+  const root = mkdtempSync(join(tmpdir(), 'yogurt-external-llm-'))
+  const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: root } })
+  try {
+    const page = await app.firstWindow()
+    await expect(page.getByTestId('home')).toBeVisible()
+    await page.evaluate(() => window.yogurt.nav.go('/settings/recording'))
+    const section = page.getByTestId('external-llm')
+    await section.scrollIntoViewIfNeeded()
+    await expect(page.getByTestId('external-llm-url')).toHaveCount(0)
+
+    await page.getByTestId('external-llm-toggle').click()
+    await page.getByTestId('external-llm-url').fill(base)
+    await page.getByTestId('external-llm-key').fill('e2e-key')
+    await page.getByTestId('external-llm-test').click()
+    await expect(page.getByTestId('external-llm-test-result')).toHaveText('Connected')
+    expect(seenAuth.at(-1)).toBe('Bearer e2e-key')
+
+    await page.getByTestId('external-llm-live').selectOption('fast-model')
+    await page.getByTestId('external-llm-after').selectOption('large-model')
+    await section.screenshot({ path: info.outputPath('external-llm-filled.png') })
+    await page.getByTestId('external-llm-save').click()
+
+    await expect(page.getByTestId('external-llm-restart')).toBeVisible()
+    await expect(page.getByText('A key is saved. Type a new one to replace it.')).toBeVisible()
+    await expect(page.getByTestId('external-llm-key')).toHaveValue('')
+    await section.screenshot({ path: info.outputPath('external-llm-saved.png') })
+    const saved = JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).externalLlm
+    expect(saved).toEqual({ enabled: true, baseUrl: base, apiKey: 'e2e-key', liveModel: 'fast-model', afterModel: 'large-model' })
+    expect(JSON.stringify(await page.evaluate(() => window.yogurt.externalLlm.get()))).not.toContain('e2e-key')
+
+    // a server on another computer is refused, and nothing is written
+    await page.getByTestId('external-llm-url').fill('http://192.168.1.20:8080/v1')
+    await page.getByTestId('external-llm-save').click()
+    await expect(page.getByTestId('external-llm-problem')).toHaveText('Only a server on this computer can be used.')
+    expect(JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).externalLlm.baseUrl).toBe(base)
+  } finally {
+    await app.close()
+    server.close()
+  }
+})

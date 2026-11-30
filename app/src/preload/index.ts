@@ -274,6 +274,12 @@ const api: YogurtApi = {
     importCsv: text => ipcRenderer.invoke('granola:csv', text),
     onChange: cb => { ipcRenderer.on('granola:changed', cb); return () => { ipcRenderer.off('granola:changed', cb) } },
   },
+  externalLlm: {
+    get: () => ipcRenderer.invoke('external-llm:get'),
+    test: (input) => ipcRenderer.invoke('external-llm:test', input),
+    save: (input) => ipcRenderer.invoke('external-llm:save', input),
+    restart: () => ipcRenderer.invoke('external-llm:restart'),
+  },
   backup: {
     status: () => ipcRenderer.invoke('backup:status'),
     export: () => ipcRenderer.invoke('backup:export'),

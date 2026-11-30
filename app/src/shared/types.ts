@@ -8,6 +8,7 @@ import type { WidgetLayout, WidgetSurface } from './widgetMorph'
 import type { ContextChip, ContextTarget } from './askContext'
 import type { FolderAppearance } from './folderAppearance'
 import type { LiveWord } from './liveWords'
+import type { ExternalLlmInput, ExternalLlmSave, ExternalLlmTest, ExternalLlmView } from './externalLlm'
 import type { Meeting, MeetingCard as StoredMeetingCard, Person, Segment, SnippetPart, Folder } from '../main/store'
 import type { CalEvent, CalendarSource, CalendarStatus } from '../main/calendar'
 /** a connected calendar link, as the window sees it: never its address */
@@ -221,6 +222,14 @@ export type YogurtApi = {
     importApi(): Promise<void>
     importCsv(text: string): Promise<void>
     onChange(cb: () => void): () => void
+  }
+  /** Settings → Local AI server (externalLlm.ts): the key goes in, never out */
+  externalLlm: {
+    get(): Promise<ExternalLlmView>
+    test(input: { baseUrl: string; key?: string }): Promise<ExternalLlmTest>
+    save(input: ExternalLlmInput): Promise<ExternalLlmSave>
+    /** false while a meeting records */
+    restart(): Promise<boolean>
   }
   backup: {
     /** import waits while a meeting records */

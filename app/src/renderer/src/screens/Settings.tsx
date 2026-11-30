@@ -6,6 +6,7 @@ import { AboutYogurt } from '../components/AboutYogurt'
 import { retryToast, toasts } from '../components/TrashToast'
 import { LoadingContent } from '../components/LoadingContent'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { ExternalLlm } from '../components/ExternalLlm'
 import { ChevronRight, Check, ChevronDown, Copy, Download, FileText, Folder, Lock, Upload } from '../components/Icons'
 import type { AppVisibility, AutoExportState, McpStatus, PermissionKind, PermissionStatus, SetupState, Theme, UpdateStatus } from '../../../shared/types'
 import { notesDownloadText, notesUpgradeSize } from '../notesSetup'
@@ -338,6 +339,7 @@ export function Settings({ revision = 0, indexing = false, focus, shortcuts }: {
             </div>
             <NotesModel reveal={focus === 'notes-model'} />
           </div>
+          <ExternalLlm />
         </>)}
         {page('notifications', () => <>
           <div className="settings-group"><LoadingContent pending={!prefs} testId="settings-loading">
