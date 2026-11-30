@@ -5,6 +5,7 @@ import { basename, join } from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import { toMarkdownFile } from '../shared/exportNotes'
 import { t } from '../shared/i18n'
+import { obsidianFrontMatter } from './obsidian'
 import type { Meeting, Notes, Segment, Store } from './store'
 
 /**
@@ -22,7 +23,8 @@ const TITLE_CHARS = 100
 export function exportStem(title: string, startedAt: number): string {
   const d = new Date(startedAt)
   const when = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}${pad(d.getMinutes())}`
-  const clean = title.normalize('NFC').replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
+  // # ^ [ ] | also break an Obsidian [[link]] to the file (specs/003-obsidian-export)
+  const clean = title.normalize('NFC').replace(/[\\/:*?"<>|#^[\]\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim()
   let short = Array.from(clean).slice(0, TITLE_CHARS)
   while (short.length && Buffer.byteLength(`${when} ${short.join('')}`) > STEM_BYTES) short.pop()
   // Windows drops trailing dots and spaces, which would make two names one
@@ -48,12 +50,19 @@ export function idInFile(head: string): string | null {
   return /^---\r?\nyogurt-id: ([\w-]+)\r?\n/.exec(head)?.[1] ?? null
 }
 
-/** Export Markdown's file, with the meeting's id up front (Obsidian shows it as a property) and the person's own notes under the summary */
-export function exportMarkdown(m: Meeting, notes: Notes, segments: Segment[], credit: boolean): string {
+/**
+ * The file for an Obsidian vault: its properties up front (yogurt-id first), then the summary, the person's own notes
+ * and the whole transcript. Never the Recorded with Yogurt credit (specs/003-obsidian-export).
+ */
+export function exportMarkdown(m: Meeting, notes: Notes, segments: Segment[], o: { folders?: string[]; tags?: string[] } = {}): string {
   const summary = notes.enhanced != null
-  const body = toMarkdownFile(m, summary ? notes.enhanced! : notes.mine, segments, credit, summary ? notes.mine : '')
-  return `---\nyogurt-id: ${m.id}\n---\n\n${body}`
+  const body = toMarkdownFile(m, summary ? notes.enhanced! : notes.mine, segments, false, summary ? notes.mine : '')
+  return `${obsidianFrontMatter(m, segments, o)}\n${body}`
 }
+
+/** the names of the Yogurt folders a meeting is in */
+export const folderNames = (db: DatabaseSync, id: string): string[] =>
+  db.prepare('SELECT f.name FROM folders f JOIN folder_meetings fm ON fm.folder_id = f.id WHERE fm.meeting_id = ? ORDER BY f.name COLLATE NOCASE, f.created_at').all(id).map((r) => String(r.name))
 
 /** Write once a meeting has been quiet for quietMs, but at least every maxMs while it keeps changing */
 export class Debounce {
@@ -83,7 +92,6 @@ export function createAutoExporter(d: {
   indexFile: string
   /** the chosen folder while turned on */
   folder: () => string | undefined
-  credit: () => boolean
   /** its notes are being written: wait for them */
   busy: (id: string) => boolean
   now?: () => number
@@ -139,7 +147,7 @@ export function createAutoExporter(d: {
     if (m.state === 'recording' || d.busy(id)) { waiting.add(id); return false }
     waiting.delete(id)
     if (!(await stat(folder)).isDirectory()) throw new Error('not a folder')
-    const text = exportMarkdown(m, d.store.notes(id), d.store.segments(id), d.credit())
+    const text = exportMarkdown(m, d.store.notes(id), d.store.segments(id), { folders: folderNames(d.store.db, id) })
     const hash = createHash('sha256').update(text).digest('hex')
     const stem = exportStem(m.title, m.startedAt)
     const was = index.files[id]

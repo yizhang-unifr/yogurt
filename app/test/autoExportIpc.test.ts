@@ -24,7 +24,7 @@ beforeEach(() => {
   handlers.clear(); delete picked.path
   const store = openStore(':memory:')
   store.createMeeting({ title: 'Earlier', startedAt: Date.now(), endedAt: Date.now(), eventId: null, app: null, attendees: [], state: 'done' })
-  hook = hookAutoExport({ settingsFile: join(root, 'settings.json'), indexFile: join(root, 'auto-export.json'), store, window: () => undefined, credit: () => false, busy: () => false, everyMs: 60_000 })
+  hook = hookAutoExport({ settingsFile: join(root, 'settings.json'), indexFile: join(root, 'auto-export.json'), store, window: () => undefined, busy: () => false, everyMs: 60_000 })
 })
 afterEach(() => { hook.stop(); rmSync(root, { recursive: true, force: true }) })
 
