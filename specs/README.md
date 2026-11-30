@@ -26,10 +26,12 @@
 
 上游更新很频繁。定制代码尽量放在新文件里，通过设置开关接入，原文件只做最小改动。
 
+上游不允许仓库里有规划文档（`app/test/noPlanDocs.test.ts`）。本 fork 只豁免顶层 `specs/`；如果给上游提 PR，PR 里不能带 `specs/` 和这个豁免。
+
 ## 需求列表
 
 | 编号 | 需求 | 状态 |
 |---|---|---|
-| [001](001-local-llm/spec.md) | 本地 LLM（:10310） | draft |
+| [001](001-local-llm/spec.md) | 本地 LLM（:10310） | approved |
 | [002](002-accented-english/spec.md) | 口音英语转写 | draft |
 | [003](003-obsidian-export/spec.md) | Obsidian Markdown 导出 | approved |
