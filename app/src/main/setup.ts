@@ -42,6 +42,8 @@ export type SetupDeps = {
   speed?: SpeedDeps
   /** Parakeet for the languages it covers (asr/parakeet.ts); left out: whisper only, as before it existed */
   parakeet?: ParakeetDeps
+  /** notes come from a server on this computer (remoteEngine.ts): no bundled notes model is downloaded (specs/001-local-llm, LLM-21) */
+  externalNotes?: boolean
 }
 
 export type ParakeetDeps = {
@@ -321,7 +323,9 @@ export class SetupController {
       // whisper-server is built into the app (catalog.whisperServer.bundled), so only the speech model is downloaded for it.
       const starterItem = llmItem(dirs.llm, starter)
       this.firstItem = starterItem
-      this.backgroundItem = later && llmItem(dirs.llm, later)
+      const ext = !!this.deps.externalNotes
+      if (ext) console.info('NOTES', 'an external LLM writes the notes: no notes model is downloaded')
+      this.backgroundItem = ext ? undefined : later && llmItem(dirs.llm, later)
       const bigger = this.backgroundItem
       const hasUpgrade = !!bigger && isVerified(bigger.dir, bigger.fileName, this.sha(bigger))
       const skipped = this.deps.upgradePreference?.load() ?? false
@@ -351,7 +355,7 @@ export class SetupController {
       const waitFor: Item[] = pkFirst ? [pk.item, pk.lid] : [macHas ?? asrItem(speed ? keep ?? candidates[0] : asr.model), ...(keepMulti ? [asrItem(keepMulti)] : [])]
       const total = waitFor.reduce((n, i) => n + i.bytes, 0)
       // room for the first notes model too, so it never runs out of disk after ready
-      await this.checkDisk([...waitFor, ...(hasUpgrade ? [] : [starterItem]), embedItem])
+      await this.checkDisk([...waitFor, ...(hasUpgrade || ext ? [] : [starterItem]), embedItem])
 
       let done = 0
       const report = (item: Item, fraction: number) => this.set({ phase: 'downloading', fraction: Math.min(1, (done + item.bytes * fraction) / total) })
@@ -446,7 +450,8 @@ export class SetupController {
         if (isVerified(starterItem.dir, starterItem.fileName, this.sha(starterItem))) this.paths.llm = join(starterItem.dir, starterItem.fileName)
       }
       this.set({ phase: 'ready', fraction: 1, notesUpgradeBytes: bigger?.bytes, notesUpgradeSkipped: skipped, notesUpgradeInstalled: hasUpgrade })
-      this.startNotes(starterItem, embedItem)
+      if (ext) this.startExternal(embedItem)
+      else this.startNotes(starterItem, embedItem)
       if (pk) this.startSpeech({ pk, existing, speed, key, pkRtf, whisperTimed, candidates, asrItem, hw, big: asrItem(asr.model) })
     } catch (err) {
       console.error('setup failed', err)
@@ -545,6 +550,12 @@ export class SetupController {
     }
     this.speech = arrive().catch((err) => console.warn('ASR', 'Parakeet did not download yet; whisper keeps reading every language, and it is tried again at the next start', err))
     if (pk.deps.wantsWhisper()) this.wantWhisper()
+  }
+
+  /** An external LLM writes the notes: they may start at once; only the embedding model downloads (LLM-22) */
+  private startExternal(embed: Item) {
+    for (const l of this.notesListeners) { try { l() } catch (e) { console.error('notes model listener failed', e) } }
+    this.background = this.startEmbedding(embed)
   }
 
   /**

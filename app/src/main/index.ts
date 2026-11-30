@@ -234,6 +234,8 @@ function createSetup(): SetupController {
   console.info(`MODELS dir=${modelsDir}`)
   return new SetupController({
     modelsDir,
+    // notes from a server on this computer: no bundled notes model is downloaded (specs/001-local-llm, LLM-21)
+    externalNotes: !isFake() && !!externalLlmSetting(loadSettings(join(userDataDir(), 'settings.json')), process.env),
     upgradePreference: {
       load: () => loadSettings(join(userDataDir(), 'settings.json')).notesUpgradeSkipped === true,
       save: (skipped) => { updateSettings(join(userDataDir(), 'settings.json'), { notesUpgradeSkipped: skipped }) },
