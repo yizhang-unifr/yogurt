@@ -1,6 +1,6 @@
 # 001 本地 LLM（:10310）
 
-状态：draft
+状态：approved
 
 ## 背景
 
@@ -16,7 +16,7 @@ Yogurt 默认用 node-llama-cpp 在进程内跑一个 GGUF 模型。我们改为
 ## 范围
 
 - 新增 `openaiEngine`，实现 `Engine` 的 `load / unload / count / chat / preload`
-- 设置：开关、base URL、key、实时阶段模型、会后阶段模型。key 存在本机 profile 的设置文件里；测试只用假 key
+- 设置（`settings.json` 的 `externalLlm`）：开关、base URL、key、实时阶段模型、会后阶段模型、上下文长度。key 也可以用环境变量 `YOGURT_LLM_API_KEY` 提供。都只存在本机；测试只用假 key。改设置后重启 Yogurt 生效
 - 内存与调度：保证 Flash 不和会议中的转写同时驻留
 
 ## 非范围
@@ -36,7 +36,7 @@ Yogurt 默认用 node-llama-cpp 在进程内跑一个 GGUF 模型。我们改为
 
 ### 错误
 
-- **LLM-06** Given 连接被拒、401 或 5xx，Then `chat()` 抛出可区分的错误（`unreachable` / `unauthorized` / `server`），界面提示检查 vMLX，而不是"内存不足"。
+- **LLM-06** Given 连接被拒、401/403、5xx 或配置的模型不存在，Then 抛出 `RemoteLlmError`，`kind` 分别为 `unreachable` / `unauthorized` / `server` / `model-missing`；日志写明是外部 LLM 的问题（不含 key 和会议内容）。界面上的提示文字随设置界面一起做（见开放问题）。
 - **LLM-07** Given 首 token 很慢（正在切换模型），Then 首 token 超时至少 180 s，不当作失败；首 token 之后，两个 token 间隔超过 60 s 才算卡住。
 
 ### Engine 接口的其余部分
@@ -48,8 +48,9 @@ Yogurt 默认用 node-llama-cpp 在进程内跑一个 GGUF 模型。我们改为
 ### 调度与内存
 
 - **LLM-11** Given 外部 LLM 已开启，When 正在录音，Then 不运行 `readAhead`。
-- **LLM-12** 实时阶段（会议中问答）和会后阶段（摘要、标题）的模型分别配置，默认都是 `Qwen3.8-27B`。
-- **LLM-13** Given 会后阶段模型是 Flash，When 会议结束，Then 等最终转写完成、whisper-server 退出后，才发出第一个摘要请求。
+- **LLM-12** 实时阶段（录音期间：问答等）和会后阶段（摘要、标题、问答）的模型分别配置；会后模型未设置时用实时模型。代码里不写死任何模型名。
+- **LLM-13** Given 外部 LLM 已开启，When 切换到另一个模型（例如从实时模型换到会后模型）前，Then 先释放空闲的语音服务器（`releaseIdleSpeech`；仍在转写时它什么都不做）。摘要排在转写之后由现有队列保证。
+- **LLM-15** base URL 只接受本机回环地址（`127.0.0.1`、`localhost`、`::1`）。其他地址不启用外部 LLM，并在日志里说明原因：会议内容不离开这台电脑。`remoteEngine.ts` 登记在网络访问白名单里（`catalog.test.ts`）。
 - **LLM-14（压力测试，`app/eval/`）** 用 fake capture 回放 60 分钟会议：每 5 秒记录 `memory_pressure` 和 swap。通过条件：swap 不持续增长，且没有出现 `live-paused`。
 
 ## 已定
@@ -59,4 +60,5 @@ Yogurt 默认用 node-llama-cpp 在进程内跑一个 GGUF 模型。我们改为
 ## 开放问题
 
 1. 会后摘要最终用 27B 还是 Flash？用同一批会议对比摘要质量和耗时后再定。
-2. 会议中有别的程序通过 10310 请求 Flash 时怎么办？Yogurt 管不了。先在 README 里说明，不做技术处理。
+2. 设置界面（目前手动编辑 `settings.json`），以及 LLM-06 的界面提示。
+3. 会议中有别的程序通过 10310 请求 Flash 时怎么办？Yogurt 管不了。先在 README 里说明，不做技术处理。

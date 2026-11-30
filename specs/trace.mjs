@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Lists every acceptance criterion in specs/*/spec.md and the tests that name it ("LLM-03: ..." in a test title).
-// Exits 1 when an approved spec has a criterion no test names. Usage: node specs/trace.mjs
+// ○ marks an evaluation or stress test, run by hand. Exits 1 when an approved spec has a criterion no test names. Usage: node specs/trace.mjs
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
@@ -14,7 +14,7 @@ const walk = (dir) => readdirSync(dir).flatMap((n) => {
 const specs = readdirSync(join(root, 'specs')).filter((d) => statSync(join(root, 'specs', d)).isDirectory()).map((d) => {
   const text = readFileSync(join(root, 'specs', d, 'spec.md'), 'utf8')
   const status = /^状态：\s*(\S+)/m.exec(text)?.[1] ?? 'draft'
-  const ids = [...text.matchAll(/^- \*\*([A-Z]+-\d+)/gm)].map((m) => m[1])
+  const ids = [...text.matchAll(/^- \*\*([A-Z]+-\d+)(（(?:压力测试|评测))?/gm)].map((m) => ({ id: m[1], manual: !!m[2] }))
   return { d, status, ids }
 })
 
@@ -30,10 +30,11 @@ for (const f of testFiles) {
 let missing = 0
 for (const s of specs) {
   console.log(`\n${s.d} (${s.status})`)
-  for (const id of s.ids) {
+  // an evaluation or stress test is run by hand (app/eval), not by a unit test
+  for (const { id, manual } of s.ids) {
     const files = [...(refs.get(id) ?? [])]
-    if (!files.length && s.status !== 'draft') missing++
-    console.log(`  ${files.length ? '✓' : '·'} ${id}${files.length ? `  ${files.join(', ')}` : ''}`)
+    if (!files.length && !manual && s.status !== 'draft') missing++
+    console.log(`  ${files.length ? '✓' : manual ? '○' : '·'} ${id}${files.length ? `  ${files.join(', ')}` : manual ? '  (run by hand)' : ''}`)
   }
 }
 if (missing) { console.error(`\n${missing} criteria in approved specs have no test`); process.exit(1) }
