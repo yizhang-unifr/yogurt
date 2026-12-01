@@ -35,3 +35,4 @@
 | [001](001-local-llm/spec.md) | 本地 LLM（:10310） | approved |
 | [002](002-accented-english/spec.md) | 口音英语转写 | draft |
 | [003](003-obsidian-export/spec.md) | Obsidian Markdown 导出 | approved |
+| [004](004-ask-tools/spec.md) | Ask 的工具（最小 harness） | approved |
