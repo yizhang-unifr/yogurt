@@ -21,4 +21,12 @@ describe.skipIf(!url || !model)('external LLM (live)', () => {
     expect(text.toLowerCase()).toContain('ready')
     expect(text).not.toMatch(/<\/?think>/)
   }, 300_000)
+  // specs/004-ask-tools: a question that once made a model reach for the server's own memory tool instead of answering
+  it('HAR-01: a question about past meetings gets an answer, not a call to one of the server\'s tools', async () => {
+    const e = new RemoteEngine({ baseUrl: url!, apiKey: process.env.YOGURT_LLM_API_KEY ?? '', local })
+    await e.load(model!)
+    const text = await e.chat({ messages: [{ role: 'user', content: 'What did Giulia promise to do in the logistics meeting last week? Use your tools if you have any.' }], maxTokens: 120 }, () => {})
+    console.info(JSON.stringify(text.slice(0, 200)))
+    expect(text.trim().length).toBeGreaterThan(0)
+  }, 300_000)
 })

@@ -5,7 +5,7 @@ import { t } from './i18n'
  * The key itself never reaches the window: only whether one is saved.
  */
 
-export type RemoteLlmErrorKind = 'unreachable' | 'unauthorized' | 'server' | 'model-missing' | 'timeout'
+export type RemoteLlmErrorKind = 'unreachable' | 'unauthorized' | 'server' | 'model-missing' | 'timeout' | 'unexpected-tool-call'
 export type ExternalLlmProblem = RemoteLlmErrorKind | 'not-local' | 'no-model' | 'invalid'
 
 export type ExternalLlmView = {
@@ -29,6 +29,7 @@ export function problemText(p: ExternalLlmProblem): string {
     case 'server': return t('The server had a problem. Try again in a moment.')
     case 'model-missing': return t('The server doesn’t offer this model.')
     case 'timeout': return t('The server stopped answering.')
+    case 'unexpected-tool-call': return t('The model tried to use a tool instead of answering. Try again.')
     case 'not-local': return t('Only a server on this computer can be used.')
     case 'no-model': return t('Pick a model to use while recording.')
     case 'invalid': return t('Something went wrong. Try again.')

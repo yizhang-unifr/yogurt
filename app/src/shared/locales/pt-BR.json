@@ -924,5 +924,6 @@
   "The server stopped answering.": "O servidor parou de responder.",
   "Only a server on this computer can be used.": "Só é possível usar um servidor neste computador.",
   "Pick a model to use while recording.": "Escolha um modelo para usar durante a gravação.",
-  "Something went wrong. Try again.": "Algo deu errado. Tente novamente."
+  "Something went wrong. Try again.": "Algo deu errado. Tente novamente.",
+  "The model tried to use a tool instead of answering. Try again.": "O modelo tentou usar uma ferramenta em vez de responder. Tente de novo."
 }

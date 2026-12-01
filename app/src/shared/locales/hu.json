@@ -891,5 +891,6 @@
   "The server stopped answering.": "A szerver nem válaszol tovább.",
   "Only a server on this computer can be used.": "Csak ezen a számítógépen futó szerver használható.",
   "Pick a model to use while recording.": "Válassz modellt a felvétel idejére.",
-  "Something went wrong. Try again.": "Hiba történt. Próbáld újra."
+  "Something went wrong. Try again.": "Hiba történt. Próbáld újra.",
+  "The model tried to use a tool instead of answering. Try again.": "A modell válasz helyett egy eszközt próbált használni. Próbáld újra."
 }

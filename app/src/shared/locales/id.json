@@ -858,5 +858,6 @@
   "The server stopped answering.": "Server berhenti merespons.",
   "Only a server on this computer can be used.": "Hanya server di komputer ini yang dapat digunakan.",
   "Pick a model to use while recording.": "Pilih model untuk digunakan saat merekam.",
-  "Something went wrong. Try again.": "Terjadi kesalahan. Coba lagi."
+  "Something went wrong. Try again.": "Terjadi kesalahan. Coba lagi.",
+  "The model tried to use a tool instead of answering. Try again.": "Model mencoba memakai alat alih-alih menjawab. Coba lagi."
 }

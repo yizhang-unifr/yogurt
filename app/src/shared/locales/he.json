@@ -918,5 +918,6 @@
   "The server stopped answering.": "השרת הפסיק להגיב.",
   "Only a server on this computer can be used.": "אפשר להשתמש רק בשרת במחשב הזה.",
   "Pick a model to use while recording.": "בחרו מודל לשימוש בזמן הקלטה.",
-  "Something went wrong. Try again.": "משהו השתבש. נסו שוב."
+  "Something went wrong. Try again.": "משהו השתבש. נסו שוב.",
+  "The model tried to use a tool instead of answering. Try again.": "המודל ניסה להשתמש בכלי במקום לענות. נסו שוב."
 }

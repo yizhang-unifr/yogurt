@@ -941,5 +941,6 @@
   "The server stopped answering.": "Server přestal odpovídat.",
   "Only a server on this computer can be used.": "Lze použít jen server v tomto počítači.",
   "Pick a model to use while recording.": "Vyberte model pro použití během nahrávání.",
-  "Something went wrong. Try again.": "Něco se pokazilo. Zkuste to znovu."
+  "Something went wrong. Try again.": "Něco se pokazilo. Zkuste to znovu.",
+  "The model tried to use a tool instead of answering. Try again.": "Model se místo odpovědi pokusil použít nástroj. Zkuste to znovu."
 }

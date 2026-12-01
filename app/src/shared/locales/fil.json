@@ -906,5 +906,6 @@
   "The server stopped answering.": "Huminto sa pagsagot ang server.",
   "Only a server on this computer can be used.": "Server lang sa computer na ito ang puwedeng gamitin.",
   "Pick a model to use while recording.": "Pumili ng modelo na gagamitin habang nagre-record.",
-  "Something went wrong. Try again.": "May nangyaring mali. Subukan ulit."
+  "Something went wrong. Try again.": "May nangyaring mali. Subukan ulit.",
+  "The model tried to use a tool instead of answering. Try again.": "Sinubukan ng model na gumamit ng tool sa halip na sumagot. Subukan ulit."
 }

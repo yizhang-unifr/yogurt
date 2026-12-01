@@ -925,5 +925,6 @@
   "The server stopped answering.": "Serverul a încetat să răspundă.",
   "Only a server on this computer can be used.": "Se poate folosi doar un server de pe acest computer.",
   "Pick a model to use while recording.": "Alege un model de folosit în timpul înregistrării.",
-  "Something went wrong. Try again.": "Ceva n-a mers bine. Încearcă din nou."
+  "Something went wrong. Try again.": "Ceva n-a mers bine. Încearcă din nou.",
+  "The model tried to use a tool instead of answering. Try again.": "Modelul a încercat să folosească un instrument în loc să răspundă. Încearcă din nou."
 }

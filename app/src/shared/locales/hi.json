@@ -891,5 +891,6 @@
   "The server stopped answering.": "सर्वर ने जवाब देना बंद कर दिया।",
   "Only a server on this computer can be used.": "सिर्फ़ इस कंप्यूटर का सर्वर इस्तेमाल किया जा सकता है।",
   "Pick a model to use while recording.": "रिकॉर्डिंग के दौरान इस्तेमाल के लिए एक मॉडल चुनें।",
-  "Something went wrong. Try again.": "कुछ गड़बड़ हो गई। फिर कोशिश करें।"
+  "Something went wrong. Try again.": "कुछ गड़बड़ हो गई। फिर कोशिश करें।",
+  "The model tried to use a tool instead of answering. Try again.": "मॉडल ने जवाब देने के बजाय किसी टूल का इस्तेमाल करने की कोशिश की। फिर से कोशिश करें।"
 }

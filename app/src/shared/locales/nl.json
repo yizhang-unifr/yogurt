@@ -906,5 +906,6 @@
   "The server stopped answering.": "De server reageert niet meer.",
   "Only a server on this computer can be used.": "Alleen een server op deze computer kan worden gebruikt.",
   "Pick a model to use while recording.": "Kies een model voor tijdens het opnemen.",
-  "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw."
+  "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.",
+  "The model tried to use a tool instead of answering. Try again.": "Het model probeerde een tool te gebruiken in plaats van te antwoorden. Probeer het opnieuw."
 }

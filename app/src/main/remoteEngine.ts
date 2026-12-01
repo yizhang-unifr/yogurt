@@ -140,6 +140,8 @@ export class RemoteEngine implements Engine {
             ...(req.maxTokens ? { max_tokens: req.maxTokens } : {}),
             ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
             chat_template_kwargs: { enable_thinking: false },
+            // a server may add tools of its own to every request (vMLX adds its MCP servers'): none (HAR-01)
+            tool_choice: 'none',
           }),
         })
       } catch (e) { throw why(e, 'no reply') }
@@ -151,6 +153,11 @@ export class RemoteEngine implements Engine {
       const reader = res.body.getReader()
       const decoder = new TextDecoder()
       let pending = '', heard = false, done = false
+      // tools the model called anyway: only their names, never their arguments (HAR-02)
+      const called = new Set<string>()
+      const note = (calls: unknown) => {
+        if (Array.isArray(calls)) for (const c of calls as Array<{ function?: { name?: unknown } }>) if (typeof c?.function?.name === 'string' && c.function.name) called.add(c.function.name)
+      }
       try {
         while (!done) {
           const { value, done: end } = await reader.read()
@@ -165,15 +172,19 @@ export class RemoteEngine implements Engine {
             const data = line.startsWith('data:') ? line.slice(5).trim() : ''
             if (!data) continue
             if (data === '[DONE]') { done = true; break }
-            let chunk: { choices?: Array<{ delta?: { content?: string | null } }> }
+            let chunk: { choices?: Array<{ delta?: { content?: string | null; tool_calls?: unknown }; message?: { content?: string | null; tool_calls?: unknown } }> }
             try { chunk = JSON.parse(data) } catch { continue }
+            const choice = chunk.choices?.[0]
+            note(choice?.delta?.tool_calls); note(choice?.message?.tool_calls)
             // reasoning_content (thinking) is never shown
-            const piece = chunk.choices?.[0]?.delta?.content
+            const piece = choice?.delta?.content ?? choice?.message?.content
             if (piece) show(clean.push(piece))
           }
         }
       } catch (e) { throw why(e, heard ? 'the reply stalled' : 'no first word') }
       show(clean.end())
+      // Yogurt offered no tools: a call is never run, and a reply that is only a call is no answer (HAR-02)
+      if (called.size && !text.trim()) throw fail('unexpected-tool-call', `the model called ${[...called].join(', ')} instead of answering`)
       return text
     } finally {
       clearTimeout(timer)

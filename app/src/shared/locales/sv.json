@@ -906,5 +906,6 @@
   "The server stopped answering.": "Servern slutade svara.",
   "Only a server on this computer can be used.": "Endast en server på den här datorn kan användas.",
   "Pick a model to use while recording.": "Välj en modell att använda under inspelning.",
-  "Something went wrong. Try again.": "Något gick fel. Försök igen."
+  "Something went wrong. Try again.": "Något gick fel. Försök igen.",
+  "The model tried to use a tool instead of answering. Try again.": "Modellen försökte använda ett verktyg i stället för att svara. Försök igen."
 }

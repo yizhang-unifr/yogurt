@@ -909,5 +909,6 @@
   "The server stopped answering.": "Ο διακομιστής σταμάτησε να απαντά.",
   "Only a server on this computer can be used.": "Μπορεί να χρησιμοποιηθεί μόνο διακομιστής σε αυτόν τον υπολογιστή.",
   "Pick a model to use while recording.": "Επιλέξτε μοντέλο για χρήση κατά την εγγραφή.",
-  "Something went wrong. Try again.": "Κάτι πήγε στραβά. Δοκιμάστε ξανά."
+  "Something went wrong. Try again.": "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
+  "The model tried to use a tool instead of answering. Try again.": "Το μοντέλο προσπάθησε να χρησιμοποιήσει ένα εργαλείο αντί να απαντήσει. Δοκίμασε ξανά."
 }

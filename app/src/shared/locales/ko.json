@@ -858,5 +858,6 @@
   "The server stopped answering.": "서버가 응답을 멈췄습니다.",
   "Only a server on this computer can be used.": "이 컴퓨터의 서버만 사용할 수 있습니다.",
   "Pick a model to use while recording.": "녹음 중에 사용할 모델을 선택하세요.",
-  "Something went wrong. Try again.": "문제가 발생했습니다. 다시 시도하세요."
+  "Something went wrong. Try again.": "문제가 발생했습니다. 다시 시도하세요.",
+  "The model tried to use a tool instead of answering. Try again.": "모델이 답변 대신 도구를 사용하려고 했습니다. 다시 시도하세요."
 }

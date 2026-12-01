@@ -912,5 +912,6 @@
   "The server stopped answering.": "Palvelin lakkasi vastaamasta.",
   "Only a server on this computer can be used.": "Vain tämän tietokoneen palvelinta voi käyttää.",
   "Pick a model to use while recording.": "Valitse tallennuksen aikana käytettävä malli.",
-  "Something went wrong. Try again.": "Jokin meni vikaan. Yritä uudelleen."
+  "Something went wrong. Try again.": "Jokin meni vikaan. Yritä uudelleen.",
+  "The model tried to use a tool instead of answering. Try again.": "Malli yritti käyttää työkalua vastaamisen sijaan. Yritä uudelleen."
 }

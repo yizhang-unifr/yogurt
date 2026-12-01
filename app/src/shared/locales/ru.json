@@ -938,5 +938,6 @@
   "The server stopped answering.": "Сервер перестал отвечать.",
   "Only a server on this computer can be used.": "Можно использовать только сервер на этом компьютере.",
   "Pick a model to use while recording.": "Выберите модель для использования во время записи.",
-  "Something went wrong. Try again.": "Что-то пошло не так. Повторите попытку."
+  "Something went wrong. Try again.": "Что-то пошло не так. Повторите попытку.",
+  "The model tried to use a tool instead of answering. Try again.": "Модель попыталась использовать инструмент вместо ответа. Попробуйте ещё раз."
 }

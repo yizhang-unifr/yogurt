@@ -28,7 +28,7 @@ beforeEach(async () => {
 afterEach(async () => { server.closeAllConnections(); await new Promise((r) => server.close(r)); vi.restoreAllMocks() })
 
 /** server-sent events, one chunk each, the way an OpenAI-compatible server streams */
-const sse = (res: ServerResponse, deltas: Array<Record<string, string>>, gapMs = 0) => {
+const sse = (res: ServerResponse, deltas: Array<Record<string, unknown>>, gapMs = 0) => {
   res.writeHead(200, { 'content-type': 'text/event-stream' })
   let i = 0
   const next = () => {
@@ -182,5 +182,58 @@ describe('scheduling', () => {
     expect(releasesSpeechBeforeLoad(true, false)).toBe(true)
     expect(releasesSpeechBeforeLoad(false, true)).toBe(true)
     expect(releasesSpeechBeforeLoad(false, false)).toBe(false)
+  })
+})
+
+// specs/004-ask-tools: the server's own tools (vMLX adds its MCP tools to every request) are never used
+describe("the server's own tools", () => {
+  beforeEach(() => { vi.spyOn(console, 'warn').mockImplementation(() => {}) })
+  /** a streamed call to a tool, as vMLX sends one: the name first, the arguments in pieces */
+  const call = (name: string, args: string[]) => [
+    { tool_calls: [{ index: 0, id: 'call_1', type: 'function', function: { name, arguments: '' } }] },
+    ...args.map((a) => ({ tool_calls: [{ index: 0, function: { arguments: a } }] })),
+  ]
+  it('HAR-01: every request asks the server to add no tools of its own', async () => {
+    handler = (_q, _b, res) => sse(res, [{ content: 'ok' }])
+    const e = engine(); await e.load('model-a', 32768, 8192)
+    await e.chat({ messages: user }, () => {})
+    await e.chat({ messages: user, maxTokens: 40, temperature: 0 }, () => {})
+    const reqs = seen.filter((s) => s.url === '/v1/chat/completions')
+    expect(reqs).toHaveLength(2)
+    for (const r of reqs) { expect(r.body.tool_choice).toBe('none'); expect(r.body.tools).toBeUndefined() }
+  })
+  it('HAR-02: a reply that is only a call to a tool Yogurt did not offer fails, rather than coming back empty', async () => {
+    handler = (_q, _b, res) => sse(res, call('memory__search_nodes', ['{"query": ', '"secret meeting words"}']))
+    const reports: unknown[] = []
+    const e = engine({ report: (r) => reports.push(r) }); await e.load('model-a', 32768, 8192)
+    const tokens: string[] = []
+    const err = await e.chat({ messages: user }, (t) => tokens.push(t)).then(() => undefined, (x) => x)
+    expect(err).toBeInstanceOf(RemoteLlmError)
+    expect((err as RemoteLlmError).kind).toBe('unexpected-tool-call')
+    expect(tokens).toEqual([])
+    expect(reports).toEqual([{ ok: false, kind: 'unexpected-tool-call' }])
+  })
+  it('HAR-02: the log names the tool, never its arguments', async () => {
+    handler = (_q, _b, res) => sse(res, call('memory__search_nodes', ['{"query": "secret meeting words"}']))
+    const e = engine(); await e.load('model-a', 32768, 8192)
+    await e.chat({ messages: user }, () => {}).catch(() => {})
+    const logged = vi.mocked(console.warn).mock.calls.flat().join(' ')
+    expect(logged).toContain('memory__search_nodes')
+    expect(logged).not.toContain('secret meeting words')
+  })
+  it('HAR-02: a call that comes with an answer is left out and the answer kept', async () => {
+    handler = (_q, _b, res) => sse(res, [{ content: 'The pilot starts on 17 March.' }, ...call('brave_web_search', ['{"query": "x"}'])])
+    const e = engine(); await e.load('model-a', 32768, 8192)
+    expect(await e.chat({ messages: user }, () => {})).toBe('The pilot starts on 17 March.')
+  })
+  it('HAR-02: a whole message with tool calls (not streamed in pieces) is caught too', async () => {
+    handler = (_q, _b, res) => {
+      res.writeHead(200, { 'content-type': 'text/event-stream' })
+      res.write(`data: ${JSON.stringify({ choices: [{ message: { content: null, tool_calls: [{ id: 'c', type: 'function', function: { name: 'filesystem__read_file', arguments: '{}' } }] }, finish_reason: 'tool_calls' }] })}\n\n`)
+      res.end('data: [DONE]\n\n')
+    }
+    const e = engine(); await e.load('model-a', 32768, 8192)
+    const err = await e.chat({ messages: user }, () => {}).then(() => undefined, (x) => x)
+    expect((err as RemoteLlmError).kind).toBe('unexpected-tool-call')
   })
 })

@@ -891,5 +891,6 @@
   "The server stopped answering.": "Sunucu yanıt vermeyi bıraktı.",
   "Only a server on this computer can be used.": "Yalnızca bu bilgisayardaki bir sunucu kullanılabilir.",
   "Pick a model to use while recording.": "Kayıt sırasında kullanılacak bir model seçin.",
-  "Something went wrong. Try again.": "Bir sorun oluştu. Yeniden deneyin."
+  "Something went wrong. Try again.": "Bir sorun oluştu. Yeniden deneyin.",
+  "The model tried to use a tool instead of answering. Try again.": "Model yanıt vermek yerine bir araç kullanmaya çalıştı. Yeniden dene."
 }

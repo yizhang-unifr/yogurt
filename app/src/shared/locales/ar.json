@@ -970,5 +970,6 @@
   "The server stopped answering.": "توقف الخادم عن الاستجابة.",
   "Only a server on this computer can be used.": "يمكن استخدام خادم على هذا الكمبيوتر فقط.",
   "Pick a model to use while recording.": "اختر نموذجًا لاستخدامه أثناء التسجيل.",
-  "Something went wrong. Try again.": "حدث خطأ ما. حاول مرة أخرى."
+  "Something went wrong. Try again.": "حدث خطأ ما. حاول مرة أخرى.",
+  "The model tried to use a tool instead of answering. Try again.": "حاول النموذج استخدام أداة بدلًا من الإجابة. حاول مرة أخرى."
 }
