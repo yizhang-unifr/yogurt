@@ -807,7 +807,6 @@
   "Mic mute couldn’t be confirmed.": "Kunne ikke bekrefte at mikrofonen er av.",
   "Mic off. Yogurt can’t hear call audio.": "Mikrofonen er av. Yogurt får ikke lyd fra samtalen.",
   "Save a copy of each meeting to a folder": "Lagre en kopi av hvert møte i en mappe",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Hvert møte lagres som en Markdown-fil og holdes oppdatert. Fungerer med Obsidian, Dropbox og Google Disk.",
   "Open folder": "Åpne mappe",
   "Change": "Endre",
   "Couldn't save to this folder. Choose another.": "Kunne ikke lagre i denne mappen. Velg en annen.",
@@ -969,5 +968,6 @@
   "Let Ask run commands": "La Spør kjøre kommandoer",
   "Ran: {command}": "Kjørte: {command}",
   "Run": "Kjør",
-  "The shell needs Docker, which isn’t running on this computer.": "Skallet trenger Docker, som ikke kjører på denne datamaskinen."
+  "The shell needs Docker, which isn’t running on this computer.": "Skallet trenger Docker, som ikke kjører på denne datamaskinen.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Hvert møte lagres som Markdown-filer (sammendrag, notatene dine, transkripsjon) og holdes oppdatert. Fungerer med Obsidian, Dropbox og Google Disk."
 }

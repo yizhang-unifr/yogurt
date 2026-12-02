@@ -148,7 +148,8 @@ test('a copy of each meeting goes to a chosen folder, and earlier meetings on re
     await page.getByTestId('auto-export-earlier-save').click()
     await expect(page.getByTestId('auto-export-earlier-status')).toHaveText('Earlier meetings saved.')
     await expect(page.getByTestId('auto-export-earlier')).toHaveCount(0)
-    expect(readdirSync(folder).filter((f) => f.endsWith('.md'))).toHaveLength(2)
+    // one summary per meeting, with its notes and transcript beside it (specs/003-obsidian-export, OBS-11)
+    expect(readdirSync(folder).filter((f) => f.endsWith('_summary.md'))).toHaveLength(2)
     await page.getByTestId('auto-export-toggle').click()
     await expect(page.getByTestId('auto-export-folder-row')).toHaveCount(0)
   } finally { await app.close() }

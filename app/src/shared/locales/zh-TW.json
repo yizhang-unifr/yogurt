@@ -765,7 +765,6 @@
   "Mic mute couldn’t be confirmed.": "無法確認麥克風是否已靜音。",
   "Mic off. Yogurt can’t hear call audio.": "麥克風已關閉。Yogurt 無法接收通話音訊。",
   "Save a copy of each meeting to a folder": "將每場會議的副本儲存到資料夾",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "每場會議都會儲存為 Markdown 檔案，並保持最新。適用於 Obsidian、Dropbox 和 Google 雲端硬碟。",
   "Open folder": "開啟資料夾",
   "Change": "變更",
   "Couldn't save to this folder. Choose another.": "無法儲存到這個資料夾。請換一個。",
@@ -920,5 +919,6 @@
   "Let Ask run commands": "允許提問執行命令",
   "Ran: {command}": "已執行：{command}",
   "Run": "執行",
-  "The shell needs Docker, which isn’t running on this computer.": "shell 需要 Docker，但這台電腦上沒有執行 Docker。"
+  "The shell needs Docker, which isn’t running on this computer.": "shell 需要 Docker，但這台電腦上沒有執行 Docker。",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "每場會議儲存為幾個 Markdown 檔案（摘要、你的筆記、逐字稿），並保持更新。適用於 Obsidian、Dropbox 和 Google 雲端硬碟。"
 }

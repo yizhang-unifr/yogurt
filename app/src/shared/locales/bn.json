@@ -795,7 +795,6 @@
   "Mic mute couldn’t be confirmed.": "মাইক মিউট হয়েছে কি না নিশ্চিত করা যায়নি।",
   "Mic off. Yogurt can’t hear call audio.": "মাইক বন্ধ। Yogurt কলের শব্দ শুনতে পাচ্ছে না।",
   "Save a copy of each meeting to a folder": "প্রতিটি মিটিংয়ের একটি কপি একটি ফোল্ডারে সেভ করুন",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "প্রতিটি মিটিং একটি Markdown ফাইল হিসেবে সেভ হয় এবং আপডেট থাকে। Obsidian, Dropbox এবং Google Drive-এর সাথে কাজ করে।",
   "Open folder": "ফোল্ডার খুলুন",
   "Change": "বদলান",
   "Couldn't save to this folder. Choose another.": "এই ফোল্ডারে সেভ করা যায়নি। অন্য একটি বেছে নিন।",
@@ -954,5 +953,6 @@
   "Let Ask run commands": "প্রশ্নকে কমান্ড চালাতে দিন",
   "Ran: {command}": "চালানো হয়েছে: {command}",
   "Run": "চালান",
-  "The shell needs Docker, which isn’t running on this computer.": "শেলের জন্য Docker দরকার, যা এই কম্পিউটারে চলছে না।"
+  "The shell needs Docker, which isn’t running on this computer.": "শেলের জন্য Docker দরকার, যা এই কম্পিউটারে চলছে না।",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "প্রতিটি মিটিং Markdown ফাইলে (সারাংশ, আপনার নোট, ট্রান্সক্রিপ্ট) সংরক্ষিত হয় এবং হালনাগাদ থাকে। Obsidian, Dropbox ও Google Drive-এর সঙ্গে কাজ করে।"
 }

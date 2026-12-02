@@ -765,7 +765,6 @@
   "Mic mute couldn’t be confirmed.": "Không thể xác nhận micrô đã tắt.",
   "Mic off. Yogurt can’t hear call audio.": "Micrô đã tắt. Yogurt không nghe được âm thanh cuộc gọi.",
   "Save a copy of each meeting to a folder": "Lưu bản sao của mỗi cuộc họp vào một thư mục",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Mỗi cuộc họp được lưu thành một tệp Markdown và luôn được cập nhật. Dùng được với Obsidian, Dropbox và Google Drive.",
   "Open folder": "Mở thư mục",
   "Change": "Thay đổi",
   "Couldn't save to this folder. Choose another.": "Không thể lưu vào thư mục này. Hãy chọn thư mục khác.",
@@ -920,5 +919,6 @@
   "Let Ask run commands": "Cho phép Hỏi chạy lệnh",
   "Ran: {command}": "Đã chạy: {command}",
   "Run": "Chạy",
-  "The shell needs Docker, which isn’t running on this computer.": "Shell cần Docker, nhưng Docker không chạy trên máy tính này."
+  "The shell needs Docker, which isn’t running on this computer.": "Shell cần Docker, nhưng Docker không chạy trên máy tính này.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Mỗi cuộc họp được lưu thành các tệp Markdown (tóm tắt, ghi chú của bạn, bản chép lời) và luôn được cập nhật. Dùng được với Obsidian, Dropbox và Google Drive."
 }
