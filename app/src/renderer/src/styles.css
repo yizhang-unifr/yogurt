@@ -1139,3 +1139,11 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .chat-proposal-diff [data-kind="added"] { color: var(--success, #1e8449); }
 .chat-proposal-diff [data-kind="gap"], .chat-proposal-diff [data-kind="same"] { opacity: .6; }
 .chat-proposal-actions { display: flex; align-items: center; gap: 8px; }
+
+/* code in an answer (specs/005-answer-code) */
+.answer-code-block { margin: 6px 0; border: 1px solid var(--border, rgba(0,0,0,.1)); border-radius: 8px; overflow: hidden; }
+.answer-code-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 10px; font-size: 11px; opacity: .8; }
+.answer-code-language { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.answer-code-copy { margin-left: auto; }
+.answer-code-block pre { margin: 0; padding: 8px 10px; overflow-x: auto; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; background: rgba(127,127,127,.08); }
+.answer-code-block pre code { font: inherit; background: none; padding: 0; }

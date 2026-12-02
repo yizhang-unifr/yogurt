@@ -6,7 +6,10 @@
 export type Mark = { type: 'bold' | 'italic' | 'mine' | 'code' } | { type: 'link'; attrs: { href: string } }
 export type PMNode = { type: string; attrs?: Record<string, unknown>; content?: PMNode[]; text?: string; marks?: Mark[] }
 
-type Opts = { streaming?: boolean; inlineCode?: boolean }
+type Opts = { streaming?: boolean; inlineCode?: boolean; /** fenced code blocks, kept as written: Ask's answers only (specs/005-answer-code) */ codeBlocks?: boolean }
+
+/** an opening fence and its language; the closing fence is the same character, at least as long */
+export const FENCE = /^ {0,3}(`{3,}|~{3,})[\t ]*([\w+#.-]*)[\t ]*$/
 
 const HEADING = /^(#{1,3})\s+(.*)$/
 const ITEM = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/
@@ -136,7 +139,22 @@ export function mdToDoc(md: string, o: Opts = {}): PMNode {
   const content: PMNode[] = []
   // open lists, outermost first: the indent their items start at, and the list node
   let stack: Array<{ indent: number; list: PMNode }> = []
-  for (const raw of md.replace(/\r\n?/g, '\n').split('\n')) {
+  const lines = md.replace(/\r\n?/g, '\n').split('\n')
+  for (let at = 0; at < lines.length; at++) {
+    const raw = lines[at]
+    const fence = o.codeBlocks ? FENCE.exec(raw) : null
+    if (fence) {
+      // everything up to the closing fence, exactly as written (CODE-01); unclosed while streaming, what came so far (CODE-03)
+      const body: string[] = []
+      let end = at + 1
+      const close = new RegExp(`^ {0,3}${fence[1][0] === '`' ? '`' : '~'}{${fence[1].length},}[\\t ]*$`)
+      while (end < lines.length && !close.test(lines[end])) body.push(lines[end++])
+      stack = []
+      const text = body.join('\n').replace(/\s+$/, '')
+      if (text || end < lines.length) content.push({ type: 'codeBlock', attrs: { language: fence[2] }, content: text ? [{ type: 'text', text }] : [] })
+      at = end
+      continue
+    }
     const line = raw.replace(/\s+$/, '')
     // a blank line is an empty paragraph: what the person typed comes back as it was
     if (!line.trim()) { stack = []; content.push({ type: 'paragraph' }); continue }

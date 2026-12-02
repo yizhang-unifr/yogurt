@@ -108,6 +108,8 @@ function render(node: PMNode, c: Ctx): ReactNode {
     c.at.n += text.length
     return <InlineText key={key} marks={node.marks}>{out}</InlineText>
   }
+  // code is shown exactly as written, all at once, never word by word (specs/005-answer-code)
+  if (node.type === 'codeBlock') { c.at.n += 1; return <AnswerCode key={key} code={node.content?.[0]?.text ?? ''} language={String(node.attrs?.language ?? '')} /> }
   const kids = (node.content ?? []).map(n => render(n, c))
   c.at.n += 1
   switch (node.type) {
@@ -129,4 +131,17 @@ function words(text: string, from: number, live: boolean): ReactNode[] {
     at += w.length
   }
   return out
+}
+
+/** A code block in an answer: monospace, scrolling sideways, with its language and Copy (CODE-04) */
+function AnswerCode({ code, language }: { code: string; language: string }) {
+  const [copied, setCopied] = useState(false)
+  return <div className="answer-code-block">
+    <div className="answer-code-bar">
+      {language && <span className="answer-code-language">{language}</span>}
+      <button type="button" data-testid="answer-code-copy" className="text-action answer-code-copy"
+        onClick={() => { void navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) }) }}>{copied ? t('Copied') : t('Copy')}</button>
+    </div>
+    <pre data-testid="answer-code" data-language={language || undefined}><code>{code}</code></pre>
+  </div>
 }
