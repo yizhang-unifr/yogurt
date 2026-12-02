@@ -142,3 +142,15 @@ describe('once web results are in', () => {
     expect(logged).not.toContain('secret')
   })
 })
+
+describe('what reaches outside', () => {
+  it('HAR-26: of Ask\'s code only web.ts makes requests, and only to Brave and the location service', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs')
+    const { join } = await import('node:path')
+    const dir = join(__dirname, '../src/main/ask')
+    const requests = /(?<![.\w]|async )fetch\(|(\?\?|=) fetch\b|net\.request|from 'node:https?'|new WebSocket|XMLHttpRequest/
+    expect(readdirSync(dir).filter((f) => requests.test(readFileSync(join(dir, f), 'utf8')))).toEqual(['web.ts'])
+    const web = readFileSync(join(dir, 'web.ts'), 'utf8')
+    expect([...new Set(web.match(/https:\/\/[a-z0-9.-]+/gi))].sort()).toEqual(['https://api.search.brave.com', 'https://ipinfo.io'])
+  })
+})
