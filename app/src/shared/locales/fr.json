@@ -925,5 +925,24 @@
   "Only a server on this computer can be used.": "Seul un serveur sur cet ordinateur peut être utilisé.",
   "Pick a model to use while recording.": "Choisissez un modèle à utiliser pendant l’enregistrement.",
   "Something went wrong. Try again.": "Un problème est survenu. Réessayez.",
-  "The model tried to use a tool instead of answering. Try again.": "Le modèle a essayé d’utiliser un outil au lieu de répondre. Réessayez."
+  "The model tried to use a tool instead of answering. Try again.": "Le modèle a essayé d’utiliser un outil au lieu de répondre. Réessayez.",
+  "Ask's tools": "Outils de Demander",
+  "Checking the location": "Vérification de la position",
+  "Checking the time": "Vérification de l’heure",
+  "Let Ask search and read your meetings": "Laisser Demander rechercher et lire vos réunions",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Laissez Demander rechercher et lire vos réunions, et vérifier la date et l’heure, avant de répondre. Rien ne quitte cet ordinateur.",
+  "Listing meetings": "Liste des réunions",
+  "Listing meetings: {what}": "Liste des réunions : {what}",
+  "Reading {title}, notes": "Lecture de {title}, notes",
+  "Reading {title}, transcript {from}–{to}": "Lecture de {title}, transcription {from}–{to}",
+  "Searching meetings: {what}": "Recherche dans les réunions : {what}",
+  "a meeting": "une réunion",
+  "since {date}": "depuis le {date}",
+  "until {date}": "jusqu’au {date}",
+  "with {person}": "avec {person}",
+  "{count} steps": {
+    "one": "{count} étape",
+    "many": "{count} étapes",
+    "other": "{count} étapes"
+  }
 }

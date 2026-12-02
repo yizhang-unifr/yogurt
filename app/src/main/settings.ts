@@ -88,7 +88,9 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   /** when the updater last fetched latest*.yml (ms): checks happen about once a day (updates.ts) */
   lastUpdateCheck?: number
   /** the notes model behind an OpenAI-compatible server on this computer (remoteEngine.ts); off unless turned on */
-  externalLlm?: ExternalLlmSettings }
+  externalLlm?: ExternalLlmSettings
+  /** Ask's own tools, each on or off (specs/004-ask-tools); a missing switch is its default */
+  askTools?: { meetings?: boolean } }
 
 /** "English only" unless Multi-language was picked */
 export const spokenSetting = (s: Settings): Spoken => spokenOf(s.spoken)

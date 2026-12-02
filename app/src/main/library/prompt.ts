@@ -59,12 +59,13 @@ const uncited = (answer: string) => answer.replace(CITE, '').replace(/ +([.,;:!?
 
 export type History = Array<{ question: string; answer: string }>
 
-export function libraryPrompt(i: { items: Item[]; question: string; history: History; now: number; spelling: string }): string {
+export function libraryPrompt(i: { items: Item[]; question: string; history: History; now: number; spelling: string; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string }): string {
   return [
     libraryHead + (i.items.length ? sourcesText(i.items) : 'No meetings matched this question.'),
     '</meetings>',
     '',
     `Today is ${day(i.now)}.`,
+    ...(i.about ? [i.about] : []),
     ...(i.spelling ? [i.spelling] : []),
     'Answer the question below from these meetings, with the numbers of the parts like [1].',
     ...(i.history.length ? ['', 'Earlier in this chat:', ...i.history.flatMap((h) => ['<asked>', h.question, '</asked>', '<answered>', uncited(h.answer), '</answered>'])] : []),

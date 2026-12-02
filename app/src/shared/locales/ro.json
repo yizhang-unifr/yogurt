@@ -926,5 +926,24 @@
   "Only a server on this computer can be used.": "Se poate folosi doar un server de pe acest computer.",
   "Pick a model to use while recording.": "Alege un model de folosit în timpul înregistrării.",
   "Something went wrong. Try again.": "Ceva n-a mers bine. Încearcă din nou.",
-  "The model tried to use a tool instead of answering. Try again.": "Modelul a încercat să folosească un instrument în loc să răspundă. Încearcă din nou."
+  "The model tried to use a tool instead of answering. Try again.": "Modelul a încercat să folosească un instrument în loc să răspundă. Încearcă din nou.",
+  "Ask's tools": "Instrumentele pentru întrebări",
+  "Checking the location": "Se verifică locația",
+  "Checking the time": "Se verifică ora",
+  "Let Ask search and read your meetings": "Permite întrebărilor să caute și să citească întâlnirile tale",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Permite întrebărilor să caute și să citească întâlnirile tale și să verifice data și ora înainte de a răspunde. Nimic nu părăsește acest computer.",
+  "Listing meetings": "Se listează întâlnirile",
+  "Listing meetings: {what}": "Se listează întâlnirile: {what}",
+  "Reading {title}, notes": "Se citește {title}, notițe",
+  "Reading {title}, transcript {from}–{to}": "Se citește {title}, transcriere {from}–{to}",
+  "Searching meetings: {what}": "Se caută în întâlniri: {what}",
+  "a meeting": "o întâlnire",
+  "since {date}": "din {date}",
+  "until {date}": "până la {date}",
+  "with {person}": "cu {person}",
+  "{count} steps": {
+    "one": "{count} pas",
+    "few": "{count} pași",
+    "other": "{count} de pași"
+  }
 }

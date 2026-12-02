@@ -1118,3 +1118,8 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .folder-meeting-choice:has(:disabled) { cursor:default; }
 .folder-meeting-choice:focus-within { background:var(--selected); }
 @media (hover:hover) { .folder-meeting-choice:hover:has(:enabled) { background:var(--control-hover); } }
+
+/* the tools Ask used for an answer (specs/004-ask-tools) */
+.chat-tool-steps { margin-top: 6px; }
+.chat-tool-steps summary { cursor: pointer; width: fit-content; }
+.chat-tool-steps ul { margin: 4px 0 0 18px; list-style: disc; }

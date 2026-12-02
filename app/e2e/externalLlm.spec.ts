@@ -56,3 +56,29 @@ test('turns on a local AI server: test, pick models, save, restart', async ({}, 
     server.close()
   }
 })
+
+// specs/004-ask-tools, HAR-40: the switch for Ask's tools saves at once, without a restart
+test("turns Ask's tools off and on", async ({}, info) => {
+  const root = mkdtempSync(join(tmpdir(), 'yogurt-ask-tools-'))
+  const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: { ...process.env, YOGURT_FAKE: '1', YOGURT_USER_DATA: root } })
+  try {
+    const page = await app.firstWindow()
+    await expect(page.getByTestId('home')).toBeVisible()
+    await page.evaluate(() => window.yogurt.nav.go('/settings/recording'))
+    await page.getByTestId('external-llm').scrollIntoViewIfNeeded()
+    await expect(page.getByTestId('ask-tools-meetings')).toHaveCount(0)
+    await page.getByTestId('external-llm-toggle').click()
+    const sw = page.getByTestId('ask-tools-meetings')
+    await expect(sw).toHaveAttribute('aria-checked', 'true')
+    await sw.click()
+    await expect(sw).toHaveAttribute('aria-checked', 'false')
+    expect(JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).askTools).toEqual({ meetings: false })
+    await expect(page.getByTestId('external-llm-restart')).toHaveCount(0)
+    await page.getByTestId('external-llm').screenshot({ path: info.outputPath('ask-tools-off.png') })
+    await sw.click()
+    await expect(sw).toHaveAttribute('aria-checked', 'true')
+    expect(JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).askTools).toEqual({ meetings: true })
+  } finally {
+    await app.close()
+  }
+})

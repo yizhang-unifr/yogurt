@@ -947,5 +947,25 @@
   "Only a server on this computer can be used.": "Można używać tylko serwera na tym komputerze.",
   "Pick a model to use while recording.": "Wybierz model do użycia podczas nagrywania.",
   "Something went wrong. Try again.": "Coś poszło nie tak. Spróbuj ponownie.",
-  "The model tried to use a tool instead of answering. Try again.": "Model próbował użyć narzędzia zamiast odpowiedzieć. Spróbuj ponownie."
+  "The model tried to use a tool instead of answering. Try again.": "Model próbował użyć narzędzia zamiast odpowiedzieć. Spróbuj ponownie.",
+  "Ask's tools": "Narzędzia pytań",
+  "Checking the location": "Sprawdzanie lokalizacji",
+  "Checking the time": "Sprawdzanie godziny",
+  "Let Ask search and read your meetings": "Pozwól pytaniom przeszukiwać i czytać Twoje spotkania",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Pozwól pytaniom przed odpowiedzią przeszukiwać i czytać Twoje spotkania oraz sprawdzać datę i godzinę. Nic nie opuszcza tego komputera.",
+  "Listing meetings": "Wyświetlanie listy spotkań",
+  "Listing meetings: {what}": "Wyświetlanie listy spotkań: {what}",
+  "Reading {title}, notes": "Czytanie {title}, notatki",
+  "Reading {title}, transcript {from}–{to}": "Czytanie {title}, transkrypcja {from}–{to}",
+  "Searching meetings: {what}": "Przeszukiwanie spotkań: {what}",
+  "a meeting": "spotkanie",
+  "since {date}": "od {date}",
+  "until {date}": "do {date}",
+  "with {person}": "z udziałem {person}",
+  "{count} steps": {
+    "one": "{count} krok",
+    "few": "{count} kroki",
+    "many": "{count} kroków",
+    "other": "{count} kroku"
+  }
 }

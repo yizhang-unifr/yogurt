@@ -1,0 +1,154 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { afterEach, describe, expect, it } from 'vitest'
+import type { TurnRequest, TurnResult } from '../src/main/ask/types'
+import { hookConversations } from '../src/main/library/conversations'
+import { createEmbedder } from '../src/main/library/embedder'
+import { createIndexer } from '../src/main/library/indexer'
+import { Library } from '../src/main/library/store'
+import type { Llm } from '../src/main/notes/enhance'
+import { FakeEngine } from '../src/main/notes/fake'
+import { createQueue } from '../src/main/notes/queue'
+import { openStore, type Store } from '../src/main/store'
+
+// specs/004-ask-tools: Ask with its tools, end to end through the conversations (model scripted). All made up.
+const dirs: string[] = []
+const stores: Store[] = []
+afterEach(() => {
+  stores.splice(0).forEach((s) => s.close())
+  dirs.splice(0).forEach((d) => rmSync(d, { recursive: true, force: true }))
+})
+const now = new Date(2026, 10, 4, 15, 30).getTime()
+
+type Script = Array<(req: TurnRequest) => TurnResult>
+async function rig(o: { script?: Script; meetingsOn?: boolean; turn?: boolean; queue?: ReturnType<typeof createQueue> } = {}) {
+  const d = mkdtempSync(join(tmpdir(), 'yogurt-asktools-c-')); dirs.push(d)
+  const store = openStore(join(d, 'yogurt.db')); stores.push(store)
+  const library = new Library(store.db)
+  const embedder = createEmbedder({ engine: new FakeEngine(), modelPath: () => '/m/e.gguf', id: 'fake', dims: 768 })
+  const queue = o.queue ?? createQueue({ recording: () => false, smallMac: false })
+  const indexer = createIndexer({ store, library, embedder, queue })
+  const add = (title: string, at: number, who: string, text: string) => {
+    const m = store.createMeeting({ title, startedAt: at, endedAt: at + 1_800_000, eventId: null, app: null, attendees: [{ name: who, email: null }], state: 'done' })
+    store.addSegments([{ meetingId: m.id, track: 'them', startMs: 60_000, endMs: 70_000, text, speaker: who }])
+    return m
+  }
+  const pricing = add('Pricing call', now - 86_400_000, 'Tarun Shah', 'Twenty dollars a seat is our price.')
+  const launch = add('Weekly sync', now - 9 * 86_400_000, 'Bo Park', 'The site goes live on Tuesday.')
+  await indexer.schedule()
+  const sent: TurnRequest[] = []
+  const prompts: string[] = []
+  const script = [...(o.script ?? [])]
+  const llm: Llm = {
+    contextSize: 32_768, count: async (t) => t.map((x) => Math.ceil(x.length / 4)),
+    chat: async (prompt, onToken) => { prompts.push(prompt); onToken('Plain answer.'); return 'Plain answer.' },
+    ...(o.turn === false ? {} : {
+      turn: async (req: TurnRequest, onToken: (t: string) => void) => {
+        sent.push({ ...req, messages: [...req.messages] })
+        const r = script.shift()!(req)
+        if (r.text) onToken(r.text)
+        return r
+      },
+    }),
+  }
+  const chats = hookConversations({
+    store, library, indexer, embedder, queue, model: { llm: async () => llm }, send: () => {}, sendList: () => {},
+    waitsForMeeting: () => false, waitsForModel: () => false, now: () => now,
+    tools: { settings: () => ({ meetings: o.meetingsOn ?? true }), model: () => 'Qwen3.8-27B', region: () => 'CH', timeZone: () => 'Europe/Zurich' },
+  })
+  return { store, library, chats, sent, prompts, pricing, launch, queue }
+}
+const call = (name: string, args: unknown) => ({ id: `c_${name}`, name, arguments: JSON.stringify(args) })
+const toolResult = (req: TurnRequest) => req.messages.filter((m) => m.role === 'tool').map((m) => m.content).join('\n')
+
+describe('Ask with tools', () => {
+  it('HAR-04: across meetings, the model searches, reads what it found, and answers citing it', async () => {
+    let found = ''
+    const t = await rig({ script: [
+      () => ({ text: 'Let me check.', calls: [call('search_meetings', { query: 'site goes live' })] }),
+      (req) => { found = toolResult(req); const n = /\[(\d+)\] Weekly sync/.exec(found)![1]; return { text: `It goes live on **Tuesday** [${n}].`, calls: [] } },
+    ] })
+    const { id, done } = t.chats.ask(null, 'When does the site go live?')
+    await done
+    const turn = t.chats.view(id)!.turns[0]
+    expect(turn.status).toBe('done')
+    expect(turn.answer).toMatch(/^It goes live on \*\*Tuesday\*\* \[\d+\]\.$/)
+    expect(turn.answer).not.toContain('Let me check.')
+    // the number cited points at the meeting it came from (HAR-15)
+    const n = Number(/\[(\d+)\]/.exec(turn.answer)![1])
+    expect(turn.sources.find((s) => s.n === n)?.meetingId).toBe(t.launch.id)
+    expect(found).toContain('The site goes live on Tuesday.')
+    // the model was told who it is and what its tools are (HAR-41), and offered them
+    expect(t.sent[0].messages[0]).toMatchObject({ role: 'system', content: expect.stringContaining('Qwen3.8-27B') })
+    expect(t.sent[0].tools.map((x) => x.name)).toEqual(['search_meetings', 'list_meetings', 'read_meeting', 'now', 'location'])
+    expect(t.prompts).toEqual([])
+  })
+  it('HAR-39: each step shows while it runs and stays listed with the answer', async () => {
+    const t = await rig({ script: [
+      () => ({ text: '', calls: [call('list_meetings', { from: '2026-10-20' })] }),
+      () => ({ text: '', calls: [call('now', {})] }),
+      () => ({ text: 'Two meetings.', calls: [] }),
+    ] })
+    const { id, done } = t.chats.ask(null, 'How many meetings since 20 October?')
+    await done
+    const turn = t.chats.view(id)!.turns[0]
+    expect(turn.toolSteps).toEqual(['Listing meetings: since 2026-10-20', 'Checking the time'])
+    expect(turn.step).toBeUndefined()
+  })
+  it('HAR-04: about one meeting, the model can use the tools too', async () => {
+    const t = await rig({ script: [
+      () => ({ text: '', calls: [call('now', {})] }),
+      (req) => ({ text: toolResult(req).includes('Wednesday') ? 'It was yesterday.' : 'no time', calls: [] }),
+    ] })
+    const id = t.library.current([{ kind: 'meeting', id: t.pricing.id }])
+    await t.chats.ask(id, 'How long ago was this call?').done
+    expect(t.chats.view(id)!.turns[0]).toMatchObject({ status: 'done', answer: 'It was yesterday.' })
+    expect(t.sent[0].messages.at(-1)).toMatchObject({ role: 'user', content: expect.stringContaining('Twenty dollars a seat') })
+  })
+  it('HAR-40: with the tools off, Ask answers the way it did, and still knows its model and the day (HAR-41)', async () => {
+    const t = await rig({ meetingsOn: false })
+    const { id, done } = t.chats.ask(null, 'What did Tarun say about the price?')
+    await done
+    expect(t.chats.view(id)!.turns[0].answer).toBe('Plain answer.')
+    expect(t.sent).toEqual([])
+    expect(t.prompts[0]).toContain('Qwen3.8-27B')
+    expect(t.prompts[0]).toMatch(/You have no tools/)
+  })
+  it('HAR-40: a model that cannot call tools answers the way it did', async () => {
+    const t = await rig({ turn: false })
+    const { id, done } = t.chats.ask(null, 'What did Tarun say about the price?')
+    await done
+    expect(t.chats.view(id)!.turns[0].answer).toBe('Plain answer.')
+  })
+  it('HAR-08: stopping while a tool runs ends the answer as stopped', async () => {
+    let chats!: Awaited<ReturnType<typeof rig>>['chats'], cid = ''
+    const t = await rig({ script: [
+      () => { chats.stop(cid); return { text: '', calls: [call('now', {})] } },
+      () => ({ text: 'never', calls: [] }),
+    ] })
+    chats = t.chats
+    const asked = t.chats.ask(null, 'What time is it?')
+    cid = asked.id
+    await asked.done
+    expect(t.chats.view(cid)!.turns[0].status).toBe('stopped')
+    expect(t.sent).toHaveLength(1)
+  })
+  it('HAR-09: while a small Mac records, the whole tool loop waits for the meeting to end, as an answer always has', async () => {
+    let recording = false
+    const queue = createQueue({ recording: () => recording, smallMac: true })
+    const t = await rig({ queue, script: [() => ({ text: '', calls: [call('now', {})] }), () => ({ text: 'After the meeting.', calls: [] })] })
+    // the meetings are indexed; now a meeting starts
+    recording = true
+    queue.recordingChanged()
+    const { id, done } = t.chats.ask(null, 'What time is it?')
+    await new Promise((r) => setTimeout(r, 30))
+    expect(t.sent).toEqual([])
+    expect(t.chats.view(id)!.turns[0].status).toBe('waiting')
+    recording = false
+    queue.recordingChanged()
+    await done
+    expect(t.sent).toHaveLength(2)
+    expect(t.chats.view(id)!.turns[0]).toMatchObject({ status: 'done', answer: 'After the meeting.' })
+  })
+})

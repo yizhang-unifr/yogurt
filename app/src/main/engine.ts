@@ -1,4 +1,5 @@
 import { utilityProcess, type UtilityProcess } from 'electron'
+import type { TurnRequest, TurnResult } from './ask/types'
 import { outOfGraphicsMemory, type EngineEvent, type EngineMessage, type EngineRequest } from '../shared/engine-protocol'
 export { outOfGraphicsMemory }
 import type { GpuProbe } from './hardware'
@@ -53,6 +54,8 @@ export interface Engine {
   unload(): Promise<void>
   count(texts: string[]): Promise<number[]>
   chat(req: ChatRequest, onToken: (text: string) => void, signal?: AbortSignal): Promise<string>
+  /** one turn of a conversation with Ask's tools (specs/004-ask-tools): only an engine that can call tools has it */
+  turn?(req: TurnRequest, onToken: (text: string) => void, signal?: AbortSignal): Promise<TurnResult>
   /** reads messages in without answering, the last one as the start of a prompt to come (tokens read) */
   preload(messages: EngineMessage[], signal?: AbortSignal): Promise<number>
   /** each text as the embedding model's vector (loaded on first use, kept until unloadEmbed) */

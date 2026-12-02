@@ -939,5 +939,25 @@
   "Only a server on this computer can be used.": "Можно использовать только сервер на этом компьютере.",
   "Pick a model to use while recording.": "Выберите модель для использования во время записи.",
   "Something went wrong. Try again.": "Что-то пошло не так. Повторите попытку.",
-  "The model tried to use a tool instead of answering. Try again.": "Модель попыталась использовать инструмент вместо ответа. Попробуйте ещё раз."
+  "The model tried to use a tool instead of answering. Try again.": "Модель попыталась использовать инструмент вместо ответа. Попробуйте ещё раз.",
+  "Ask's tools": "Инструменты вопросов",
+  "Checking the location": "Проверка местоположения",
+  "Checking the time": "Проверка времени",
+  "Let Ask search and read your meetings": "Разрешить вопросам искать и читать ваши встречи",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Разрешить вопросам перед ответом искать и читать ваши встречи и проверять дату и время. Ничто не покидает этот компьютер.",
+  "Listing meetings": "Список встреч",
+  "Listing meetings: {what}": "Список встреч: {what}",
+  "Reading {title}, notes": "Чтение: {title}, заметки",
+  "Reading {title}, transcript {from}–{to}": "Чтение: {title}, расшифровка {from}–{to}",
+  "Searching meetings: {what}": "Поиск по встречам: {what}",
+  "a meeting": "встреча",
+  "since {date}": "с {date}",
+  "until {date}": "до {date}",
+  "with {person}": "с участием: {person}",
+  "{count} steps": {
+    "one": "{count} шаг",
+    "few": "{count} шага",
+    "many": "{count} шагов",
+    "other": "{count} шага"
+  }
 }

@@ -86,6 +86,7 @@ import { Library } from './library/store'
 import { createEmbedder } from './library/embedder'
 import { createIndexer } from './library/indexer'
 import { hookConversations } from './library/conversations'
+import { askToolSettings } from './ask/toolbox'
 import { hookShare } from './share'
 import { hookBackup } from './backupIpc'
 import { hookAutoExport } from './autoExportIpc'
@@ -989,6 +990,13 @@ app.whenReady().then(() => {
     waitsForMeeting, waitsForModel: () => !notesPath(),
     // a meeting read in ahead during a recording only where reading ahead is allowed (32 GB and up; the fake Mac is big)
     warmAllowed: () => !activeMeeting() || (isFake() ? !smallMac : readAheadAllowed(os.totalmem(), process.platform, !!external)),
+    // Ask's own tools, for an external model only (specs/004-ask-tools); the switches are read for each question
+    tools: {
+      settings: () => askToolSettings(loadSettings(settingsFile)),
+      model: () => (external ? modelForPhase(external, !!activeMeeting()) : undefined),
+      region: () => app.getLocaleCountryCode() || new Intl.Locale(app.getSystemLocale() || 'en-US').maximize().region || '',
+      timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+    },
   })
   const validChips = (value: unknown): value is ContextChip[] => Array.isArray(value) && value.length <= 40 && value.every(c =>
     c && (c.kind === 'meeting' || c.kind === 'folder') && isId(c.id)) && new Set(value.map(c => `${c.kind}:${c.id}`)).size === value.length

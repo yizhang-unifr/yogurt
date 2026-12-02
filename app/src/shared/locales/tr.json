@@ -892,5 +892,23 @@
   "Only a server on this computer can be used.": "Yalnızca bu bilgisayardaki bir sunucu kullanılabilir.",
   "Pick a model to use while recording.": "Kayıt sırasında kullanılacak bir model seçin.",
   "Something went wrong. Try again.": "Bir sorun oluştu. Yeniden deneyin.",
-  "The model tried to use a tool instead of answering. Try again.": "Model yanıt vermek yerine bir araç kullanmaya çalıştı. Yeniden dene."
+  "The model tried to use a tool instead of answering. Try again.": "Model yanıt vermek yerine bir araç kullanmaya çalıştı. Yeniden dene.",
+  "Ask's tools": "Sor araçları",
+  "Checking the location": "Konum kontrol ediliyor",
+  "Checking the time": "Saat kontrol ediliyor",
+  "Let Ask search and read your meetings": "Sor özelliğinin toplantılarınızda arama yapıp okumasına izin ver",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Sor özelliğinin yanıtlamadan önce toplantılarınızda arama yapıp okumasına ve tarihle saati kontrol etmesine izin verin. Hiçbir şey bu bilgisayardan çıkmaz.",
+  "Listing meetings": "Toplantılar listeleniyor",
+  "Listing meetings: {what}": "Toplantılar listeleniyor: {what}",
+  "Reading {title}, notes": "{title} okunuyor, notlar",
+  "Reading {title}, transcript {from}–{to}": "{title} okunuyor, döküm {from}–{to}",
+  "Searching meetings: {what}": "Toplantılarda aranıyor: {what}",
+  "a meeting": "bir toplantı",
+  "since {date}": "{date} tarihinden beri",
+  "until {date}": "{date} tarihine kadar",
+  "with {person}": "{person} ile",
+  "{count} steps": {
+    "one": "{count} adım",
+    "other": "{count} adım"
+  }
 }

@@ -892,5 +892,23 @@
   "Only a server on this computer can be used.": "শুধু এই কম্পিউটারের সার্ভার ব্যবহার করা যায়।",
   "Pick a model to use while recording.": "রেকর্ডিংয়ের সময় ব্যবহারের জন্য একটি মডেল বেছে নিন।",
   "Something went wrong. Try again.": "কিছু ভুল হয়েছে। আবার চেষ্টা করুন।",
-  "The model tried to use a tool instead of answering. Try again.": "মডেলটি উত্তর না দিয়ে একটি টুল ব্যবহার করার চেষ্টা করেছে। আবার চেষ্টা করুন।"
+  "The model tried to use a tool instead of answering. Try again.": "মডেলটি উত্তর না দিয়ে একটি টুল ব্যবহার করার চেষ্টা করেছে। আবার চেষ্টা করুন।",
+  "Ask's tools": "প্রশ্নের টুল",
+  "Checking the location": "অবস্থান দেখা হচ্ছে",
+  "Checking the time": "সময় দেখা হচ্ছে",
+  "Let Ask search and read your meetings": "প্রশ্নকে আপনার মিটিং খুঁজতে ও পড়তে দিন",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "উত্তর দেওয়ার আগে প্রশ্নকে আপনার মিটিং খুঁজতে ও পড়তে এবং তারিখ ও সময় দেখতে দিন। কিছুই এই কম্পিউটারের বাইরে যায় না।",
+  "Listing meetings": "মিটিংয়ের তালিকা তৈরি হচ্ছে",
+  "Listing meetings: {what}": "মিটিংয়ের তালিকা তৈরি হচ্ছে: {what}",
+  "Reading {title}, notes": "{title} পড়া হচ্ছে, নোট",
+  "Reading {title}, transcript {from}–{to}": "{title} পড়া হচ্ছে, ট্রান্সক্রিপ্ট {from}–{to}",
+  "Searching meetings: {what}": "মিটিং খোঁজা হচ্ছে: {what}",
+  "a meeting": "একটি মিটিং",
+  "since {date}": "{date} থেকে",
+  "until {date}": "{date} পর্যন্ত",
+  "with {person}": "{person}-এর সঙ্গে",
+  "{count} steps": {
+    "one": "{count}টি ধাপ",
+    "other": "{count}টি ধাপ"
+  }
 }

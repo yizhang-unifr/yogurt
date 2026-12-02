@@ -237,3 +237,50 @@ describe("the server's own tools", () => {
     expect((err as RemoteLlmError).kind).toBe('unexpected-tool-call')
   })
 })
+
+// specs/004-ask-tools: one turn of a conversation with Yogurt's own tools
+describe('a turn with tools', () => {
+  const search = { name: 'search_meetings', description: 'Search meetings', parameters: { type: 'object', properties: { query: { type: 'string' } }, required: ['query'] } }
+  it('HAR-04: offers the tools, and reads back calls streamed in pieces with what was written before them', async () => {
+    handler = (_q, _b, res) => sse(res, [
+      { content: 'Let me look.' },
+      { tool_calls: [{ index: 0, id: 'call_a', type: 'function', function: { name: 'search_meetings', arguments: '' } }] },
+      { tool_calls: [{ index: 0, function: { arguments: '{"query": ' } }] },
+      { tool_calls: [{ index: 0, function: { arguments: '"pricing"}' } }] },
+      { tool_calls: [{ index: 1, id: 'call_b', type: 'function', function: { name: 'now', arguments: '{}' } }] },
+    ])
+    const e = engine(); await e.load('model-a', 32768, 8192)
+    const tokens: string[] = []
+    const r = await e.turn({ messages: [{ role: 'user', content: 'What did we say about pricing?' }], tools: [search] }, (t) => tokens.push(t))
+    expect(r).toEqual({ text: 'Let me look.', calls: [{ id: 'call_a', name: 'search_meetings', arguments: '{"query": "pricing"}' }, { id: 'call_b', name: 'now', arguments: '{}' }] })
+    expect(tokens.join('')).toBe('Let me look.')
+    const body = seen.find((s) => s.url === '/v1/chat/completions')!.body
+    expect(body.tools).toEqual([{ type: 'function', function: search }])
+    expect(body.tool_choice).toBe('auto')
+    expect(body.chat_template_kwargs).toEqual({ enable_thinking: false })
+  })
+  it('HAR-04: sends earlier calls and their results back in the OpenAI shape', async () => {
+    handler = (_q, _b, res) => sse(res, [{ content: 'Twenty dollars a seat.' }])
+    const e = engine(); await e.load('model-a', 32768, 8192)
+    await e.turn({ tools: [search], messages: [
+      { role: 'system', content: 'You are Ask.' },
+      { role: 'user', content: 'Price?' },
+      { role: 'assistant', content: '', toolCalls: [{ id: 'call_a', name: 'search_meetings', arguments: '{"query":"price"}' }] },
+      { role: 'tool', toolCallId: 'call_a', content: '[1] Pricing call: twenty dollars a seat' },
+    ] }, () => {})
+    expect(seen.find((s) => s.url === '/v1/chat/completions')!.body.messages).toEqual([
+      { role: 'system', content: 'You are Ask.' },
+      { role: 'user', content: 'Price?' },
+      { role: 'assistant', content: '', tool_calls: [{ id: 'call_a', type: 'function', function: { name: 'search_meetings', arguments: '{"query":"price"}' } }] },
+      { role: 'tool', tool_call_id: 'call_a', content: '[1] Pricing call: twenty dollars a seat' },
+    ])
+  })
+  it('HAR-05: the last turn offers no tools and asks the server for none', async () => {
+    handler = (_q, _b, res) => sse(res, [{ content: 'Done.' }])
+    const e = engine(); await e.load('model-a', 32768, 8192)
+    expect(await e.turn({ messages: [{ role: 'user', content: 'x' }], tools: [search], final: true }, () => {})).toEqual({ text: 'Done.', calls: [] })
+    const body = seen.find((s) => s.url === '/v1/chat/completions')!.body
+    expect(body.tools).toBeUndefined()
+    expect(body.tool_choice).toBe('none')
+  })
+})

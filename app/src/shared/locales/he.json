@@ -919,5 +919,24 @@
   "Only a server on this computer can be used.": "אפשר להשתמש רק בשרת במחשב הזה.",
   "Pick a model to use while recording.": "בחרו מודל לשימוש בזמן הקלטה.",
   "Something went wrong. Try again.": "משהו השתבש. נסו שוב.",
-  "The model tried to use a tool instead of answering. Try again.": "המודל ניסה להשתמש בכלי במקום לענות. נסו שוב."
+  "The model tried to use a tool instead of answering. Try again.": "המודל ניסה להשתמש בכלי במקום לענות. נסו שוב.",
+  "Ask's tools": "כלי השאלות",
+  "Checking the location": "בודק את המיקום",
+  "Checking the time": "בודק את השעה",
+  "Let Ask search and read your meetings": "לאפשר לשאלות לחפש ולקרוא את הפגישות שלך",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "לאפשר לשאלות לחפש ולקרוא את הפגישות שלך ולבדוק את התאריך והשעה לפני התשובה. שום דבר לא יוצא מהמחשב הזה.",
+  "Listing meetings": "מציג פגישות",
+  "Listing meetings: {what}": "מציג פגישות: {what}",
+  "Reading {title}, notes": "קורא את {title}, הערות",
+  "Reading {title}, transcript {from}–{to}": "קורא את {title}, תמלול {from}–{to}",
+  "Searching meetings: {what}": "מחפש בפגישות: {what}",
+  "a meeting": "פגישה",
+  "since {date}": "מאז {date}",
+  "until {date}": "עד {date}",
+  "with {person}": "עם {person}",
+  "{count} steps": {
+    "one": "שלב אחד",
+    "two": "{count} שלבים",
+    "other": "{count} שלבים"
+  }
 }

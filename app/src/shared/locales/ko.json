@@ -859,5 +859,22 @@
   "Only a server on this computer can be used.": "이 컴퓨터의 서버만 사용할 수 있습니다.",
   "Pick a model to use while recording.": "녹음 중에 사용할 모델을 선택하세요.",
   "Something went wrong. Try again.": "문제가 발생했습니다. 다시 시도하세요.",
-  "The model tried to use a tool instead of answering. Try again.": "모델이 답변 대신 도구를 사용하려고 했습니다. 다시 시도하세요."
+  "The model tried to use a tool instead of answering. Try again.": "모델이 답변 대신 도구를 사용하려고 했습니다. 다시 시도하세요.",
+  "Ask's tools": "질문 도구",
+  "Checking the location": "위치 확인 중",
+  "Checking the time": "시간 확인 중",
+  "Let Ask search and read your meetings": "질문이 회의를 검색하고 읽도록 허용",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "답하기 전에 질문이 회의를 검색하고 읽으며 날짜와 시간을 확인하도록 허용합니다. 이 컴퓨터 밖으로 나가는 것은 없습니다.",
+  "Listing meetings": "회의 목록 보는 중",
+  "Listing meetings: {what}": "회의 목록 보는 중: {what}",
+  "Reading {title}, notes": "{title} 읽는 중, 메모",
+  "Reading {title}, transcript {from}–{to}": "{title} 읽는 중, 대화록 {from}–{to}",
+  "Searching meetings: {what}": "회의 검색 중: {what}",
+  "a meeting": "회의",
+  "since {date}": "{date}부터",
+  "until {date}": "{date}까지",
+  "with {person}": "{person} 참석",
+  "{count} steps": {
+    "other": "{count}단계"
+  }
 }

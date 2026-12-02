@@ -279,6 +279,7 @@ const api: YogurtApi = {
     test: (input) => ipcRenderer.invoke('external-llm:test', input),
     save: (input) => ipcRenderer.invoke('external-llm:save', input),
     restart: () => ipcRenderer.invoke('external-llm:restart'),
+    askTools: (input) => ipcRenderer.invoke('external-llm:ask-tools', input),
   },
   backup: {
     status: () => ipcRenderer.invoke('backup:status'),

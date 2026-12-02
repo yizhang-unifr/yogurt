@@ -343,5 +343,9 @@
   "You can generate each summary when you are ready.": "You can generate each summary when you are ready.",
   "You can transcribe this call when you are ready.": "You can transcribe this call when you are ready.",
   "You can generate a summary when you are ready.": "You can generate a summary when you are ready.",
-  "Battery, live transcript": "Battery, live transcript"
+  "Battery, live transcript": "Battery, live transcript",
+  "{count} steps": {
+    "one": "{count} step",
+    "other": "{count} steps"
+  }
 }

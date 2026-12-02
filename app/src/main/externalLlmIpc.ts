@@ -2,6 +2,7 @@ import { ipcMain } from 'electron'
 import type { ExternalLlmInput, ExternalLlmProblem, ExternalLlmSave, ExternalLlmTest, ExternalLlmView, RemoteLlmErrorKind } from '../shared/externalLlm'
 import { externalLlmSetting, listModels, onThisComputer, RemoteLlmError, type ExternalLlm, type ExternalLlmSettings } from './remoteEngine'
 import { loadSettings, updateSettings, type Settings } from './settings'
+import { askToolSettings } from './ask/toolbox'
 
 /**
  * Settings → Local AI server (specs/001-local-llm, LLM-16 to LLM-20). Main checks everything the window sends, and the
@@ -15,7 +16,7 @@ export type LastLlmError = { kind: RemoteLlmErrorKind; at: number } | null
 
 const same = (a: ExternalLlm | undefined, b: ExternalLlm | undefined) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
 
-export function externalLlmView(s: Pick<Settings, 'externalLlm'>, env: Record<string, string | undefined>, inUse: ExternalLlm | undefined, lastError: LastLlmError): ExternalLlmView {
+export function externalLlmView(s: Pick<Settings, 'externalLlm' | 'askTools'>, env: Record<string, string | undefined>, inUse: ExternalLlm | undefined, lastError: LastLlmError): ExternalLlmView {
   const x = s.externalLlm ?? {}
   const keyFromEnv = !!env.YOGURT_LLM_API_KEY
   return {
@@ -23,6 +24,7 @@ export function externalLlmView(s: Pick<Settings, 'externalLlm'>, env: Record<st
     hasKey: keyFromEnv || !!x.apiKey, keyFromEnv,
     restartNeeded: !same(externalLlmSetting(s, env), inUse),
     lastError,
+    askTools: askToolSettings(s),
   }
 }
 
@@ -76,4 +78,10 @@ export function hookExternalLlm(d: { file: string; env: Record<string, string | 
     return { ok: true, view: view() }
   })
   ipc.handle('external-llm:restart', () => d.relaunch())
+  // Ask's tools (specs/004-ask-tools, HAR-40): read for each question, so saved at once; only known switches, only true or false
+  ipc.handle('external-llm:ask-tools', (_e, input: unknown) => {
+    const i = (input ?? {}) as Record<string, unknown>
+    if (typeof i.meetings === 'boolean') updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, meetings: i.meetings } })
+    return view()
+  })
 }

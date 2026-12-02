@@ -859,5 +859,22 @@
   "Only a server on this computer can be used.": "このコンピュータ上のサーバーのみ使用できます。",
   "Pick a model to use while recording.": "録音中に使うモデルを選んでください。",
   "Something went wrong. Try again.": "問題が発生しました。もう一度お試しください。",
-  "The model tried to use a tool instead of answering. Try again.": "モデルが回答する代わりにツールを使おうとしました。もう一度お試しください。"
+  "The model tried to use a tool instead of answering. Try again.": "モデルが回答する代わりにツールを使おうとしました。もう一度お試しください。",
+  "Ask's tools": "質問のツール",
+  "Checking the location": "場所を確認中",
+  "Checking the time": "時刻を確認中",
+  "Let Ask search and read your meetings": "質問で会議を検索・閲覧できるようにする",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "回答する前に、質問で会議を検索・閲覧し、日付と時刻を確認できるようにします。このコンピュータの外には何も送られません。",
+  "Listing meetings": "会議を一覧表示中",
+  "Listing meetings: {what}": "会議を一覧表示中：{what}",
+  "Reading {title}, notes": "{title}を読んでいます（メモ）",
+  "Reading {title}, transcript {from}–{to}": "{title}を読んでいます（文字起こし {from}–{to}）",
+  "Searching meetings: {what}": "会議を検索中：{what}",
+  "a meeting": "会議",
+  "since {date}": "{date}以降",
+  "until {date}": "{date}まで",
+  "with {person}": "{person}と",
+  "{count} steps": {
+    "other": "{count} ステップ"
+  }
 }

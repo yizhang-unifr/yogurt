@@ -907,5 +907,23 @@
   "Only a server on this computer can be used.": "Alleen een server op deze computer kan worden gebruikt.",
   "Pick a model to use while recording.": "Kies een model voor tijdens het opnemen.",
   "Something went wrong. Try again.": "Er ging iets mis. Probeer het opnieuw.",
-  "The model tried to use a tool instead of answering. Try again.": "Het model probeerde een tool te gebruiken in plaats van te antwoorden. Probeer het opnieuw."
+  "The model tried to use a tool instead of answering. Try again.": "Het model probeerde een tool te gebruiken in plaats van te antwoorden. Probeer het opnieuw.",
+  "Ask's tools": "Hulpmiddelen voor vragen",
+  "Checking the location": "Locatie controleren",
+  "Checking the time": "Tijd controleren",
+  "Let Ask search and read your meetings": "Laat Vragen je vergaderingen doorzoeken en lezen",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Laat Vragen je vergaderingen doorzoeken en lezen en de datum en tijd controleren voordat het antwoordt. Niets verlaat deze computer.",
+  "Listing meetings": "Vergaderingen weergeven",
+  "Listing meetings: {what}": "Vergaderingen weergeven: {what}",
+  "Reading {title}, notes": "{title} lezen, notities",
+  "Reading {title}, transcript {from}–{to}": "{title} lezen, transcript {from}–{to}",
+  "Searching meetings: {what}": "Vergaderingen doorzoeken: {what}",
+  "a meeting": "een vergadering",
+  "since {date}": "sinds {date}",
+  "until {date}": "tot {date}",
+  "with {person}": "met {person}",
+  "{count} steps": {
+    "one": "{count} stap",
+    "other": "{count} stappen"
+  }
 }

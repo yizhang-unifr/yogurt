@@ -12,6 +12,8 @@ import { withoutPreamble } from '../../shared/answerPreamble'
 import { byMeeting, libraryPrompt, type History } from './prompt'
 import { citedIn, tidyCitations } from '../../shared/citations'
 import { attachContext } from '../../shared/askContext'
+import { runWithTools } from '../ask/harness'
+import { forQuestion, type AskToolDeps } from '../ask/toolbox'
 
 /** room kept for the tokenizer guessing low */
 const MARGIN_TOKENS = 256
@@ -28,7 +30,7 @@ export const titleOf = (q: string) => {
 }
 
 type Deps = {
-  store: Pick<Store, 'meeting' | 'notes' | 'segments' | 'segmentHits' | 'speakerOrder'>; library: Library; indexer: Pick<Indexer, 'ensure' | 'vectors'>; embedder: Pick<Embedder, 'query' | 'ready'>
+  store: Pick<Store, 'meeting' | 'notes' | 'segments' | 'segmentHits' | 'speakerOrder' | 'db'>; library: Library; indexer: Pick<Indexer, 'ensure' | 'vectors'>; embedder: Pick<Embedder, 'query' | 'ready'>
   queue: Pick<Queue, 'enqueue'>; model: Pick<NotesModel, 'llm'> & Partial<Pick<NotesModel, 'needsLoad'>>
   send: (v: ConversationView) => void
   sendList: (l: ConversationSummary[]) => void
@@ -39,6 +41,8 @@ type Deps = {
   /** reading a meeting in ahead of a question is fine now (no recording that needs the room) */
   warmAllowed?: () => boolean
   now?: () => number
+  /** Ask's own tools (specs/004-ask-tools): none for the built-in model */
+  tools?: AskToolDeps
 }
 
 /**
@@ -84,8 +88,8 @@ export function hookConversations(p: Deps) {
   }
 
   /** the sources that fit the room left, best first; a single one too big is cut */
-  async function fit(llm: Awaited<ReturnType<NotesModel['llm']>>, items: Item[], question: string, history: History, spelling: string): Promise<{ items: Item[]; history: History }> {
-    const total = llm.contextSize - ANSWER_TOKENS - MARGIN_TOKENS
+  async function fit(llm: Awaited<ReturnType<NotesModel['llm']>>, items: Item[], question: string, history: History, spelling: string, /** room kept for tool results */ reserve = 0): Promise<{ items: Item[]; history: History }> {
+    const total = llm.contextSize - ANSWER_TOKENS - MARGIN_TOKENS - reserve
     let recent = history.slice(-HISTORY_TURNS)
     const size = async (its: Item[], h: History) => (await llm.count([libraryPrompt({ items: its, question, history: h, now: now(), spelling })]))[0]
     // earlier turns go oldest first until they take at most a quarter of the room
@@ -141,11 +145,12 @@ export function hookConversations(p: Deps) {
     }
     let written = '', completed: string | undefined
     const job = single ? (async () => {
-      for await (const text of askMeeting(p, single, question, history, {
+      for await (const text of askMeeting({ ...p, questionTools: (at) => forQuestion(p, p.tools, at) }, single, question, history, {
         signal: ac.signal,
         onStart: () => { p.library.startTurn(turn.id); turn.status = 'answering'; later() },
-        onStep: (step) => { turn.step = step; later() },
-        onRestart: () => { written = ''; completed = undefined; turn.answer = ''; turn.status = 'waiting'; turn.step = undefined; later() },
+        onStep: (step) => { turn.step = step; if (step.kind === 'tool' && step.label) (turn.toolSteps ??= []).push(step.label); later() },
+        onDiscard: () => { written = ''; turn.answer = ''; later() },
+        onRestart: () => { written = ''; completed = undefined; turn.answer = ''; turn.status = 'waiting'; turn.step = undefined; turn.toolSteps = undefined; later() },
         onComplete: answer => { completed = answer },
       })) { written += text; turn.answer = withoutPreamble(written, { streaming: true }); later() }
     })() : p.queue.enqueue(async (stop) => {
@@ -162,10 +167,8 @@ export function hookConversations(p: Deps) {
         // the person's jargon too, found meetings or none
         const { jargon } = meetingWords({ title: '', titleSource: 'generic', attendees: [] })
         const spelling = spellingLine({ title: '', names: words.flatMap((w) => w.names), companies: words.flatMap((w) => w.companies), ...(jargon ? { jargon } : {}) })
-        const fitted = await fit(llm, got.items, question, history, spelling)
-        const items = byMeeting(fitted.items), recent = fitted.history
-        turn.sources = items.map((i, k): LibrarySource => {
-          const source: LibrarySource = { n: k + 1, meetingId: i.meetingId, title: i.title, startedAt: i.startedAt, atMs: i.atMs, excerpt: i.text }
+        const sourceOf = (i: Item, n: number): LibrarySource => {
+          const source: LibrarySource = { n, meetingId: i.meetingId, title: i.title, startedAt: i.startedAt, atMs: i.atMs, excerpt: i.text }
           const range = i.transcriptRange, meeting = p.store.meeting(i.meetingId)
           if (range && meeting) source.transcript = {
             speakers: p.store.speakerOrder(i.meetingId),
@@ -173,20 +176,43 @@ export function hookConversations(p: Deps) {
               .map(({ text, track, speaker, startMs }) => ({ text: respell(text, meetingWords(meeting)), track, speaker, startMs })),
           }
           return source
-        })
+        }
+        // what a tool finds is cited like what was found first: a meeting already a source keeps its number (HAR-15)
+        const cite = (i: Item) => {
+          const had = turn.sources.find((s) => s.meetingId === i.meetingId)
+          if (had) return had.n
+          const n = turn.sources.length + 1
+          turn.sources = [...turn.sources, sourceOf(i, n)]
+          if (!over) flush()
+          return n
+        }
+        const asked = forQuestion(p, p.tools, now(), cite)
+        const box = llm.turn ? asked.box : undefined
+        const fitted = await fit(llm, got.items, question, history, spelling, box ? Math.min(16_000, Math.floor(llm.contextSize / 4)) : 0)
+        const items = byMeeting(fitted.items), recent = fitted.history
+        turn.sources = items.map((i, k) => sourceOf(i, k + 1))
         const found = [...new Set(items.map((i) => i.meetingId))]
         turn.step = { kind: 'reading', meetings: found.length, ...(found.length ? { title: items[0].title } : {}) }
         // the sources go out at once, so citations become links as they are written
         if (!over) flush()
         if (signal.aborted) return
-        const answer = await llm.chat(libraryPrompt({ items, question, history: recent, now: now(), spelling }), (t) => {
+        const prompt = libraryPrompt({ items, question, history: recent, now: now(), spelling, ...(box ? {} : { about: asked.about }) })
+        const shown = (t: string) => {
           if (signal.aborted) return
           written += t; turn.answer = withoutPreamble(written, { streaming: true }); later()
-        }, { maxTokens: ANSWER_TOKENS })
+        }
+        const answer = box
+          ? await runWithTools({
+            turn: (req, onToken) => llm.turn!(req, onToken), messages: [{ role: 'system', content: box.system }, { role: 'user', content: prompt }], tools: box.tools, signal,
+            onToken: shown, onDiscard: () => { written = ''; turn.answer = ''; later() },
+            onStep: (label) => { turn.step = { kind: 'tool', label }; (turn.toolSteps ??= []).push(label); later() },
+            count: llm.count, contextSize: llm.contextSize, maxTokens: ANSWER_TOKENS,
+          })
+          : await llm.chat(prompt, shown, { maxTokens: ANSWER_TOKENS })
         if (!signal.aborted) completed = answer
       } finally {
         // stopped by the queue alone (a recording needs the room): it starts over later, so what was written goes
-        if (stop.aborted && !ac.signal.aborted) { written = ''; completed = undefined; turn.answer = ''; turn.sources = []; turn.status = 'waiting'; turn.step = undefined; later() }
+        if (stop.aborted && !ac.signal.aborted) { written = ''; completed = undefined; turn.answer = ''; turn.sources = []; turn.status = 'waiting'; turn.step = undefined; turn.toolSteps = undefined; later() }
       }
     }, 'chat')
     // a stop ends it at once, even while it still waits in the queue (the job then does nothing when its turn comes)

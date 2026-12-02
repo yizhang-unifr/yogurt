@@ -971,5 +971,27 @@
   "Only a server on this computer can be used.": "يمكن استخدام خادم على هذا الكمبيوتر فقط.",
   "Pick a model to use while recording.": "اختر نموذجًا لاستخدامه أثناء التسجيل.",
   "Something went wrong. Try again.": "حدث خطأ ما. حاول مرة أخرى.",
-  "The model tried to use a tool instead of answering. Try again.": "حاول النموذج استخدام أداة بدلًا من الإجابة. حاول مرة أخرى."
+  "The model tried to use a tool instead of answering. Try again.": "حاول النموذج استخدام أداة بدلًا من الإجابة. حاول مرة أخرى.",
+  "Ask's tools": "أدوات الأسئلة",
+  "Checking the location": "جارٍ التحقق من الموقع",
+  "Checking the time": "جارٍ التحقق من الوقت",
+  "Let Ask search and read your meetings": "السماح للأسئلة بالبحث في اجتماعاتك وقراءتها",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "اسمح للأسئلة بالبحث في اجتماعاتك وقراءتها، والتحقق من التاريخ والوقت، قبل الإجابة. لا يغادر أي شيء هذا الكمبيوتر.",
+  "Listing meetings": "جارٍ عرض الاجتماعات",
+  "Listing meetings: {what}": "جارٍ عرض الاجتماعات: {what}",
+  "Reading {title}, notes": "جارٍ قراءة {title}، الملاحظات",
+  "Reading {title}, transcript {from}–{to}": "جارٍ قراءة {title}، النص {from}–{to}",
+  "Searching meetings: {what}": "جارٍ البحث في الاجتماعات: {what}",
+  "a meeting": "اجتماع",
+  "since {date}": "منذ {date}",
+  "until {date}": "حتى {date}",
+  "with {person}": "مع {person}",
+  "{count} steps": {
+    "zero": "لا خطوات",
+    "one": "خطوة واحدة",
+    "two": "خطوتان",
+    "few": "{count} خطوات",
+    "many": "{count} خطوة",
+    "other": "{count} خطوة"
+  }
 }

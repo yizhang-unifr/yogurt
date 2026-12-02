@@ -939,5 +939,25 @@
   "Only a server on this computer can be used.": "Можна використовувати лише сервер на цьому комп’ютері.",
   "Pick a model to use while recording.": "Виберіть модель для використання під час запису.",
   "Something went wrong. Try again.": "Щось пішло не так. Спробуйте ще раз.",
-  "The model tried to use a tool instead of answering. Try again.": "Модель спробувала скористатися інструментом замість відповіді. Спробуйте ще раз."
+  "The model tried to use a tool instead of answering. Try again.": "Модель спробувала скористатися інструментом замість відповіді. Спробуйте ще раз.",
+  "Ask's tools": "Інструменти запитань",
+  "Checking the location": "Перевірка розташування",
+  "Checking the time": "Перевірка часу",
+  "Let Ask search and read your meetings": "Дозволити запитанням шукати й читати ваші зустрічі",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Дозволити запитанням перед відповіддю шукати й читати ваші зустрічі та перевіряти дату й час. Ніщо не залишає цей комп’ютер.",
+  "Listing meetings": "Список зустрічей",
+  "Listing meetings: {what}": "Список зустрічей: {what}",
+  "Reading {title}, notes": "Читання: {title}, нотатки",
+  "Reading {title}, transcript {from}–{to}": "Читання: {title}, розшифровка {from}–{to}",
+  "Searching meetings: {what}": "Пошук у зустрічах: {what}",
+  "a meeting": "зустріч",
+  "since {date}": "з {date}",
+  "until {date}": "до {date}",
+  "with {person}": "з участю: {person}",
+  "{count} steps": {
+    "one": "{count} крок",
+    "few": "{count} кроки",
+    "many": "{count} кроків",
+    "other": "{count} кроку"
+  }
 }

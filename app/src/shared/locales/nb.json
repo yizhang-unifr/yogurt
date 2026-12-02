@@ -907,5 +907,23 @@
   "Only a server on this computer can be used.": "Bare en server på denne datamaskinen kan brukes.",
   "Pick a model to use while recording.": "Velg en modell å bruke under opptak.",
   "Something went wrong. Try again.": "Noe gikk galt. Prøv igjen.",
-  "The model tried to use a tool instead of answering. Try again.": "Modellen prøvde å bruke et verktøy i stedet for å svare. Prøv igjen."
+  "The model tried to use a tool instead of answering. Try again.": "Modellen prøvde å bruke et verktøy i stedet for å svare. Prøv igjen.",
+  "Ask's tools": "Verktøy for spørsmål",
+  "Checking the location": "Sjekker posisjonen",
+  "Checking the time": "Sjekker klokken",
+  "Let Ask search and read your meetings": "La Spør søke i og lese møtene dine",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "La Spør søke i og lese møtene dine og sjekke dato og klokkeslett før det svarer. Ingenting forlater denne datamaskinen.",
+  "Listing meetings": "Viser møter",
+  "Listing meetings: {what}": "Viser møter: {what}",
+  "Reading {title}, notes": "Leser {title}, notater",
+  "Reading {title}, transcript {from}–{to}": "Leser {title}, transkripsjon {from}–{to}",
+  "Searching meetings: {what}": "Søker i møter: {what}",
+  "a meeting": "et møte",
+  "since {date}": "siden {date}",
+  "until {date}": "til {date}",
+  "with {person}": "med {person}",
+  "{count} steps": {
+    "one": "{count} trinn",
+    "other": "{count} trinn"
+  }
 }

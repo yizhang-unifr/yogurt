@@ -910,5 +910,23 @@
   "Only a server on this computer can be used.": "Μπορεί να χρησιμοποιηθεί μόνο διακομιστής σε αυτόν τον υπολογιστή.",
   "Pick a model to use while recording.": "Επιλέξτε μοντέλο για χρήση κατά την εγγραφή.",
   "Something went wrong. Try again.": "Κάτι πήγε στραβά. Δοκιμάστε ξανά.",
-  "The model tried to use a tool instead of answering. Try again.": "Το μοντέλο προσπάθησε να χρησιμοποιήσει ένα εργαλείο αντί να απαντήσει. Δοκίμασε ξανά."
+  "The model tried to use a tool instead of answering. Try again.": "Το μοντέλο προσπάθησε να χρησιμοποιήσει ένα εργαλείο αντί να απαντήσει. Δοκίμασε ξανά.",
+  "Ask's tools": "Εργαλεία ερωτήσεων",
+  "Checking the location": "Έλεγχος τοποθεσίας",
+  "Checking the time": "Έλεγχος ώρας",
+  "Let Ask search and read your meetings": "Να μπορούν οι ερωτήσεις να ψάχνουν και να διαβάζουν τις συσκέψεις σας",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Οι ερωτήσεις μπορούν να ψάχνουν και να διαβάζουν τις συσκέψεις σας και να ελέγχουν ημερομηνία και ώρα πριν απαντήσουν. Τίποτα δεν φεύγει από αυτόν τον υπολογιστή.",
+  "Listing meetings": "Λίστα συσκέψεων",
+  "Listing meetings: {what}": "Λίστα συσκέψεων: {what}",
+  "Reading {title}, notes": "Ανάγνωση {title}, σημειώσεις",
+  "Reading {title}, transcript {from}–{to}": "Ανάγνωση {title}, απομαγνητοφώνηση {from}–{to}",
+  "Searching meetings: {what}": "Αναζήτηση στις συσκέψεις: {what}",
+  "a meeting": "μια σύσκεψη",
+  "since {date}": "από {date}",
+  "until {date}": "έως {date}",
+  "with {person}": "με {person}",
+  "{count} steps": {
+    "one": "{count} βήμα",
+    "other": "{count} βήματα"
+  }
 }

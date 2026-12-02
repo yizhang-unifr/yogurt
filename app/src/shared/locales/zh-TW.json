@@ -859,5 +859,22 @@
   "Only a server on this computer can be used.": "只能使用這台電腦上的伺服器。",
   "Pick a model to use while recording.": "請選擇錄音期間使用的模型。",
   "Something went wrong. Try again.": "發生錯誤。請再試一次。",
-  "The model tried to use a tool instead of answering. Try again.": "模型試圖呼叫工具，而沒有回答。請再試一次。"
+  "The model tried to use a tool instead of answering. Try again.": "模型試圖呼叫工具，而沒有回答。請再試一次。",
+  "Ask's tools": "提問工具",
+  "Checking the location": "正在查看位置",
+  "Checking the time": "正在查看時間",
+  "Let Ask search and read your meetings": "允許提問搜尋和閱讀你的會議",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "回答之前，允許提問搜尋和閱讀你的會議，並查看日期和時間。任何內容都不會離開這台電腦。",
+  "Listing meetings": "正在列出會議",
+  "Listing meetings: {what}": "正在列出會議：{what}",
+  "Reading {title}, notes": "正在閱讀 {title}，筆記",
+  "Reading {title}, transcript {from}–{to}": "正在閱讀 {title}，逐字稿 {from}–{to}",
+  "Searching meetings: {what}": "正在搜尋會議：{what}",
+  "a meeting": "一場會議",
+  "since {date}": "自 {date} 起",
+  "until {date}": "至 {date}",
+  "with {person}": "{person} 參加",
+  "{count} steps": {
+    "other": "{count} 個步驟"
+  }
 }

@@ -859,5 +859,22 @@
   "Only a server on this computer can be used.": "Chỉ có thể dùng máy chủ trên máy tính này.",
   "Pick a model to use while recording.": "Chọn mô hình dùng khi ghi âm.",
   "Something went wrong. Try again.": "Đã xảy ra lỗi. Hãy thử lại.",
-  "The model tried to use a tool instead of answering. Try again.": "Mô hình đã cố dùng một công cụ thay vì trả lời. Hãy thử lại."
+  "The model tried to use a tool instead of answering. Try again.": "Mô hình đã cố dùng một công cụ thay vì trả lời. Hãy thử lại.",
+  "Ask's tools": "Công cụ của Hỏi",
+  "Checking the location": "Đang kiểm tra vị trí",
+  "Checking the time": "Đang kiểm tra giờ",
+  "Let Ask search and read your meetings": "Cho phép Hỏi tìm kiếm và đọc các cuộc họp của bạn",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Cho phép Hỏi tìm kiếm và đọc các cuộc họp của bạn, đồng thời kiểm tra ngày giờ, trước khi trả lời. Không có gì rời khỏi máy tính này.",
+  "Listing meetings": "Đang liệt kê cuộc họp",
+  "Listing meetings: {what}": "Đang liệt kê cuộc họp: {what}",
+  "Reading {title}, notes": "Đang đọc {title}, ghi chú",
+  "Reading {title}, transcript {from}–{to}": "Đang đọc {title}, bản chép lời {from}–{to}",
+  "Searching meetings: {what}": "Đang tìm trong cuộc họp: {what}",
+  "a meeting": "một cuộc họp",
+  "since {date}": "từ {date}",
+  "until {date}": "đến {date}",
+  "with {person}": "với {person}",
+  "{count} steps": {
+    "other": "{count} bước"
+  }
 }

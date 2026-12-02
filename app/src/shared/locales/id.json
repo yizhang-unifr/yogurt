@@ -859,5 +859,22 @@
   "Only a server on this computer can be used.": "Hanya server di komputer ini yang dapat digunakan.",
   "Pick a model to use while recording.": "Pilih model untuk digunakan saat merekam.",
   "Something went wrong. Try again.": "Terjadi kesalahan. Coba lagi.",
-  "The model tried to use a tool instead of answering. Try again.": "Model mencoba memakai alat alih-alih menjawab. Coba lagi."
+  "The model tried to use a tool instead of answering. Try again.": "Model mencoba memakai alat alih-alih menjawab. Coba lagi.",
+  "Ask's tools": "Alat Tanya",
+  "Checking the location": "Memeriksa lokasi",
+  "Checking the time": "Memeriksa waktu",
+  "Let Ask search and read your meetings": "Izinkan Tanya mencari dan membaca rapat Anda",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Izinkan Tanya mencari dan membaca rapat Anda, serta memeriksa tanggal dan waktu, sebelum menjawab. Tidak ada yang keluar dari komputer ini.",
+  "Listing meetings": "Menampilkan daftar rapat",
+  "Listing meetings: {what}": "Menampilkan daftar rapat: {what}",
+  "Reading {title}, notes": "Membaca {title}, catatan",
+  "Reading {title}, transcript {from}–{to}": "Membaca {title}, transkrip {from}–{to}",
+  "Searching meetings: {what}": "Mencari di rapat: {what}",
+  "a meeting": "sebuah rapat",
+  "since {date}": "sejak {date}",
+  "until {date}": "sampai {date}",
+  "with {person}": "dengan {person}",
+  "{count} steps": {
+    "other": "{count} langkah"
+  }
 }

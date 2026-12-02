@@ -942,5 +942,25 @@
   "Only a server on this computer can be used.": "Lze použít jen server v tomto počítači.",
   "Pick a model to use while recording.": "Vyberte model pro použití během nahrávání.",
   "Something went wrong. Try again.": "Něco se pokazilo. Zkuste to znovu.",
-  "The model tried to use a tool instead of answering. Try again.": "Model se místo odpovědi pokusil použít nástroj. Zkuste to znovu."
+  "The model tried to use a tool instead of answering. Try again.": "Model se místo odpovědi pokusil použít nástroj. Zkuste to znovu.",
+  "Ask's tools": "Nástroje pro dotazy",
+  "Checking the location": "Zjišťuji polohu",
+  "Checking the time": "Zjišťuji čas",
+  "Let Ask search and read your meetings": "Povolit dotazům prohledávat a číst vaše schůzky",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Povolit dotazům před odpovědí prohledávat a číst vaše schůzky a zjistit datum a čas. Nic neopustí tento počítač.",
+  "Listing meetings": "Vypisuji schůzky",
+  "Listing meetings: {what}": "Vypisuji schůzky: {what}",
+  "Reading {title}, notes": "Čtu {title}, poznámky",
+  "Reading {title}, transcript {from}–{to}": "Čtu {title}, přepis {from}–{to}",
+  "Searching meetings: {what}": "Hledám ve schůzkách: {what}",
+  "a meeting": "schůzka",
+  "since {date}": "od {date}",
+  "until {date}": "do {date}",
+  "with {person}": "s {person}",
+  "{count} steps": {
+    "one": "{count} krok",
+    "few": "{count} kroky",
+    "many": "{count} kroku",
+    "other": "{count} kroků"
+  }
 }

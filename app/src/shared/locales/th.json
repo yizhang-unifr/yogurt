@@ -859,5 +859,22 @@
   "Only a server on this computer can be used.": "ใช้ได้เฉพาะเซิร์ฟเวอร์ในคอมพิวเตอร์เครื่องนี้",
   "Pick a model to use while recording.": "เลือกโมเดลที่จะใช้ระหว่างบันทึก",
   "Something went wrong. Try again.": "เกิดข้อผิดพลาด ลองอีกครั้ง",
-  "The model tried to use a tool instead of answering. Try again.": "โมเดลพยายามใช้เครื่องมือแทนการตอบ ลองอีกครั้ง"
+  "The model tried to use a tool instead of answering. Try again.": "โมเดลพยายามใช้เครื่องมือแทนการตอบ ลองอีกครั้ง",
+  "Ask's tools": "เครื่องมือของการถาม",
+  "Checking the location": "กำลังตรวจสอบตำแหน่ง",
+  "Checking the time": "กำลังตรวจสอบเวลา",
+  "Let Ask search and read your meetings": "ให้การถามค้นหาและอ่านการประชุมของคุณ",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "ให้การถามค้นหาและอ่านการประชุมของคุณ และตรวจสอบวันที่และเวลา ก่อนตอบ ไม่มีสิ่งใดออกไปจากคอมพิวเตอร์เครื่องนี้",
+  "Listing meetings": "กำลังแสดงรายการการประชุม",
+  "Listing meetings: {what}": "กำลังแสดงรายการการประชุม: {what}",
+  "Reading {title}, notes": "กำลังอ่าน {title} บันทึก",
+  "Reading {title}, transcript {from}–{to}": "กำลังอ่าน {title} ข้อความถอดเสียง {from}–{to}",
+  "Searching meetings: {what}": "กำลังค้นหาในการประชุม: {what}",
+  "a meeting": "การประชุม",
+  "since {date}": "ตั้งแต่ {date}",
+  "until {date}": "จนถึง {date}",
+  "with {person}": "กับ {person}",
+  "{count} steps": {
+    "other": "{count} ขั้นตอน"
+  }
 }

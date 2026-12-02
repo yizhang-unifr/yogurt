@@ -892,5 +892,23 @@
   "Only a server on this computer can be used.": "Csak ezen a számítógépen futó szerver használható.",
   "Pick a model to use while recording.": "Válassz modellt a felvétel idejére.",
   "Something went wrong. Try again.": "Hiba történt. Próbáld újra.",
-  "The model tried to use a tool instead of answering. Try again.": "A modell válasz helyett egy eszközt próbált használni. Próbáld újra."
+  "The model tried to use a tool instead of answering. Try again.": "A modell válasz helyett egy eszközt próbált használni. Próbáld újra.",
+  "Ask's tools": "Kérdezés eszközei",
+  "Checking the location": "Hely ellenőrzése",
+  "Checking the time": "Idő ellenőrzése",
+  "Let Ask search and read your meetings": "A Kérdezz kereshet és olvashat a megbeszéléseidben",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "A Kérdezz válasz előtt kereshet és olvashat a megbeszéléseidben, és ellenőrizheti a dátumot és az időt. Semmi sem hagyja el ezt a számítógépet.",
+  "Listing meetings": "Megbeszélések listázása",
+  "Listing meetings: {what}": "Megbeszélések listázása: {what}",
+  "Reading {title}, notes": "{title} olvasása, jegyzetek",
+  "Reading {title}, transcript {from}–{to}": "{title} olvasása, átirat {from}–{to}",
+  "Searching meetings: {what}": "Keresés a megbeszélésekben: {what}",
+  "a meeting": "egy megbeszélés",
+  "since {date}": "{date} óta",
+  "until {date}": "{date}-ig",
+  "with {person}": "{person} részvételével",
+  "{count} steps": {
+    "one": "{count} lépés",
+    "other": "{count} lépés"
+  }
 }

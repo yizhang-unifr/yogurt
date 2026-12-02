@@ -925,5 +925,24 @@
   "Only a server on this computer can be used.": "Só é possível usar um servidor neste computador.",
   "Pick a model to use while recording.": "Escolha um modelo para usar durante a gravação.",
   "Something went wrong. Try again.": "Algo deu errado. Tente novamente.",
-  "The model tried to use a tool instead of answering. Try again.": "O modelo tentou usar uma ferramenta em vez de responder. Tente de novo."
+  "The model tried to use a tool instead of answering. Try again.": "O modelo tentou usar uma ferramenta em vez de responder. Tente de novo.",
+  "Ask's tools": "Ferramentas do Perguntar",
+  "Checking the location": "Verificando a localização",
+  "Checking the time": "Verificando a hora",
+  "Let Ask search and read your meetings": "Deixar o Perguntar pesquisar e ler suas reuniões",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Deixe o Perguntar pesquisar e ler suas reuniões e verificar a data e a hora antes de responder. Nada sai deste computador.",
+  "Listing meetings": "Listando reuniões",
+  "Listing meetings: {what}": "Listando reuniões: {what}",
+  "Reading {title}, notes": "Lendo {title}, notas",
+  "Reading {title}, transcript {from}–{to}": "Lendo {title}, transcrição {from}–{to}",
+  "Searching meetings: {what}": "Pesquisando reuniões: {what}",
+  "a meeting": "uma reunião",
+  "since {date}": "desde {date}",
+  "until {date}": "até {date}",
+  "with {person}": "com {person}",
+  "{count} steps": {
+    "one": "{count} etapa",
+    "many": "{count} etapas",
+    "other": "{count} etapas"
+  }
 }

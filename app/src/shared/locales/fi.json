@@ -913,5 +913,23 @@
   "Only a server on this computer can be used.": "Vain tämän tietokoneen palvelinta voi käyttää.",
   "Pick a model to use while recording.": "Valitse tallennuksen aikana käytettävä malli.",
   "Something went wrong. Try again.": "Jokin meni vikaan. Yritä uudelleen.",
-  "The model tried to use a tool instead of answering. Try again.": "Malli yritti käyttää työkalua vastaamisen sijaan. Yritä uudelleen."
+  "The model tried to use a tool instead of answering. Try again.": "Malli yritti käyttää työkalua vastaamisen sijaan. Yritä uudelleen.",
+  "Ask's tools": "Kysy-työkalut",
+  "Checking the location": "Tarkistetaan sijaintia",
+  "Checking the time": "Tarkistetaan aikaa",
+  "Let Ask search and read your meetings": "Anna Kysy-toiminnon hakea ja lukea kokouksiasi",
+  "Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.": "Anna Kysy-toiminnon hakea ja lukea kokouksiasi sekä tarkistaa päivämäärä ja aika ennen vastaamista. Mitään ei lähetetä tältä tietokoneelta.",
+  "Listing meetings": "Listataan kokouksia",
+  "Listing meetings: {what}": "Listataan kokouksia: {what}",
+  "Reading {title}, notes": "Luetaan {title}, muistiinpanot",
+  "Reading {title}, transcript {from}–{to}": "Luetaan {title}, litterointi {from}–{to}",
+  "Searching meetings: {what}": "Haetaan kokouksista: {what}",
+  "a meeting": "kokous",
+  "since {date}": "{date} alkaen",
+  "until {date}": "{date} asti",
+  "with {person}": "mukana {person}",
+  "{count} steps": {
+    "one": "{count} vaihe",
+    "other": "{count} vaihetta"
+  }
 }

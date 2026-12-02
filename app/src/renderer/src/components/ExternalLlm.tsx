@@ -22,6 +22,8 @@ export type ExternalLlmFormProps = {
   restartRefused: boolean
   onChange(next: ExternalLlmFields): void
   onTest(): void; onSave(): void; onRemoveKey(): void; onRestart(): void
+  /** Ask's tools on or off: saved at once (specs/004-ask-tools, HAR-40) */
+  onAskTools(patch: Partial<ExternalLlmView['askTools']>): void
 }
 
 const fieldsOf = (v: ExternalLlmView): ExternalLlmFields => ({ enabled: v.enabled, baseUrl: v.baseUrl, key: '', liveModel: v.liveModel, afterModel: v.afterModel })
@@ -56,7 +58,8 @@ export function ExternalLlm() {
         })}
         onSave={() => save()}
         onRemoveKey={() => save(true)}
-        onRestart={() => run(async () => setRestartRefused(!(await window.yogurt.externalLlm.restart())))} />}
+        onRestart={() => run(async () => setRestartRefused(!(await window.yogurt.externalLlm.restart())))}
+        onAskTools={(patch) => run(async () => setView(await window.yogurt.externalLlm.askTools(patch)))} />}
     </LoadingContent>
   )
 }
@@ -120,6 +123,14 @@ export function ExternalLlmForm(p: ExternalLlmFormProps) {
         <button type="button" data-testid="external-llm-save" disabled={p.busy} onClick={p.onSave} className="workspace-button settings-action">{t('Save')}</button>
         {view.restartNeeded && <button type="button" data-testid="external-llm-restart" disabled={p.busy} onClick={p.onRestart} className="workspace-button settings-action primary">{t('Restart Yogurt')}</button>}
       </div>
+      {form.enabled && <div className="settings-row">
+        <div className="settings-row-copy">
+          <label htmlFor="ask-tools-meetings" className="settings-label">{t("Ask's tools")}</label>
+          <p id="ask-tools-meetings-description" className="settings-description">{t('Let Ask search and read your meetings, and check the date and time, before it answers. Nothing leaves this computer.')}</p>
+        </div>
+        <SettingsToggle id="ask-tools-meetings" data-testid="ask-tools-meetings" role="switch" aria-checked={view.askTools.meetings} aria-describedby="ask-tools-meetings-description"
+          aria-label={t('Let Ask search and read your meetings')} disabled={p.busy} className="settings-toggle" onClick={() => p.onAskTools({ meetings: !view.askTools.meetings })}><span className="settings-toggle-knob" /></SettingsToggle>
+      </div>}
     </div>
   )
 }

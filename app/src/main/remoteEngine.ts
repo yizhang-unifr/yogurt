@@ -1,6 +1,7 @@
 import { streamCleaner } from '../engine/control'
 import type { EngineMessage } from '../shared/engine-protocol'
 import type { RemoteLlmErrorKind } from '../shared/externalLlm'
+import type { ToolCall, ToolMessage, TurnRequest, TurnResult } from './ask/types'
 import type { ChatRequest, Engine } from './engine'
 
 /**
@@ -60,6 +61,25 @@ const aborted = () => new DOMException('The notes job was stopped', 'AbortError'
 
 const auth = (key: string): Record<string, string> => (key ? { authorization: `Bearer ${key}` } : {})
 
+/** Ask's messages in the OpenAI shape */
+const openAiMessage = (m: ToolMessage): Record<string, unknown> =>
+  m.role === 'tool' ? { role: 'tool', tool_call_id: m.toolCallId, content: m.content }
+    : m.role === 'assistant' && m.toolCalls?.length ? { role: 'assistant', content: m.content, tool_calls: m.toolCalls.map((c) => ({ id: c.id, type: 'function', function: { name: c.name, arguments: c.arguments } })) }
+      : { role: m.role, content: m.content }
+
+/** a call as it streams in: by index, the id and name first, the arguments in pieces */
+type PartialCall = { id?: string; name?: string; arguments: string }
+function gather(into: PartialCall[], calls: unknown, whole: boolean) {
+  if (!Array.isArray(calls)) return
+  calls.forEach((c: { index?: unknown; id?: unknown; function?: { name?: unknown; arguments?: unknown } }, k) => {
+    const at = whole ? into.length : typeof c?.index === 'number' ? c.index : k
+    const p = (into[at] ??= { arguments: '' })
+    if (typeof c?.id === 'string' && c.id) p.id = c.id
+    if (typeof c?.function?.name === 'string' && c.function.name) p.name = c.function.name
+    if (typeof c?.function?.arguments === 'string') p.arguments += c.function.arguments
+  })
+}
+
 /** the models the server offers; a RemoteLlmError when it can't say */
 export async function listModels(baseUrl: string, apiKey: string, fetchFn: typeof fetch = fetch): Promise<string[]> {
   let res: Response
@@ -110,7 +130,10 @@ export class RemoteEngine implements Engine {
 
   async chat(req: ChatRequest, onToken: (text: string) => void, signal?: AbortSignal): Promise<string> {
     try {
-      const text = await this.reply(req, onToken, signal)
+      // a server may add tools of its own to every request (vMLX adds its MCP servers'): none (HAR-01)
+      const { text, calls } = await this.reply(req.messages, { tool_choice: 'none' }, req, onToken, signal)
+      // Yogurt offered no tools: a call is never run, and a reply that is only a call is no answer (HAR-02)
+      if (calls.length && !text.trim()) throw fail('unexpected-tool-call', `the model called ${calls.map((c) => c.name).join(', ')} instead of answering`)
       this.o.report?.({ ok: true })
       return text
     } catch (e) {
@@ -119,7 +142,20 @@ export class RemoteEngine implements Engine {
     }
   }
 
-  private async reply(req: ChatRequest, onToken: (text: string) => void, signal?: AbortSignal): Promise<string> {
+  /** one turn with Ask's tools (specs/004-ask-tools): the last one offers none, so it must answer (HAR-05) */
+  async turn(req: TurnRequest, onToken: (text: string) => void, signal?: AbortSignal): Promise<TurnResult> {
+    const tools = req.final || !req.tools.length ? { tool_choice: 'none' } : { tools: req.tools.map((t) => ({ type: 'function', function: t })), tool_choice: 'auto' }
+    try {
+      const r = await this.reply(req.messages.map(openAiMessage), tools, { maxTokens: req.maxTokens }, onToken, signal)
+      this.o.report?.({ ok: true })
+      return r
+    } catch (e) {
+      if (e instanceof RemoteLlmError) this.o.report?.({ ok: false, kind: e.kind })
+      throw e
+    }
+  }
+
+  private async reply(messages: unknown[], extra: Record<string, unknown>, req: Pick<ChatRequest, 'maxTokens' | 'temperature'>, onToken: (text: string) => void, signal?: AbortSignal): Promise<TurnResult> {
     if (!this.model) throw new Error('No notes model loaded')
     if (signal?.aborted) throw aborted()
     const ctl = new AbortController()
@@ -136,12 +172,11 @@ export class RemoteEngine implements Engine {
         res = await this.fetch(`${this.o.baseUrl}/chat/completions`, {
           method: 'POST', headers: this.headers(true), signal: ctl.signal,
           body: JSON.stringify({
-            model: this.model, messages: req.messages, stream: true,
+            model: this.model, messages, stream: true,
             ...(req.maxTokens ? { max_tokens: req.maxTokens } : {}),
             ...(req.temperature !== undefined ? { temperature: req.temperature } : {}),
             chat_template_kwargs: { enable_thinking: false },
-            // a server may add tools of its own to every request (vMLX adds its MCP servers'): none (HAR-01)
-            tool_choice: 'none',
+            ...extra,
           }),
         })
       } catch (e) { throw why(e, 'no reply') }
@@ -153,11 +188,7 @@ export class RemoteEngine implements Engine {
       const reader = res.body.getReader()
       const decoder = new TextDecoder()
       let pending = '', heard = false, done = false
-      // tools the model called anyway: only their names, never their arguments (HAR-02)
-      const called = new Set<string>()
-      const note = (calls: unknown) => {
-        if (Array.isArray(calls)) for (const c of calls as Array<{ function?: { name?: unknown } }>) if (typeof c?.function?.name === 'string' && c.function.name) called.add(c.function.name)
-      }
+      const partial: PartialCall[] = []
       try {
         while (!done) {
           const { value, done: end } = await reader.read()
@@ -175,7 +206,7 @@ export class RemoteEngine implements Engine {
             let chunk: { choices?: Array<{ delta?: { content?: string | null; tool_calls?: unknown }; message?: { content?: string | null; tool_calls?: unknown } }> }
             try { chunk = JSON.parse(data) } catch { continue }
             const choice = chunk.choices?.[0]
-            note(choice?.delta?.tool_calls); note(choice?.message?.tool_calls)
+            gather(partial, choice?.delta?.tool_calls, false); gather(partial, choice?.message?.tool_calls, true)
             // reasoning_content (thinking) is never shown
             const piece = choice?.delta?.content ?? choice?.message?.content
             if (piece) show(clean.push(piece))
@@ -183,9 +214,8 @@ export class RemoteEngine implements Engine {
         }
       } catch (e) { throw why(e, heard ? 'the reply stalled' : 'no first word') }
       show(clean.end())
-      // Yogurt offered no tools: a call is never run, and a reply that is only a call is no answer (HAR-02)
-      if (called.size && !text.trim()) throw fail('unexpected-tool-call', `the model called ${[...called].join(', ')} instead of answering`)
-      return text
+      const calls: ToolCall[] = partial.filter((p) => p?.name).map((p, k) => ({ id: p.id ?? `call_${k}`, name: p.name!, arguments: p.arguments }))
+      return { text, calls }
     } finally {
       clearTimeout(timer)
       signal?.removeEventListener('abort', stop)

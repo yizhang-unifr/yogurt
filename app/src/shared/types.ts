@@ -230,6 +230,8 @@ export type YogurtApi = {
     save(input: ExternalLlmInput): Promise<ExternalLlmSave>
     /** false while a meeting records */
     restart(): Promise<boolean>
+    /** Ask's tools on or off, saved at once (specs/004-ask-tools) */
+    askTools(input: Partial<ExternalLlmView['askTools']>): Promise<ExternalLlmView>
   }
   backup: {
     /** import waits while a meeting records */
@@ -529,8 +531,10 @@ export type LibrarySource = {
 
 /** One question across meetings and its answer as it is written; sources: what [1], [2]… in the answer point to */
 /** what an answer is doing before its first words: the model loading, searching meetings, or reading what it found */
-export type AskStep = { kind: 'loading' | 'searching' | 'reading'; title?: string; meetings?: number }
-export type ConversationTurn = { id: number; question: string; answer: string; scope?: ContextTarget[]; status: ChatTurn['status']; sources: LibrarySource[]; step?: AskStep }
+export type AskStep = { kind: 'loading' | 'searching' | 'reading' | 'tool'; title?: string; meetings?: number; /** tool: what it is doing, already in the person's language (specs/004-ask-tools) */ label?: string }
+export type ConversationTurn = { id: number; question: string; answer: string; scope?: ContextTarget[]; status: ChatTurn['status']; sources: LibrarySource[]; step?: AskStep
+  /** the tools Ask used for this answer, one line each (specs/004-ask-tools, HAR-39); only while the conversation is open */
+  toolSteps?: string[] }
 export type ConversationView = {
   waitsForTranscript?: boolean
   id: string; title: string; chips: ContextTarget[]; draft: string; draftChips: ContextTarget[]; firstChips: ContextTarget[] | null; turns: ConversationTurn[]
