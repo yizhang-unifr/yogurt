@@ -74,7 +74,8 @@ function placeCitations(nodes: PMNode[], pending: boolean, meetings?: Map<number
   const out: PMNode[] = []
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]
-    if (node.type !== 'citation') { if (node.text) out.push(node); continue }
+    // a formula has no text but stays (specs/005-answer-code, CODE-07)
+    if (node.type !== 'citation') { if (node.text || node.type === 'math') out.push(node); continue }
     while (out.at(-1)?.type === 'text') {
       const previous = out.at(-1)!
       previous.text = previous.text!.trimEnd()
@@ -138,7 +139,7 @@ function placeCitations(nodes: PMNode[], pending: boolean, meetings?: Map<number
 /** Keep passage IDs intact; each paragraph retains its last supporting mark per meeting. */
 export function citationDoc(answer: string, sources: Array<{ n: number; meetingId: string }>, live = false, collapseParagraph = true): PMNode {
   const text = tidyCitations(live ? answer.replace(/\[[\d,\s]*$/, '') : answer, sources)
-  const doc = mdToDoc(outsideCode(text, (t) => t.replace(/\n{2,}/g, '\n')), { streaming: live, codeBlocks: true })
+  const doc = mdToDoc(outsideCode(text, (t) => t.replace(/\n{2,}/g, '\n')), { streaming: live, codeBlocks: true, inlineCode: true, math: true })
   const meetingOf = new Map(sources.map(s => [s.n, s.meetingId]))
   const numbers = new Map<string, number>()
   const lastBlock = (node: PMNode): PMNode => node.content?.length && node.type !== 'paragraph' && node.type !== 'heading' ? lastBlock(node.content.at(-1)!) : node

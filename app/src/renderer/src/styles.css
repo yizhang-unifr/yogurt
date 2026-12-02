@@ -1147,3 +1147,23 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .answer-code-copy { margin-left: auto; }
 .answer-code-block pre { margin: 0; padding: 8px 10px; overflow-x: auto; white-space: pre; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.5; background: rgba(127,127,127,.08); }
 .answer-code-block pre code { font: inherit; background: none; padding: 0; }
+
+/* code colours in an answer (specs/005-answer-code, CODE-06): light and dark */
+.answer-code-block .hljs-keyword, .answer-code-block .hljs-selector-tag, .answer-code-block .hljs-built_in, .answer-code-block .hljs-type { color: #cf222e; }
+.answer-code-block .hljs-string, .answer-code-block .hljs-regexp, .answer-code-block .hljs-attr { color: #0a3069; }
+.answer-code-block .hljs-number, .answer-code-block .hljs-literal, .answer-code-block .hljs-symbol { color: #0550ae; }
+.answer-code-block .hljs-comment, .answer-code-block .hljs-quote { color: #6e7781; font-style: italic; }
+.answer-code-block .hljs-title, .answer-code-block .hljs-title.function_, .answer-code-block .hljs-section { color: #8250df; }
+.answer-code-block .hljs-variable, .answer-code-block .hljs-params, .answer-code-block .hljs-property { color: #953800; }
+.answer-code-block .hljs-meta, .answer-code-block .hljs-tag, .answer-code-block .hljs-name { color: #116329; }
+.answer-math { overflow-x: auto; overflow-y: hidden; margin: 6px 0; }
+.answer-math-raw { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (prefers-color-scheme: dark) {
+  .answer-code-block .hljs-keyword, .answer-code-block .hljs-selector-tag, .answer-code-block .hljs-built_in, .answer-code-block .hljs-type { color: #ff7b72; }
+  .answer-code-block .hljs-string, .answer-code-block .hljs-regexp, .answer-code-block .hljs-attr { color: #a5d6ff; }
+  .answer-code-block .hljs-number, .answer-code-block .hljs-literal, .answer-code-block .hljs-symbol { color: #79c0ff; }
+  .answer-code-block .hljs-comment, .answer-code-block .hljs-quote { color: #8b949e; }
+  .answer-code-block .hljs-title, .answer-code-block .hljs-title.function_, .answer-code-block .hljs-section { color: #d2a8ff; }
+  .answer-code-block .hljs-variable, .answer-code-block .hljs-params, .answer-code-block .hljs-property { color: #ffa657; }
+  .answer-code-block .hljs-meta, .answer-code-block .hljs-tag, .answer-code-block .hljs-name { color: #7ee787; }
+}

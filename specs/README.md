@@ -36,4 +36,4 @@
 | [002](002-accented-english/spec.md) | 口音英语转写 | draft |
 | [003](003-obsidian-export/spec.md) | Obsidian Markdown 导出 | approved |
 | [004](004-ask-tools/spec.md) | Ask 的工具（最小 harness） | approved |
-| [005](005-answer-code/spec.md) | Ask 回答里的代码块 | approved |
+| [005](005-answer-code/spec.md) | Ask 回答里的代码块和数学公式 | approved |

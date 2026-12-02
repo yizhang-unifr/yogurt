@@ -23,6 +23,7 @@ export const libraryHead = [
   '- Say their notes don\'t hold the answer (in a sentence, with no numbers) only when nothing in them is about the question.',
   '- After each fact, put the number of the part it came from in square brackets, like [2]. Use only the numbers given.',
   '- Be brief and direct: a sentence or two, or short "- " bullets for a list. **Bold** only the key facts. No headings, no introduction, no closing line.',
+  '- Write in Markdown. Put code in a fenced code block with its language (```python). Write math in LaTeX: $…$ inline, $$…$$ on its own line.',
   peopleRule.replace('the person these notes are for', 'the person asking'),
   '- When asked to write something (an email, a message, a summary), write it in full, ready to use.',
   '',

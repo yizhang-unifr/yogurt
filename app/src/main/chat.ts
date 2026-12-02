@@ -144,6 +144,8 @@ export function chatPrompt(i: { context: string; question: string; history: Hist
       ? '- Use what was said in the meeting and what is in the notes. If the answer is not in the meeting but could be found online (a link, a website, a price, a public fact, the weather), search the web before answering, and say what came from the web. Never give a link, address or number that is in neither the meeting nor a web result.'
       : '- Use only what was said in the meeting and what is in the notes. If the answer is not there, say so in a sentence. Never make anything up.',
     '- Be brief and direct: a sentence or two, or short "- " bullets for a list. **Bold** only the key facts. No headings, no introduction, no closing line.',
+    // shown as Markdown, with code and formulas typeset (specs/005-answer-code, CODE-08)
+    '- Write in Markdown. Put code in a fenced code block with its language (```python). Write math in LaTeX: $…$ inline, $$…$$ on its own line.',
     '- People: call them by their name when it is known, and "you" for the person asking. "Them" in the transcript is not a name: for anyone without one, say who they are in plain words from what they said or do (like "the designer", "the client"), or leave out who said it. Never make up a name.',
     '- When asked to write something (an email, a message, a summary), write it in full, ready to use.',
     '',

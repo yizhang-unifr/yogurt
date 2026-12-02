@@ -6,7 +6,7 @@
 export type Mark = { type: 'bold' | 'italic' | 'mine' | 'code' } | { type: 'link'; attrs: { href: string } }
 export type PMNode = { type: string; attrs?: Record<string, unknown>; content?: PMNode[]; text?: string; marks?: Mark[] }
 
-type Opts = { streaming?: boolean; inlineCode?: boolean; /** fenced code blocks, kept as written: Ask's answers only (specs/005-answer-code) */ codeBlocks?: boolean }
+type Opts = { streaming?: boolean; inlineCode?: boolean; /** fenced code blocks, kept as written: Ask's answers only (specs/005-answer-code) */ codeBlocks?: boolean; /** LaTeX between $…$, \\(…\\), $$…$$, \\[…\\]: Ask's answers only (CODE-07) */ math?: boolean }
 
 /** an opening fence and its language; the closing fence is the same character, at least as long */
 export const FENCE = /^ {0,3}(`{3,}|~{3,})[\t ]*([\w+#.-]*)[\t ]*$/
@@ -83,6 +83,11 @@ function inline(text: string, o: Opts, marks: Mark[] = []): PMNode[] {
         continue
       }
     }
+    if (o.math) {
+      if (rest.startsWith('\\$')) { buf += '$'; i += 2; continue }
+      const m = mathAt(rest)
+      if (m) { flush(); out.push({ type: 'math', attrs: { tex: m.tex } }); i += m.length; continue }
+    }
     if (rest.startsWith('<mine>')) {
       const end = findClose(text, '</mine>', i + 6)
       if (end !== -1) { wrap(text.slice(i + 6, end), { type: 'mine' }); i = end + 7; continue }
@@ -130,6 +135,39 @@ const para = (text: string, o: Opts): PMNode => {
   return content.length ? { type: 'paragraph', content } : { type: 'paragraph' }
 }
 
+// ---------- math (specs/005-answer-code, CODE-07) ----------
+
+/**
+ * Inline LaTeX at the start of `rest`: \\(…\\), or $…$ where the opening $ is followed by a non-space and the closing
+ * one follows a non-space and is not followed by a digit, so "$5 and $10" stays money. Never across lines; an
+ * unclosed one (still streaming) stays text.
+ */
+function mathAt(rest: string): { tex: string; length: number } | null {
+  const paren = /^\\\((.+?)\\\)/.exec(rest)
+  if (paren) return { tex: paren[1].trim(), length: paren[0].length }
+  if (rest[0] !== '$' || rest[1] === '$' || !rest[1] || /\s/.test(rest[1])) return null
+  for (let j = 1; j < rest.length && rest[j] !== '\n'; j++) {
+    if (rest[j] !== '$' || rest[j - 1] === '\\') continue
+    if (/\s/.test(rest[j - 1]) || /\d/.test(rest[j + 1] ?? '')) continue
+    return { tex: rest.slice(1, j), length: j + 1 }
+  }
+  return null
+}
+
+/** a display formula starting at line `at`: $$…$$ or \\[…\\] on one line, or over several; unclosed is not one */
+function mathBlockAt(lines: string[], at: number): { tex: string; end: number } | null {
+  const line = lines[at].trim()
+  for (const [open, close] of [['$$', '$$'], ['\\[', '\\]']]) {
+    if (!line.startsWith(open)) continue
+    const one = line.length > open.length + close.length - 1 && line.endsWith(close) ? line.slice(open.length, -close.length).trim() : null
+    if (one) return { tex: one, end: at }
+    if (line !== open) return null
+    for (let end = at + 1; end < lines.length; end++) if (lines[end].trim() === close) return { tex: lines.slice(at + 1, end).join('\n').trim(), end }
+    return null
+  }
+  return null
+}
+
 // ---------- blocks ----------
 
 export function mdToDoc(md: string, o: Opts = {}): PMNode {
@@ -156,6 +194,8 @@ export function mdToDoc(md: string, o: Opts = {}): PMNode {
       continue
     }
     const line = raw.replace(/\s+$/, '')
+    const math = o.math ? mathBlockAt(lines, at) : null
+    if (math) { stack = []; content.push({ type: 'mathBlock', attrs: { tex: math.tex } }); at = math.end; continue }
     // a blank line is an empty paragraph: what the person typed comes back as it was
     if (!line.trim()) { stack = []; content.push({ type: 'paragraph' }); continue }
     const item = ITEM.exec(line)
@@ -189,7 +229,7 @@ export function mdToDoc(md: string, o: Opts = {}): PMNode {
   return { type: 'doc', content: content.length ? content : [{ type: 'paragraph' }] }
 }
 
-const hasText = (n: PMNode): boolean => !!n.text?.trim() || !!n.content?.some(hasText)
+const hasText = (n: PMNode): boolean => n.type === 'math' || n.type === 'mathBlock' || !!n.text?.trim() || !!n.content?.some(hasText)
 /** while streaming, a block at the end with no text yet (a bullet whose bold has only just opened) waits for its text, so the dot doesn't drop to it and back */
 function withoutEmptyEnd(nodes: PMNode[]) {
   while (nodes.length && !hasText(nodes.at(-1)!)) nodes.pop()
