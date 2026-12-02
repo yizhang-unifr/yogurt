@@ -1141,7 +1141,8 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .chat-proposal-actions { display: flex; align-items: center; gap: 8px; }
 
 /* code in an answer (specs/005-answer-code) */
-.answer-code-block { margin: 6px 0; border: 1px solid var(--border, rgba(0,0,0,.1)); border-radius: 8px; overflow: hidden; }
+.answer-code-block { margin: 6px 0; border: 1px solid rgba(0,0,0,.16); border-radius: 8px; overflow: hidden; }
+.answer-code-bar { border-bottom: 1px solid rgba(0,0,0,.08); }
 .answer-code-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 2px 10px; font-size: 11px; opacity: .8; }
 .answer-code-language { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .answer-code-copy { margin-left: auto; }
@@ -1159,6 +1160,9 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .answer-math { overflow-x: auto; overflow-y: hidden; margin: 6px 0; }
 .answer-math-raw { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 @media (prefers-color-scheme: dark) {
+  /* the block's edge is easy to see on a dark page too */
+  .answer-code-block { border-color: rgba(255,255,255,.22); }
+  .answer-code-bar { border-bottom: 1px solid rgba(255,255,255,.12); }
   .answer-code-block .hljs-keyword, .answer-code-block .hljs-selector-tag, .answer-code-block .hljs-built_in, .answer-code-block .hljs-type { color: #ff7b72; }
   .answer-code-block .hljs-string, .answer-code-block .hljs-regexp, .answer-code-block .hljs-attr { color: #a5d6ff; }
   .answer-code-block .hljs-number, .answer-code-block .hljs-literal, .answer-code-block .hljs-symbol { color: #79c0ff; }
