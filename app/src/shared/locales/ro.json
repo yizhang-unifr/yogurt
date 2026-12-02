@@ -969,5 +969,18 @@
   "Suggesting a change to {title}": "Se sugerează o modificare pentru {title}",
   "Suggesting a note: {name}": "Se sugerează o notă: {name}",
   "The notes are being written. Try again in a moment.": "Notițele se scriu acum. Încearcă din nou peste un moment.",
-  "Yogurt couldn’t write this.": "Yogurt nu a putut scrie asta."
+  "Yogurt couldn’t write this.": "Yogurt nu a putut scrie asta.",
+  "Allowed": "Permis",
+  "Ask wants to look up where this computer is from its IP address.": "Întrebările vor să afle unde se află acest computer după adresa IP.",
+  "Ask wants to run: {command}": "Întrebările vor să ruleze: {command}",
+  "Ask wants to search the web again: {query}": "Întrebările vor să caute din nou pe web: {query}",
+  "Brave Search API key": "Cheie Brave Search API",
+  "Don’t allow": "Nu permite",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Pentru întrebări precum vremea: trimite adresa ta IP la ipinfo.io, cel mult o dată pe oră.",
+  "Let Ask search the web": "Permite întrebărilor să caute pe web",
+  "Look up location from IP address": "Află locația după adresa IP",
+  "Look up where this computer is from its IP address": "Află unde se află acest computer după adresa IP",
+  "Not allowed": "Nepermis",
+  "Searched the web: {query}": "Căutat pe web: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Folosește Brave Search API cu cheia ta. Doar cuvintele căutate părăsesc acest computer, iar fiecare căutare este afișată."
 }

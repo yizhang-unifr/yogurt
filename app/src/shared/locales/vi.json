@@ -900,5 +900,18 @@
   "Suggesting a change to {title}": "Đang đề xuất thay đổi cho {title}",
   "Suggesting a note: {name}": "Đang đề xuất ghi chú: {name}",
   "The notes are being written. Try again in a moment.": "Ghi chú đang được viết. Hãy thử lại sau giây lát.",
-  "Yogurt couldn’t write this.": "Yogurt không thể ghi nội dung này."
+  "Yogurt couldn’t write this.": "Yogurt không thể ghi nội dung này.",
+  "Allowed": "Đã cho phép",
+  "Ask wants to look up where this computer is from its IP address.": "Hỏi muốn xác định vị trí máy tính này từ địa chỉ IP.",
+  "Ask wants to run: {command}": "Hỏi muốn chạy: {command}",
+  "Ask wants to search the web again: {query}": "Hỏi muốn tìm trên web lần nữa: {query}",
+  "Brave Search API key": "Khóa Brave Search API",
+  "Don’t allow": "Không cho phép",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Cho những câu hỏi như thời tiết: gửi địa chỉ IP của bạn tới ipinfo.io, tối đa mỗi giờ một lần.",
+  "Let Ask search the web": "Cho phép Hỏi tìm trên web",
+  "Look up location from IP address": "Tìm vị trí từ địa chỉ IP",
+  "Look up where this computer is from its IP address": "Tìm vị trí của máy tính này từ địa chỉ IP",
+  "Not allowed": "Không được phép",
+  "Searched the web: {query}": "Đã tìm trên web: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Dùng Brave Search API với khóa của bạn. Chỉ từ khóa tìm kiếm rời khỏi máy tính này và Hỏi hiển thị mỗi lần tìm."
 }

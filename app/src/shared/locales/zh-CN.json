@@ -900,5 +900,18 @@
   "Suggesting a change to {title}": "正在建议修改 {title}",
   "Suggesting a note: {name}": "正在建议笔记：{name}",
   "The notes are being written. Try again in a moment.": "笔记正在生成，请稍后再试。",
-  "Yogurt couldn’t write this.": "Yogurt 无法写入。"
+  "Yogurt couldn’t write this.": "Yogurt 无法写入。",
+  "Allowed": "已允许",
+  "Ask wants to look up where this computer is from its IP address.": "提问想根据 IP 地址查找这台电脑所在的位置。",
+  "Ask wants to run: {command}": "提问想运行：{command}",
+  "Ask wants to search the web again: {query}": "提问想再次搜索网页：{query}",
+  "Brave Search API key": "Brave Search API 密钥",
+  "Don’t allow": "不允许",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "用于天气之类的问题：把你的 IP 地址发送给 ipinfo.io，每小时最多一次。",
+  "Let Ask search the web": "允许提问搜索网页",
+  "Look up location from IP address": "根据 IP 地址查找位置",
+  "Look up where this computer is from its IP address": "根据 IP 地址查找这台电脑所在的位置",
+  "Not allowed": "未允许",
+  "Searched the web: {query}": "已搜索网页：{query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "用你的密钥调用 Brave Search API。只有搜索词会离开这台电脑，每次搜索都会显示出来。"
 }

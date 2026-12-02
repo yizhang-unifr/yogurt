@@ -24,7 +24,7 @@ export type ExternalLlmFormProps = {
   onChange(next: ExternalLlmFields): void
   onTest(): void; onSave(): void; onRemoveKey(): void; onRestart(): void
   /** Ask's tools on or off: saved at once (specs/004-ask-tools, HAR-40) */
-  onAskTools(patch: Partial<ExternalLlmView['askTools']>): void
+  onAskTools(patch: Parameters<Window['yogurt']['externalLlm']['askTools']>[0]): void
 }
 
 const fieldsOf = (v: ExternalLlmView): ExternalLlmFields => ({ enabled: v.enabled, baseUrl: v.baseUrl, key: '', liveModel: v.liveModel, afterModel: v.afterModel })
@@ -141,6 +141,37 @@ export function ExternalLlmForm(p: ExternalLlmFormProps) {
           disabled={p.busy} className="settings-toggle" onClick={() => p.onAskTools({ memory: !view.askTools.memory })}><span className="settings-toggle-knob" /></SettingsToggle>
       </div>}
       {form.enabled && view.askTools.memory && <AskMemorySettings />}
+      {form.enabled && <div className="settings-row">
+        <div className="settings-row-copy">
+          <label htmlFor="ask-tools-web" className="settings-label">{t('Let Ask search the web')}</label>
+          <p id="ask-tools-web-description" className="settings-description">{t('Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.')}</p>
+        </div>
+        <SettingsToggle id="ask-tools-web" data-testid="ask-tools-web" role="switch" aria-checked={view.askTools.web} aria-describedby="ask-tools-web-description"
+          disabled={p.busy} className="settings-toggle" onClick={() => p.onAskTools({ web: !view.askTools.web })}><span className="settings-toggle-knob" /></SettingsToggle>
+      </div>}
+      {form.enabled && view.askTools.web && <WebKeyRow hasKey={view.askTools.webKey} busy={p.busy} onSave={(webKey) => p.onAskTools({ webKey })} onRemove={() => p.onAskTools({ removeWebKey: true })} />}
+      {form.enabled && <div className="settings-row">
+        <div className="settings-row-copy">
+          <label htmlFor="ask-tools-ip" className="settings-label">{t('Look up location from IP address')}</label>
+          <p id="ask-tools-ip-description" className="settings-description">{t('For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.')}</p>
+        </div>
+        <SettingsToggle id="ask-tools-ip" data-testid="ask-tools-ip" role="switch" aria-checked={view.askTools.ipLocation} aria-describedby="ask-tools-ip-description"
+          disabled={p.busy} className="settings-toggle" onClick={() => p.onAskTools({ ipLocation: !view.askTools.ipLocation })}><span className="settings-toggle-knob" /></SettingsToggle>
+      </div>}
     </div>
   )
+}
+
+/** the Brave Search key: typed in and sent once, never shown again (HAR-23) */
+function WebKeyRow({ hasKey, busy, onSave, onRemove }: { hasKey: boolean; busy: boolean; onSave(key: string): void; onRemove(): void }) {
+  const [key, setKey] = useState('')
+  return <div className="settings-row">
+    <div className="settings-row-copy">
+      <label htmlFor="ask-tools-web-key" className="settings-label">{t('Brave Search API key')}</label>
+      {hasKey && <p className="settings-description">{t('A key is saved. Type a new one to replace it.')}</p>}
+    </div>
+    <input id="ask-tools-web-key" data-testid="ask-tools-web-key" type="password" value={key} spellCheck={false} autoComplete="off" onChange={(e) => setKey(e.target.value)} className="settings-name-field" />
+    <button type="button" data-testid="ask-tools-web-key-save" disabled={busy || !key.trim()} onClick={() => { onSave(key); setKey('') }} className="workspace-button settings-action">{t('Save')}</button>
+    {hasKey && <button type="button" data-testid="ask-tools-web-key-remove" disabled={busy} onClick={onRemove} className="workspace-button settings-action">{t('Remove')}</button>}
+  </div>
 }

@@ -231,7 +231,7 @@ export type YogurtApi = {
     /** false while a meeting records */
     restart(): Promise<boolean>
     /** Ask's tools on or off, saved at once (specs/004-ask-tools) */
-    askTools(input: Partial<ExternalLlmView['askTools']>): Promise<ExternalLlmView>
+    askTools(input: Partial<Omit<ExternalLlmView['askTools'], 'webKey'>> & { webKey?: string; removeWebKey?: boolean }): Promise<ExternalLlmView>
   }
   /** Ask's memory (specs/004-ask-tools): Settings → Memory, and Undo under an answer */
   askMemory: {
@@ -241,6 +241,8 @@ export type YogurtApi = {
     clear(): Promise<number>
     undo(key: string): Promise<boolean>
   }
+  /** Allow or Don't allow, for what Ask asked under an answer (specs/004-ask-tools) */
+  askApprovals: { answer(key: string, allow: boolean): Promise<boolean> }
   /** what Ask proposed to write: applied, discarded or undone only by the person (specs/004-ask-tools) */
   askWrites: {
     apply(key: string): Promise<{ ok: true } | { ok: false; problem: 'gone' | 'changed' | 'busy' | 'unsafe' | 'failed' }>
@@ -552,7 +554,9 @@ export type ConversationTurn = { id: number; question: string; answer: string; s
   /** what Ask remembered or forgot for this answer, each with the key that undoes it (HAR-19) */
   memoryWrites?: Array<{ key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }>
   /** changes Ask proposes to notes or Obsidian notes, applied only by the person (HAR-33, HAR-34) */
-  proposals?: Array<{ key: string; kind: 'notes' | 'obsidian'; title: string; before: string | null; after: string }> }
+  proposals?: Array<{ key: string; kind: 'notes' | 'obsidian'; title: string; before: string | null; after: string }>
+  /** what Ask asked the person to allow, and what they decided (HAR-36) */
+  approvals?: Array<{ key: string; kind: 'web' | 'location' | 'shell'; text: string; state: 'pending' | 'allowed' | 'denied' }> }
 export type ConversationView = {
   waitsForTranscript?: boolean
   id: string; title: string; chips: ContextTarget[]; draft: string; draftChips: ContextTarget[]; firstChips: ContextTarget[] | null; turns: ConversationTurn[]

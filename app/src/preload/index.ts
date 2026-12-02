@@ -288,6 +288,9 @@ const api: YogurtApi = {
     clear: () => ipcRenderer.invoke('ask-memory:clear'),
     undo: (key) => ipcRenderer.invoke('ask-memory:undo', key),
   },
+  askApprovals: {
+    answer: (key, allow) => ipcRenderer.invoke('ask-approvals:answer', key, allow),
+  },
   askWrites: {
     apply: (key) => ipcRenderer.invoke('ask-writes:apply', key),
     discard: (key) => ipcRenderer.invoke('ask-writes:discard', key),

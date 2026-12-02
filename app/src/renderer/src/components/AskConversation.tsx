@@ -7,7 +7,7 @@ import { attachContext, mentionAt, type ContextTarget } from '../../../shared/as
 import type { AskStep, ConversationTurn, ConversationView, LibrarySource } from '../../../shared/types'
 import { moreItems, t } from '../../../shared/i18n'
 import { stepText, STEP_EVERY_MS } from '../../../shared/askStep'
-import { ToolSteps, TurnMemory, TurnProposals } from './AskToolSteps'
+import { ToolSteps, TurnApprovals, TurnMemory, TurnProposals } from './AskToolSteps'
 import { dayLabel } from '../dates'
 import { useSmoothText } from '../useSmoothText'
 import { AnswerText } from './AnswerText'
@@ -396,6 +396,7 @@ function Turn({ turn, chat, panel, showCopy, onSource, onRetry, retryDisabled }:
     {answer && !live && <div className="chat-answer-actions"><button className="text-action chat-copy-action" data-testid="chat-copy-answer" aria-label={copied ? t('Copied') : t('Copy answer')} onClick={() => {
       void navigator.clipboard.writeText(turn.answer).then(() => { setCopied(true); setFailed(false) }).catch(() => setFailed(true))
     }}><Swap show={copied ? 'done' : 'copy'} options={{ copy: <Copy className="flex-none" size={13} />, done: <Check size={13} /> }} /><SwapText text={copied ? t('Copied') : t('Copy')} /></button>{turn.scope && <AnswerScope chips={turn.scope} />}<span role="status" className={failed ? 'text-danger' : 'sr-only'}>{failed ? t("Yogurt couldn't copy.") : copied ? t('Copied') : ''}</span></div>}
+    {turn.approvals && <TurnApprovals approvals={turn.approvals} />}
     {!live && turn.proposals && <TurnProposals proposals={turn.proposals} />}
     {turn.memoryWrites && <TurnMemory lines={turn.memoryWrites} />}
     {!live && turn.toolSteps && <ToolSteps steps={turn.toolSteps} />}

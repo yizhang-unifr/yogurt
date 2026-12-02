@@ -900,5 +900,18 @@
   "Suggesting a change to {title}": "正在建議修改 {title}",
   "Suggesting a note: {name}": "正在建議筆記：{name}",
   "The notes are being written. Try again in a moment.": "筆記正在產生，請稍後再試。",
-  "Yogurt couldn’t write this.": "Yogurt 無法寫入。"
+  "Yogurt couldn’t write this.": "Yogurt 無法寫入。",
+  "Allowed": "已允許",
+  "Ask wants to look up where this computer is from its IP address.": "提問想根據 IP 位址查詢這台電腦所在的位置。",
+  "Ask wants to run: {command}": "提問想執行：{command}",
+  "Ask wants to search the web again: {query}": "提問想再次搜尋網路：{query}",
+  "Brave Search API key": "Brave Search API 金鑰",
+  "Don’t allow": "不允許",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "用於天氣之類的問題：把你的 IP 位址傳送給 ipinfo.io，每小時最多一次。",
+  "Let Ask search the web": "允許提問搜尋網路",
+  "Look up location from IP address": "根據 IP 位址查詢位置",
+  "Look up where this computer is from its IP address": "根據 IP 位址查詢這台電腦所在的位置",
+  "Not allowed": "未允許",
+  "Searched the web: {query}": "已搜尋網路：{query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "用你的金鑰呼叫 Brave Search API。只有搜尋字詞會離開這台電腦，每次搜尋都會顯示出來。"
 }

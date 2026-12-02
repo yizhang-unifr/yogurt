@@ -962,5 +962,18 @@
   "Suggesting a change to {title}": "מציע שינוי ב-{title}",
   "Suggesting a note: {name}": "מציע הערה: {name}",
   "The notes are being written. Try again in a moment.": "ההערות נכתבות כעת. נסו שוב בעוד רגע.",
-  "Yogurt couldn’t write this.": "Yogurt לא הצליח לכתוב את זה."
+  "Yogurt couldn’t write this.": "Yogurt לא הצליח לכתוב את זה.",
+  "Allowed": "מותר",
+  "Ask wants to look up where this computer is from its IP address.": "השאלות רוצות לברר היכן המחשב הזה נמצא לפי כתובת ה-IP שלו.",
+  "Ask wants to run: {command}": "השאלות רוצות להריץ: {command}",
+  "Ask wants to search the web again: {query}": "השאלות רוצות לחפש שוב באינטרנט: {query}",
+  "Brave Search API key": "מפתח Brave Search API",
+  "Don’t allow": "לא לאפשר",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "לשאלות כמו מזג האוויר: שולח את כתובת ה-IP שלך ל-ipinfo.io, לכל היותר פעם בשעה.",
+  "Let Ask search the web": "לאפשר לשאלות לחפש באינטרנט",
+  "Look up location from IP address": "איתור מיקום לפי כתובת IP",
+  "Look up where this computer is from its IP address": "לברר היכן המחשב הזה נמצא לפי כתובת ה-IP שלו",
+  "Not allowed": "לא הותר",
+  "Searched the web: {query}": "חיפוש באינטרנט: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "משתמש ב-Brave Search API עם המפתח שלך. רק מילות החיפוש יוצאות מהמחשב הזה, וכל חיפוש מוצג."
 }

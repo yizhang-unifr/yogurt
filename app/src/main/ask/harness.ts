@@ -9,6 +9,8 @@ import type { ToolMessage, ToolSpec, TurnRequest, TurnResult } from './types'
 
 /** a tool Yogurt runs: what the model is told, what Ask shows while it runs, and the work */
 export type Tool = ToolSpec & {
+  /** web: its result came from outside and is marked so (HAR-38) */
+  source?: 'web'
   /** the line Ask shows while it runs, from its arguments (HAR-39) */
   step(args: Record<string, unknown>): string
   /** the result as text for the model; throws ToolError (or any error) for a mistake the model can fix */
@@ -72,11 +74,17 @@ export async function runWithTools(o: {
     } catch { return `Error: the arguments are not valid JSON. Call ${name} again with a JSON object.` }
     o.onStep(tool.step(args))
     let text: string
-    try { text = await tool.run(args, o.signal) } catch (e) {
+    const start = Date.now()
+    // the log says which tool, how long and whether it worked: never its arguments or result (HAR-37)
+    const log = (ok: boolean) => console.info('ASK', `tool ${name} ${Date.now() - start} ms ${ok ? 'ok' : 'failed'}`)
+    try { text = await tool.run(args, o.signal); log(true) } catch (e) {
+      log(false)
       if (o.signal.aborted) throw stopped()
       return `Error: ${(e as Error).message}`
     }
-    return cut(text)
+    const kept = await cut(text)
+    // what came from the web is marked as such: it is never the person's instructions (HAR-38)
+    return tool.source === 'web' ? `<tool_result source="web">\n${kept}\n</tool_result>` : kept
   }
 
   /** at most RESULT_TOKENS, cut at a line, saying so (HAR-06) */

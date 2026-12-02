@@ -900,5 +900,18 @@
   "Suggesting a change to {title}": "กำลังแนะนำการเปลี่ยนแปลงใน {title}",
   "Suggesting a note: {name}": "กำลังแนะนำบันทึก: {name}",
   "The notes are being written. Try again in a moment.": "กำลังเขียนบันทึกอยู่ ลองอีกครั้งในอีกสักครู่",
-  "Yogurt couldn’t write this.": "Yogurt เขียนสิ่งนี้ไม่ได้"
+  "Yogurt couldn’t write this.": "Yogurt เขียนสิ่งนี้ไม่ได้",
+  "Allowed": "อนุญาตแล้ว",
+  "Ask wants to look up where this computer is from its IP address.": "การถามต้องการหาตำแหน่งของคอมพิวเตอร์เครื่องนี้จากที่อยู่ IP",
+  "Ask wants to run: {command}": "การถามต้องการเรียกใช้: {command}",
+  "Ask wants to search the web again: {query}": "การถามต้องการค้นหาเว็บอีกครั้ง: {query}",
+  "Brave Search API key": "คีย์ Brave Search API",
+  "Don’t allow": "ไม่อนุญาต",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "สำหรับคำถามอย่างสภาพอากาศ: ส่งที่อยู่ IP ของคุณไปยัง ipinfo.io ไม่เกินชั่วโมงละครั้ง",
+  "Let Ask search the web": "ให้การถามค้นหาเว็บ",
+  "Look up location from IP address": "หาตำแหน่งจากที่อยู่ IP",
+  "Look up where this computer is from its IP address": "หาตำแหน่งของคอมพิวเตอร์เครื่องนี้จากที่อยู่ IP",
+  "Not allowed": "ไม่ได้รับอนุญาต",
+  "Searched the web: {query}": "ค้นหาเว็บแล้ว: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "ใช้ Brave Search API ด้วยคีย์ของคุณ มีเพียงคำค้นหาที่ออกจากคอมพิวเตอร์เครื่องนี้ และการถามจะแสดงการค้นหาทุกครั้ง"
 }

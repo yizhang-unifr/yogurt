@@ -24,9 +24,9 @@ describe('the switch', () => {
 
   it('HAR-40: reading meetings is on by default, turns off and on at once (no restart), and ignores anything malformed', async () => {
     hookExternalLlm({ file, env: {}, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
-    expect(((await call('external-llm:get')) as ExternalLlmView).askTools).toEqual({ meetings: true, memory: true })
+    expect(((await call('external-llm:get')) as ExternalLlmView).askTools).toEqual({ meetings: true, memory: true, web: false, ipLocation: false, webKey: false })
     const off = await call('external-llm:ask-tools', { meetings: false }) as ExternalLlmView
-    expect(off.askTools).toEqual({ meetings: false, memory: true })
+    expect(off.askTools).toMatchObject({ meetings: false, memory: true })
     expect(off.restartNeeded).toBe(false)
     expect(loadSettings(file).askTools).toEqual({ meetings: false })
     await call('external-llm:ask-tools', { meetings: 'no', shell: true })
@@ -34,10 +34,26 @@ describe('the switch', () => {
     await call('external-llm:ask-tools', { meetings: true, memory: false })
     expect(loadSettings(file).askTools).toEqual({ meetings: true, memory: false })
   })
+  it('HAR-23: the web search key is saved on this computer and never sent back to the window; the environment can give it instead', async () => {
+    hookExternalLlm({ file, env: {}, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
+    const v = await call('external-llm:ask-tools', { web: true, webKey: 'typed-brave-key' }) as ExternalLlmView
+    expect(v.askTools).toMatchObject({ web: true, webKey: true })
+    expect(JSON.stringify(v)).not.toContain('typed-brave-key')
+    expect(loadSettings(file).webSearch).toEqual({ apiKey: 'typed-brave-key' })
+    expect((await call('external-llm:ask-tools', { removeWebKey: true }) as ExternalLlmView).askTools.webKey).toBe(false)
+    handlers = new Map()
+    hookExternalLlm({ file, env: { YOGURT_BRAVE_API_KEY: 'from-env' }, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
+    expect(((await call('external-llm:get')) as ExternalLlmView).askTools.webKey).toBe(true)
+  })
+  it('HAR-17: the IP lookup turns on and off like the others', async () => {
+    hookExternalLlm({ file, env: {}, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
+    expect(((await call('external-llm:ask-tools', { ipLocation: true })) as ExternalLlmView).askTools.ipLocation).toBe(true)
+    expect(loadSettings(file).askTools).toEqual({ ipLocation: true })
+  })
 })
 
 describe('the form', () => {
-  const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true, memory: true } }
+  const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true, memory: true, web: false, ipLocation: false, webKey: false } }
   const noop = () => {}
   const props = (over: Partial<ExternalLlmFormProps> = {}): ExternalLlmFormProps => ({
     view, form: { enabled: true, baseUrl: view.baseUrl, key: '', liveModel: 'small', afterModel: '' }, models: [], busy: false, test: null, problem: null, restartRefused: false,
@@ -48,7 +64,7 @@ describe('the form', () => {
     expect(out).toContain("Ask's tools")
     expect(out).toMatch(/data-testid="ask-tools-meetings"[^>]*aria-checked="true"|aria-checked="true"[^>]*data-testid="ask-tools-meetings"/)
     expect(out).toContain('Let Ask search and read your meetings')
-    const offed = html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { meetings: false, memory: true } } })))
+    const offed = html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { ...view.askTools, meetings: false } } })))
     expect(offed).toMatch(/data-testid="ask-tools-meetings"[^>]*aria-checked="false"|aria-checked="false"[^>]*data-testid="ask-tools-meetings"/)
   })
   it('HAR-40: memory has its own switch, and its list shows while it is on', () => {
@@ -56,7 +72,21 @@ describe('the form', () => {
     expect(out).toMatch(/data-testid="ask-tools-memory"[^>]*aria-checked="true"|aria-checked="true"[^>]*data-testid="ask-tools-memory"/)
     expect(out).toContain('Let Ask remember facts between conversations')
     expect(out).toContain('data-testid="ask-memory"')
-    expect(html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { meetings: true, memory: false } } })))).not.toContain('data-testid="ask-memory"')
+    expect(html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { ...view.askTools, memory: false } } })))).not.toContain('data-testid="ask-memory"')
+  })
+  it('HAR-40: web search is off, and with it on asks for the Brave key without showing a saved one', () => {
+    const out = html(createElement(ExternalLlmForm, props()))
+    expect(out).toMatch(/data-testid="ask-tools-web"[^>]*aria-checked="false"|aria-checked="false"[^>]*data-testid="ask-tools-web"/)
+    expect(out).not.toContain('data-testid="ask-tools-web-key"')
+    const on = html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { ...view.askTools, web: true, webKey: true } } })))
+    expect(on).toContain('data-testid="ask-tools-web-key"')
+    expect(on).toContain('type="password"')
+    expect(on).toContain('Only the search words leave this computer')
+  })
+  it('HAR-17: the IP lookup switch says it sends the IP address to a service', () => {
+    const out = html(createElement(ExternalLlmForm, props()))
+    expect(out).toMatch(/data-testid="ask-tools-ip"[^>]*aria-checked="false"|aria-checked="false"[^>]*data-testid="ask-tools-ip"/)
+    expect(out).toContain('sends your IP address to ipinfo.io')
   })
   it('HAR-40: with the server off there are no tool switches', () => {
     expect(html(createElement(ExternalLlmForm, props({ form: { ...props().form, enabled: false } })))).not.toContain('ask-tools-meetings')

@@ -90,7 +90,9 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   /** the notes model behind an OpenAI-compatible server on this computer (remoteEngine.ts); off unless turned on */
   externalLlm?: ExternalLlmSettings
   /** Ask's own tools, each on or off (specs/004-ask-tools); a missing switch is its default */
-  askTools?: { meetings?: boolean; memory?: boolean } }
+  askTools?: { meetings?: boolean; memory?: boolean; web?: boolean; ipLocation?: boolean }
+  /** Ask's web search (specs/004-ask-tools): the Brave Search API key, only on this computer */
+  webSearch?: { apiKey?: string } }
 
 /** "English only" unless Multi-language was picked */
 export const spokenSetting = (s: Settings): Spoken => spokenOf(s.spoken)

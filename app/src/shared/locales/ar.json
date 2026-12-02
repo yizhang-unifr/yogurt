@@ -1017,5 +1017,18 @@
   "Suggesting a change to {title}": "جارٍ اقتراح تغيير على {title}",
   "Suggesting a note: {name}": "جارٍ اقتراح ملاحظة: {name}",
   "The notes are being written. Try again in a moment.": "تتم كتابة الملاحظات الآن. حاول مرة أخرى بعد لحظة.",
-  "Yogurt couldn’t write this.": "تعذّر على Yogurt كتابة هذا."
+  "Yogurt couldn’t write this.": "تعذّر على Yogurt كتابة هذا.",
+  "Allowed": "مسموح",
+  "Ask wants to look up where this computer is from its IP address.": "يريد «اسأل» معرفة موقع هذا الكمبيوتر من عنوان IP الخاص به.",
+  "Ask wants to run: {command}": "يريد «اسأل» تشغيل: {command}",
+  "Ask wants to search the web again: {query}": "يريد «اسأل» البحث في الويب مرة أخرى: {query}",
+  "Brave Search API key": "مفتاح Brave Search API",
+  "Don’t allow": "عدم السماح",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "لأسئلة مثل الطقس: يرسل عنوان IP الخاص بك إلى ipinfo.io، مرة واحدة في الساعة على الأكثر.",
+  "Let Ask search the web": "السماح لـ«اسأل» بالبحث في الويب",
+  "Look up location from IP address": "تحديد الموقع من عنوان IP",
+  "Look up where this computer is from its IP address": "تحديد موقع هذا الكمبيوتر من عنوان IP الخاص به",
+  "Not allowed": "غير مسموح",
+  "Searched the web: {query}": "تم البحث في الويب: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "يستخدم Brave Search API بمفتاحك. لا يغادر هذا الكمبيوتر سوى كلمات البحث، ويعرض «اسأل» كل عملية بحث."
 }

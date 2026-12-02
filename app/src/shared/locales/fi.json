@@ -955,5 +955,18 @@
   "Suggesting a change to {title}": "Ehdotetaan muutosta: {title}",
   "Suggesting a note: {name}": "Ehdotetaan muistiinpanoa: {name}",
   "The notes are being written. Try again in a moment.": "Muistiinpanoja kirjoitetaan parhaillaan. Yritä hetken päästä uudelleen.",
-  "Yogurt couldn’t write this.": "Yogurt ei voinut kirjoittaa tätä."
+  "Yogurt couldn’t write this.": "Yogurt ei voinut kirjoittaa tätä.",
+  "Allowed": "Sallittu",
+  "Ask wants to look up where this computer is from its IP address.": "Kysy haluaa selvittää tämän tietokoneen sijainnin IP-osoitteesta.",
+  "Ask wants to run: {command}": "Kysy haluaa suorittaa: {command}",
+  "Ask wants to search the web again: {query}": "Kysy haluaa hakea verkosta uudelleen: {query}",
+  "Brave Search API key": "Brave Search API -avain",
+  "Don’t allow": "Älä salli",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Esimerkiksi säätä koskeviin kysymyksiin: lähettää IP-osoitteesi ipinfo.io-palveluun enintään kerran tunnissa.",
+  "Let Ask search the web": "Anna Kysy-toiminnon hakea verkosta",
+  "Look up location from IP address": "Hae sijainti IP-osoitteesta",
+  "Look up where this computer is from its IP address": "Selvitä tämän tietokoneen sijainti IP-osoitteesta",
+  "Not allowed": "Ei sallittu",
+  "Searched the web: {query}": "Haettu verkosta: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Käyttää Brave Search APIa avaimellasi. Vain hakusanat lähtevät tältä tietokoneelta, ja jokainen haku näytetään."
 }

@@ -983,5 +983,18 @@
   "Suggesting a change to {title}": "Пропоную зміну: {title}",
   "Suggesting a note: {name}": "Пропоную нотатку: {name}",
   "The notes are being written. Try again in a moment.": "Нотатки зараз пишуться. Спробуйте ще раз за хвилину.",
-  "Yogurt couldn’t write this.": "Yogurt не вдалося це записати."
+  "Yogurt couldn’t write this.": "Yogurt не вдалося це записати.",
+  "Allowed": "Дозволено",
+  "Ask wants to look up where this computer is from its IP address.": "Запитання хочуть визначити, де цей комп’ютер, за його IP-адресою.",
+  "Ask wants to run: {command}": "Запитання хочуть виконати: {command}",
+  "Ask wants to search the web again: {query}": "Запитання хочуть знову пошукати в інтернеті: {query}",
+  "Brave Search API key": "Ключ Brave Search API",
+  "Don’t allow": "Не дозволяти",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Для запитань на кшталт погоди: надсилає вашу IP-адресу на ipinfo.io не частіше разу на годину.",
+  "Let Ask search the web": "Дозволити запитанням шукати в інтернеті",
+  "Look up location from IP address": "Визначати розташування за IP-адресою",
+  "Look up where this computer is from its IP address": "Визначити, де цей комп’ютер, за IP-адресою",
+  "Not allowed": "Не дозволено",
+  "Searched the web: {query}": "Пошук в інтернеті: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Використовує Brave Search API з вашим ключем. Цей комп’ютер залишають лише слова запиту, і кожен пошук показується."
 }

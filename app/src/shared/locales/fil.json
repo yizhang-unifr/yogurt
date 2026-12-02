@@ -949,5 +949,18 @@
   "Suggesting a change to {title}": "Nagmumungkahi ng pagbabago sa {title}",
   "Suggesting a note: {name}": "Nagmumungkahi ng tala: {name}",
   "The notes are being written. Try again in a moment.": "Isinusulat pa ang mga tala. Subukan ulit mamaya.",
-  "Yogurt couldn’t write this.": "Hindi ito naisulat ng Yogurt."
+  "Yogurt couldn’t write this.": "Hindi ito naisulat ng Yogurt.",
+  "Allowed": "Pinayagan",
+  "Ask wants to look up where this computer is from its IP address.": "Gustong alamin ng Magtanong kung nasaan ang computer na ito mula sa IP address nito.",
+  "Ask wants to run: {command}": "Gustong patakbuhin ng Magtanong: {command}",
+  "Ask wants to search the web again: {query}": "Gustong maghanap ulit sa web ng Magtanong: {query}",
+  "Brave Search API key": "Brave Search API key",
+  "Don’t allow": "Huwag payagan",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Para sa mga tanong gaya ng panahon: ipinapadala ang iyong IP address sa ipinfo.io, hanggang isang beses kada oras.",
+  "Let Ask search the web": "Hayaang maghanap sa web ang Magtanong",
+  "Look up location from IP address": "Hanapin ang lokasyon mula sa IP address",
+  "Look up where this computer is from its IP address": "Alamin kung nasaan ang computer na ito mula sa IP address nito",
+  "Not allowed": "Hindi pinayagan",
+  "Searched the web: {query}": "Hinanap sa web: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Gumagamit ng Brave Search API gamit ang iyong key. Ang mga salitang hinahanap lang ang lumalabas sa computer na ito, at ipinapakita ng Magtanong ang bawat paghahanap."
 }

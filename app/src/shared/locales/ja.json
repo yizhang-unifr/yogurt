@@ -900,5 +900,18 @@
   "Suggesting a change to {title}": "{title}への変更を提案中",
   "Suggesting a note: {name}": "ノートを提案中：{name}",
   "The notes are being written. Try again in a moment.": "メモを作成中です。少ししてからもう一度お試しください。",
-  "Yogurt couldn’t write this.": "Yogurtはこれを書き込めませんでした。"
+  "Yogurt couldn’t write this.": "Yogurtはこれを書き込めませんでした。",
+  "Allowed": "許可しました",
+  "Ask wants to look up where this computer is from its IP address.": "質問は、IPアドレスからこのコンピュータの場所を調べようとしています。",
+  "Ask wants to run: {command}": "質問は次を実行しようとしています：{command}",
+  "Ask wants to search the web again: {query}": "質問はもう一度Webを検索しようとしています：{query}",
+  "Brave Search API key": "Brave Search APIキー",
+  "Don’t allow": "許可しない",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "天気などの質問用：IPアドレスをipinfo.ioに送信します（最大1時間に1回）。",
+  "Let Ask search the web": "質問でWebを検索できるようにする",
+  "Look up location from IP address": "IPアドレスから場所を調べる",
+  "Look up where this computer is from its IP address": "IPアドレスからこのコンピュータの場所を調べる",
+  "Not allowed": "許可されていません",
+  "Searched the web: {query}": "Webを検索しました：{query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "あなたのキーでBrave Search APIを使います。このコンピュータから送られるのは検索語だけで、各検索は表示されます。"
 }

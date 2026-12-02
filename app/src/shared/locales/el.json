@@ -952,5 +952,18 @@
   "Suggesting a change to {title}": "Πρόταση αλλαγής σε {title}",
   "Suggesting a note: {name}": "Πρόταση σημείωσης: {name}",
   "The notes are being written. Try again in a moment.": "Οι σημειώσεις γράφονται τώρα. Δοκιμάστε ξανά σε λίγο.",
-  "Yogurt couldn’t write this.": "Το Yogurt δεν μπόρεσε να το γράψει."
+  "Yogurt couldn’t write this.": "Το Yogurt δεν μπόρεσε να το γράψει.",
+  "Allowed": "Επιτράπηκε",
+  "Ask wants to look up where this computer is from its IP address.": "Οι ερωτήσεις θέλουν να βρουν πού βρίσκεται αυτός ο υπολογιστής από τη διεύθυνση IP.",
+  "Ask wants to run: {command}": "Οι ερωτήσεις θέλουν να εκτελέσουν: {command}",
+  "Ask wants to search the web again: {query}": "Οι ερωτήσεις θέλουν να ψάξουν ξανά στον ιστό: {query}",
+  "Brave Search API key": "Κλειδί Brave Search API",
+  "Don’t allow": "Να μην επιτραπεί",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Για ερωτήσεις όπως ο καιρός: στέλνει τη διεύθυνση IP σας στο ipinfo.io, το πολύ μία φορά την ώρα.",
+  "Let Ask search the web": "Να μπορούν οι ερωτήσεις να ψάχνουν στον ιστό",
+  "Look up location from IP address": "Εύρεση τοποθεσίας από τη διεύθυνση IP",
+  "Look up where this computer is from its IP address": "Εύρεση της τοποθεσίας αυτού του υπολογιστή από τη διεύθυνση IP",
+  "Not allowed": "Δεν επιτράπηκε",
+  "Searched the web: {query}": "Αναζήτηση στον ιστό: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Χρησιμοποιεί το Brave Search API με το κλειδί σας. Μόνο οι λέξεις αναζήτησης φεύγουν από αυτόν τον υπολογιστή και κάθε αναζήτηση εμφανίζεται."
 }

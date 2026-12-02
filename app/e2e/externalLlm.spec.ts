@@ -87,6 +87,19 @@ test("turns Ask's tools off and on", async ({}, info) => {
     await expect(memory).toHaveAttribute('aria-checked', 'false')
     await expect(page.getByTestId('ask-memory')).toHaveCount(0)
     expect(JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).askTools).toEqual({ meetings: true, memory: false })
+    // web search (HAR-23, HAR-40): off; turned on it asks for the key, which never comes back to the window
+    const web = page.getByTestId('ask-tools-web')
+    await expect(web).toHaveAttribute('aria-checked', 'false')
+    await web.click()
+    await expect(web).toHaveAttribute('aria-checked', 'true')
+    await page.getByTestId('ask-tools-web-key').fill('e2e-brave-key')
+    await page.getByTestId('ask-tools-web-key-save').click()
+    await expect(page.getByTestId('ask-tools-web-key-remove')).toBeVisible()
+    await expect(page.getByTestId('ask-tools-web-key')).toHaveValue('')
+    expect(JSON.stringify(await page.evaluate(() => window.yogurt.externalLlm.get()))).not.toContain('e2e-brave-key')
+    expect(JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).webSearch).toEqual({ apiKey: 'e2e-brave-key' })
+    await expect(page.getByTestId('ask-tools-ip')).toHaveAttribute('aria-checked', 'false')
+    await page.getByTestId('external-llm').screenshot({ path: info.outputPath('ask-web.png') })
   } finally {
     await app.close()
   }

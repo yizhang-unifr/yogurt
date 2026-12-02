@@ -934,5 +934,18 @@
   "Suggesting a change to {title}": "{title}-এ পরিবর্তনের প্রস্তাব দেওয়া হচ্ছে",
   "Suggesting a note: {name}": "একটি নোটের প্রস্তাব দেওয়া হচ্ছে: {name}",
   "The notes are being written. Try again in a moment.": "নোট লেখা হচ্ছে। একটু পরে আবার চেষ্টা করুন।",
-  "Yogurt couldn’t write this.": "Yogurt এটি লিখতে পারেনি।"
+  "Yogurt couldn’t write this.": "Yogurt এটি লিখতে পারেনি।",
+  "Allowed": "অনুমতি দেওয়া হয়েছে",
+  "Ask wants to look up where this computer is from its IP address.": "প্রশ্ন IP ঠিকানা থেকে এই কম্পিউটারের অবস্থান জানতে চায়।",
+  "Ask wants to run: {command}": "প্রশ্ন চালাতে চায়: {command}",
+  "Ask wants to search the web again: {query}": "প্রশ্ন আবার ওয়েবে খুঁজতে চায়: {query}",
+  "Brave Search API key": "Brave Search API কী",
+  "Don’t allow": "অনুমতি দেবেন না",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "আবহাওয়ার মতো প্রশ্নের জন্য: আপনার IP ঠিকানা ipinfo.io-তে পাঠায়, ঘণ্টায় সর্বোচ্চ একবার।",
+  "Let Ask search the web": "প্রশ্নকে ওয়েবে খুঁজতে দিন",
+  "Look up location from IP address": "IP ঠিকানা থেকে অবস্থান খুঁজুন",
+  "Look up where this computer is from its IP address": "IP ঠিকানা থেকে এই কম্পিউটারের অবস্থান খুঁজুন",
+  "Not allowed": "অনুমতি নেই",
+  "Searched the web: {query}": "ওয়েবে খোঁজা হয়েছে: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "আপনার কী দিয়ে Brave Search API ব্যবহার করে। শুধু খোঁজার শব্দগুলোই এই কম্পিউটারের বাইরে যায়, আর প্রশ্ন প্রতিটি খোঁজ দেখায়।"
 }

@@ -934,5 +934,18 @@
   "Suggesting a change to {title}": "{title} için değişiklik öneriliyor",
   "Suggesting a note: {name}": "Not öneriliyor: {name}",
   "The notes are being written. Try again in a moment.": "Notlar şu anda yazılıyor. Birazdan yeniden deneyin.",
-  "Yogurt couldn’t write this.": "Yogurt bunu yazamadı."
+  "Yogurt couldn’t write this.": "Yogurt bunu yazamadı.",
+  "Allowed": "İzin verildi",
+  "Ask wants to look up where this computer is from its IP address.": "Sor, bu bilgisayarın nerede olduğunu IP adresinden bulmak istiyor.",
+  "Ask wants to run: {command}": "Sor şunu çalıştırmak istiyor: {command}",
+  "Ask wants to search the web again: {query}": "Sor web'de yeniden aramak istiyor: {query}",
+  "Brave Search API key": "Brave Search API anahtarı",
+  "Don’t allow": "İzin verme",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Hava durumu gibi sorular için: IP adresinizi ipinfo.io'ya en fazla saatte bir gönderir.",
+  "Let Ask search the web": "Sor özelliğinin web'de aramasına izin ver",
+  "Look up location from IP address": "Konumu IP adresinden bul",
+  "Look up where this computer is from its IP address": "Bu bilgisayarın nerede olduğunu IP adresinden bul",
+  "Not allowed": "İzin verilmedi",
+  "Searched the web: {query}": "Web'de arandı: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Anahtarınızla Brave Search API'yi kullanır. Bu bilgisayardan yalnızca arama sözcükleri çıkar ve Sor her aramayı gösterir."
 }

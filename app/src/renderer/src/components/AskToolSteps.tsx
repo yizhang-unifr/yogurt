@@ -68,3 +68,22 @@ export function TurnProposals({ proposals }: { proposals: Proposal[] }) {
       onUndo={() => { void window.yogurt.askWrites.undo(p.key).then((ok) => set(p.key, ok ? 'undone' : 'applied', ok ? undefined : 'changed')) }} />
   })}</>
 }
+
+type Approval = NonNullable<ConversationTurn['approvals']>[number]
+
+/** What Ask asks the person to allow, with Allow and Don't allow (specs/004-ask-tools, HAR-36) */
+export function ApprovalCard({ a, onAnswer }: { a: Approval; onAnswer(allow: boolean): void }) {
+  return <div data-testid="chat-approval" data-state={a.state} className="chat-proposal">
+    <p className="text-xs">{a.kind === 'web' ? t('Ask wants to search the web again: {query}', { query: a.text }) : a.kind === 'location' ? t('Ask wants to look up where this computer is from its IP address.') : t('Ask wants to run: {command}', { command: a.text })}</p>
+    <div className="chat-proposal-actions">
+      {a.state === 'pending' && <><button type="button" data-testid="approval-allow" className="workspace-button" onClick={() => onAnswer(true)}>{t('Allow')}</button>
+        <button type="button" data-testid="approval-deny" className="text-action" onClick={() => onAnswer(false)}>{t('Don’t allow')}</button></>}
+      {a.state === 'allowed' && <span className="text-xs text-muted">{t('Allowed')}</span>}
+      {a.state === 'denied' && <span className="text-xs text-muted">{t('Not allowed')}</span>}
+    </div>
+  </div>
+}
+
+export function TurnApprovals({ approvals }: { approvals: Approval[] }) {
+  return <>{approvals.map((a) => <ApprovalCard key={a.key} a={a} onAnswer={(allow) => { void window.yogurt.askApprovals.answer(a.key, allow) }} />)}</>
+}

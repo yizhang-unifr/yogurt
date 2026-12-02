@@ -934,5 +934,18 @@
   "Suggesting a change to {title}": "{title} में बदलाव सुझाया जा रहा है",
   "Suggesting a note: {name}": "नोट सुझाया जा रहा है: {name}",
   "The notes are being written. Try again in a moment.": "नोट्स अभी लिखे जा रहे हैं। थोड़ी देर में फिर कोशिश करें।",
-  "Yogurt couldn’t write this.": "Yogurt इसे नहीं लिख सका।"
+  "Yogurt couldn’t write this.": "Yogurt इसे नहीं लिख सका।",
+  "Allowed": "अनुमति दी गई",
+  "Ask wants to look up where this computer is from its IP address.": "पूछें IP पते से इस कंप्यूटर की जगह जानना चाहता है।",
+  "Ask wants to run: {command}": "पूछें चलाना चाहता है: {command}",
+  "Ask wants to search the web again: {query}": "पूछें फिर से वेब पर खोजना चाहता है: {query}",
+  "Brave Search API key": "Brave Search API कुंजी",
+  "Don’t allow": "अनुमति न दें",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "मौसम जैसे सवालों के लिए: आपका IP पता ipinfo.io को भेजता है, घंटे में अधिकतम एक बार।",
+  "Let Ask search the web": "पूछें को वेब पर खोजने दें",
+  "Look up location from IP address": "IP पते से जगह पता करें",
+  "Look up where this computer is from its IP address": "IP पते से इस कंप्यूटर की जगह पता करें",
+  "Not allowed": "अनुमति नहीं दी गई",
+  "Searched the web: {query}": "वेब पर खोजा गया: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "आपकी कुंजी से Brave Search API का इस्तेमाल करता है। सिर्फ़ खोज के शब्द इस कंप्यूटर से बाहर जाते हैं, और पूछें हर खोज दिखाता है।"
 }

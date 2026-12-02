@@ -900,5 +900,18 @@
   "Suggesting a change to {title}": "{title}에 대한 변경 제안 중",
   "Suggesting a note: {name}": "노트 제안 중: {name}",
   "The notes are being written. Try again in a moment.": "메모를 작성하는 중입니다. 잠시 후 다시 시도하세요.",
-  "Yogurt couldn’t write this.": "Yogurt가 이것을 쓸 수 없었습니다."
+  "Yogurt couldn’t write this.": "Yogurt가 이것을 쓸 수 없었습니다.",
+  "Allowed": "허용됨",
+  "Ask wants to look up where this computer is from its IP address.": "질문이 IP 주소로 이 컴퓨터의 위치를 확인하려고 합니다.",
+  "Ask wants to run: {command}": "질문이 다음을 실행하려고 합니다: {command}",
+  "Ask wants to search the web again: {query}": "질문이 웹을 다시 검색하려고 합니다: {query}",
+  "Brave Search API key": "Brave Search API 키",
+  "Don’t allow": "허용 안 함",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "날씨 같은 질문용: IP 주소를 ipinfo.io로 보냅니다. 최대 한 시간에 한 번입니다.",
+  "Let Ask search the web": "질문이 웹을 검색하도록 허용",
+  "Look up location from IP address": "IP 주소로 위치 찾기",
+  "Look up where this computer is from its IP address": "IP 주소로 이 컴퓨터의 위치 찾기",
+  "Not allowed": "허용되지 않음",
+  "Searched the web: {query}": "웹 검색: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "내 키로 Brave Search API를 사용합니다. 이 컴퓨터 밖으로 나가는 것은 검색어뿐이며, 모든 검색이 표시됩니다."
 }

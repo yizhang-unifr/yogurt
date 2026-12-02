@@ -150,6 +150,11 @@ export function hookConversations(p: Deps) {
       onMemory: (line: NonNullable<ConversationTurn['memoryWrites']>[number]) => { turn.memoryWrites = [...(turn.memoryWrites ?? []), line]; later() },
       // a change to notes or Obsidian is only proposed: it shows under the answer with Apply and Discard (HAR-34)
       onPropose: (p: NonNullable<ConversationTurn['proposals']>[number]) => { turn.proposals = [...(turn.proposals ?? []), p]; later() },
+      // another web search after web results waits for the person, under the answer (HAR-36)
+      onApproval: {
+        show: (v: NonNullable<ConversationTurn['approvals']>[number]) => { turn.approvals = [...(turn.approvals ?? []), v]; later() },
+        settle: (key: string, state: 'allowed' | 'denied') => { turn.approvals = turn.approvals?.map((a) => (a.key === key ? { ...a, state } : a)); later() },
+      },
     }
     const job = single ? (async () => {
       for await (const text of askMeeting({ ...p, questionTools: (at) => forQuestion(p, p.tools, at, undefined, memoryOpts) }, single, question, history, {

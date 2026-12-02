@@ -16,7 +16,7 @@ export type LastLlmError = { kind: RemoteLlmErrorKind; at: number } | null
 
 const same = (a: ExternalLlm | undefined, b: ExternalLlm | undefined) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
 
-export function externalLlmView(s: Pick<Settings, 'externalLlm' | 'askTools'>, env: Record<string, string | undefined>, inUse: ExternalLlm | undefined, lastError: LastLlmError): ExternalLlmView {
+export function externalLlmView(s: Pick<Settings, 'externalLlm' | 'askTools' | 'webSearch'>, env: Record<string, string | undefined>, inUse: ExternalLlm | undefined, lastError: LastLlmError): ExternalLlmView {
   const x = s.externalLlm ?? {}
   const keyFromEnv = !!env.YOGURT_LLM_API_KEY
   return {
@@ -24,7 +24,7 @@ export function externalLlmView(s: Pick<Settings, 'externalLlm' | 'askTools'>, e
     hasKey: keyFromEnv || !!x.apiKey, keyFromEnv,
     restartNeeded: !same(externalLlmSetting(s, env), inUse),
     lastError,
-    askTools: askToolSettings(s),
+    askTools: { ...askToolSettings(s), webKey: !!env.YOGURT_BRAVE_API_KEY || !!s.webSearch?.apiKey },
   }
 }
 
@@ -81,7 +81,10 @@ export function hookExternalLlm(d: { file: string; env: Record<string, string | 
   // Ask's tools (specs/004-ask-tools, HAR-40): read for each question, so saved at once; only known switches, only true or false
   ipc.handle('external-llm:ask-tools', (_e, input: unknown) => {
     const i = (input ?? {}) as Record<string, unknown>
-    for (const k of ['meetings', 'memory'] as const) if (typeof i[k] === 'boolean') updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, [k]: i[k] } })
+    for (const k of ['meetings', 'memory', 'web', 'ipLocation'] as const) if (typeof i[k] === 'boolean') updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, [k]: i[k] } })
+    // the web search key goes one way: in from the window, never back (HAR-23)
+    if (typeof i.webKey === 'string' && i.webKey.trim()) updateSettings(d.file, { webSearch: { apiKey: i.webKey.trim().slice(0, 500) } })
+    if (i.removeWebKey === true) updateSettings(d.file, { webSearch: undefined })
     return view()
   })
 }

@@ -7,7 +7,7 @@ import { setLanguage } from '../src/shared/i18n'
 
 // specs/001-local-llm, LLM-16 to LLM-20: Settings → Local AI server, rendered without a browser
 
-const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true, memory: false } }
+const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true, memory: false, web: false, ipLocation: false, webKey: false } }
 const noop = () => {}
 const props = (over: Partial<ExternalLlmFormProps> = {}): ExternalLlmFormProps => ({
   view, form: { enabled: true, baseUrl: view.baseUrl, key: '', liveModel: 'small', afterModel: '' }, models: [], busy: false, test: null, problem: null, restartRefused: false,

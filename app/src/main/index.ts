@@ -89,6 +89,8 @@ import { hookConversations } from './library/conversations'
 import { askToolSettings } from './ask/toolbox'
 import { AskMemory, hookAskMemory } from './ask/memory'
 import { hookAskWrites, writeTools } from './ask/writes'
+import { hookAskApprovals } from './ask/approvals'
+import { braveSearch, DEFAULT_LOCATION_URL, ipLocator } from './ask/web'
 import { hookShare } from './share'
 import { hookBackup } from './backupIpc'
 import { hookAutoExport } from './autoExportIpc'
@@ -991,6 +993,9 @@ app.whenReady().then(() => {
     replace: (id: string, side: 'mine' | 'enhanced', md: string) => { const r = notes.replace(id, side, md); if (r === 'saved') win?.webContents.send('meetings:changed'); return r },
   }
   const askWrites = hookAskWrites({ notes: askNotes })
+  const askApprovals = hookAskApprovals()
+  // the place from the IP address is kept for its hour across questions; asked only with the lookup on (HAR-17)
+  const askLocator = ipLocator(DEFAULT_LOCATION_URL)
   const exportFolder = () => { const s = loadSettings(settingsFile); return s.autoExport && s.autoExportFolder ? s.autoExportFolder : undefined }
   // Both Ask surfaces share saved conversations and the same recording-first model queue.
   const conversations = hookConversations({
@@ -1009,6 +1014,9 @@ app.whenReady().then(() => {
       region: () => app.getLocaleCountryCode() || new Intl.Locale(app.getSystemLocale() || 'en-US').maximize().region || '',
       timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
       memory: { store: askMemory, record: askMemoryHook.record },
+      web: () => { const key = process.env.YOGURT_BRAVE_API_KEY || loadSettings(settingsFile).webSearch?.apiKey; return key ? braveSearch(key) : undefined },
+      locator: () => askLocator,
+      approvals: askApprovals,
       writes: (onPropose) => writeTools({ notes: askNotes, folder: exportFolder, propose: (p) => { const v = askWrites.propose(p); onPropose(v); return v } }),
     },
   })

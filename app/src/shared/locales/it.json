@@ -971,5 +971,18 @@
   "Suggesting a change to {title}": "Suggerimento di una modifica a {title}",
   "Suggesting a note: {name}": "Suggerimento di una nota: {name}",
   "The notes are being written. Try again in a moment.": "Le note sono in fase di scrittura. Riprova tra un attimo.",
-  "Yogurt couldn’t write this.": "Yogurt non è riuscito a scrivere questo."
+  "Yogurt couldn’t write this.": "Yogurt non è riuscito a scrivere questo.",
+  "Allowed": "Consentito",
+  "Ask wants to look up where this computer is from its IP address.": "Chiedi vuole individuare dove si trova questo computer dal suo indirizzo IP.",
+  "Ask wants to run: {command}": "Chiedi vuole eseguire: {command}",
+  "Ask wants to search the web again: {query}": "Chiedi vuole cercare di nuovo sul web: {query}",
+  "Brave Search API key": "Chiave API di Brave Search",
+  "Don’t allow": "Non consentire",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Per domande come il meteo: invia il tuo indirizzo IP a ipinfo.io, al massimo una volta all’ora.",
+  "Let Ask search the web": "Consenti a Chiedi di cercare sul web",
+  "Look up location from IP address": "Trova la posizione dall’indirizzo IP",
+  "Look up where this computer is from its IP address": "Trova dove si trova questo computer dal suo indirizzo IP",
+  "Not allowed": "Non consentito",
+  "Searched the web: {query}": "Cercato sul web: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Usa l’API di Brave Search con la tua chiave. Solo le parole cercate lasciano questo computer, e Chiedi mostra ogni ricerca."
 }

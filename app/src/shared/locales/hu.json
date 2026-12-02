@@ -934,5 +934,18 @@
   "Suggesting a change to {title}": "Módosítás javaslata: {title}",
   "Suggesting a note: {name}": "Jegyzet javaslata: {name}",
   "The notes are being written. Try again in a moment.": "A jegyzetek most készülnek. Próbáld újra egy pillanat múlva.",
-  "Yogurt couldn’t write this.": "A Yogurt nem tudta ezt beírni."
+  "Yogurt couldn’t write this.": "A Yogurt nem tudta ezt beírni.",
+  "Allowed": "Engedélyezve",
+  "Ask wants to look up where this computer is from its IP address.": "A Kérdezz az IP-cím alapján szeretné megállapítani, hol van ez a számítógép.",
+  "Ask wants to run: {command}": "A Kérdezz futtatni szeretné: {command}",
+  "Ask wants to search the web again: {query}": "A Kérdezz újra keresne a weben: {query}",
+  "Brave Search API key": "Brave Search API-kulcs",
+  "Don’t allow": "Ne engedélyezze",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Például az időjárásra vonatkozó kérdésekhez: elküldi az IP-címedet az ipinfo.io-nak, legfeljebb óránként egyszer.",
+  "Let Ask search the web": "A Kérdezz kereshet a weben",
+  "Look up location from IP address": "Hely meghatározása IP-cím alapján",
+  "Look up where this computer is from its IP address": "A számítógép helyének meghatározása IP-cím alapján",
+  "Not allowed": "Nem engedélyezve",
+  "Searched the web: {query}": "Keresés a weben: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "A Brave Search API-t használja a kulcsoddal. Csak a keresőszavak hagyják el ezt a számítógépet, és minden keresés megjelenik."
 }

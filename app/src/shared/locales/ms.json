@@ -900,5 +900,18 @@
   "Suggesting a change to {title}": "Mencadangkan perubahan untuk {title}",
   "Suggesting a note: {name}": "Mencadangkan nota: {name}",
   "The notes are being written. Try again in a moment.": "Nota sedang ditulis. Cuba lagi sebentar lagi.",
-  "Yogurt couldn’t write this.": "Yogurt tidak dapat menulis ini."
+  "Yogurt couldn’t write this.": "Yogurt tidak dapat menulis ini.",
+  "Allowed": "Dibenarkan",
+  "Ask wants to look up where this computer is from its IP address.": "Tanya mahu mengetahui lokasi komputer ini daripada alamat IP-nya.",
+  "Ask wants to run: {command}": "Tanya mahu menjalankan: {command}",
+  "Ask wants to search the web again: {query}": "Tanya mahu mencari di web sekali lagi: {query}",
+  "Brave Search API key": "Kunci Brave Search API",
+  "Don’t allow": "Jangan benarkan",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Untuk soalan seperti cuaca: menghantar alamat IP anda ke ipinfo.io, paling banyak sekali sejam.",
+  "Let Ask search the web": "Benarkan Tanya mencari di web",
+  "Look up location from IP address": "Cari lokasi daripada alamat IP",
+  "Look up where this computer is from its IP address": "Cari lokasi komputer ini daripada alamat IP-nya",
+  "Not allowed": "Tidak dibenarkan",
+  "Searched the web: {query}": "Dicari di web: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Menggunakan Brave Search API dengan kunci anda. Hanya perkataan carian yang keluar dari komputer ini, dan Tanya memaparkan setiap carian."
 }

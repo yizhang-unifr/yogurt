@@ -991,5 +991,18 @@
   "Suggesting a change to {title}": "Sugerowanie zmiany w {title}",
   "Suggesting a note: {name}": "Sugerowanie notatki: {name}",
   "The notes are being written. Try again in a moment.": "Notatki są właśnie pisane. Spróbuj ponownie za chwilę.",
-  "Yogurt couldn’t write this.": "Yogurt nie mógł tego zapisać."
+  "Yogurt couldn’t write this.": "Yogurt nie mógł tego zapisać.",
+  "Allowed": "Zezwolono",
+  "Ask wants to look up where this computer is from its IP address.": "Pytania chcą ustalić, gdzie jest ten komputer, na podstawie adresu IP.",
+  "Ask wants to run: {command}": "Pytania chcą uruchomić: {command}",
+  "Ask wants to search the web again: {query}": "Pytania chcą ponownie wyszukać w sieci: {query}",
+  "Brave Search API key": "Klucz Brave Search API",
+  "Don’t allow": "Nie zezwalaj",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Do pytań takich jak pogoda: wysyła Twój adres IP do ipinfo.io, najwyżej raz na godzinę.",
+  "Let Ask search the web": "Pozwól pytaniom wyszukiwać w sieci",
+  "Look up location from IP address": "Ustal lokalizację na podstawie adresu IP",
+  "Look up where this computer is from its IP address": "Ustal, gdzie jest ten komputer, na podstawie adresu IP",
+  "Not allowed": "Nie zezwolono",
+  "Searched the web: {query}": "Wyszukano w sieci: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Używa Brave Search API z Twoim kluczem. Ten komputer opuszczają tylko wyszukiwane słowa, a każde wyszukiwanie jest pokazywane."
 }

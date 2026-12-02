@@ -949,5 +949,18 @@
   "Suggesting a change to {title}": "Foreslår en endring i {title}",
   "Suggesting a note: {name}": "Foreslår et notat: {name}",
   "The notes are being written. Try again in a moment.": "Notatene skrives nå. Prøv igjen om litt.",
-  "Yogurt couldn’t write this.": "Yogurt kunne ikke skrive dette."
+  "Yogurt couldn’t write this.": "Yogurt kunne ikke skrive dette.",
+  "Allowed": "Tillatt",
+  "Ask wants to look up where this computer is from its IP address.": "Spør vil finne ut hvor denne datamaskinen er ut fra IP-adressen.",
+  "Ask wants to run: {command}": "Spør vil kjøre: {command}",
+  "Ask wants to search the web again: {query}": "Spør vil søke på nettet igjen: {query}",
+  "Brave Search API key": "Brave Search API-nøkkel",
+  "Don’t allow": "Ikke tillat",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "For spørsmål som været: sender IP-adressen din til ipinfo.io, høyst én gang i timen.",
+  "Let Ask search the web": "La Spør søke på nettet",
+  "Look up location from IP address": "Finn posisjon ut fra IP-adresse",
+  "Look up where this computer is from its IP address": "Finn ut hvor denne datamaskinen er ut fra IP-adressen",
+  "Not allowed": "Ikke tillatt",
+  "Searched the web: {query}": "Søkte på nettet: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Bruker Brave Search API med nøkkelen din. Bare søkeordene forlater denne datamaskinen, og Spør viser hvert søk."
 }

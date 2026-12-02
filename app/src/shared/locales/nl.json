@@ -949,5 +949,18 @@
   "Suggesting a change to {title}": "Wijziging voorstellen in {title}",
   "Suggesting a note: {name}": "Notitie voorstellen: {name}",
   "The notes are being written. Try again in a moment.": "De notities worden geschreven. Probeer het zo opnieuw.",
-  "Yogurt couldn’t write this.": "Yogurt kon dit niet schrijven."
+  "Yogurt couldn’t write this.": "Yogurt kon dit niet schrijven.",
+  "Allowed": "Toegestaan",
+  "Ask wants to look up where this computer is from its IP address.": "Vragen wil opzoeken waar deze computer is aan de hand van het IP-adres.",
+  "Ask wants to run: {command}": "Vragen wil uitvoeren: {command}",
+  "Ask wants to search the web again: {query}": "Vragen wil opnieuw op het web zoeken: {query}",
+  "Brave Search API key": "Brave Search API-sleutel",
+  "Don’t allow": "Niet toestaan",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Voor vragen zoals het weer: stuurt je IP-adres naar ipinfo.io, hooguit één keer per uur.",
+  "Let Ask search the web": "Laat Vragen op het web zoeken",
+  "Look up location from IP address": "Locatie opzoeken via IP-adres",
+  "Look up where this computer is from its IP address": "Opzoeken waar deze computer is via het IP-adres",
+  "Not allowed": "Niet toegestaan",
+  "Searched the web: {query}": "Op het web gezocht: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Gebruikt de Brave Search API met je sleutel. Alleen de zoekwoorden verlaten deze computer en Vragen toont elke zoekopdracht."
 }

@@ -9,23 +9,23 @@ const now = Date.UTC(2026, 11, 2, 13, 5)
 
 describe('the toolbox', () => {
   it('HAR-40: reading meetings is on unless turned off; with every tool off there is no toolbox', () => {
-    expect(askToolSettings({})).toEqual({ meetings: true, memory: true })
-    expect(askToolSettings({ askTools: { meetings: false } })).toEqual({ meetings: false, memory: true })
-    expect(askToolSettings({ askTools: { meetings: 'yes' as unknown as boolean, memory: false } })).toEqual({ meetings: true, memory: false })
-    const on = askToolbox({ settings: { meetings: true, memory: false }, parts, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })!
+    expect(askToolSettings({})).toEqual({ meetings: true, memory: true, web: false, ipLocation: false })
+    expect(askToolSettings({ askTools: { meetings: false } })).toEqual({ meetings: false, memory: true, web: false, ipLocation: false })
+    expect(askToolSettings({ askTools: { meetings: 'yes' as unknown as boolean, memory: false } })).toEqual({ meetings: true, memory: false, web: false, ipLocation: false })
+    const on = askToolbox({ settings: { meetings: true, memory: false, web: false, ipLocation: false }, parts, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })!
     expect(on.tools.map((t) => t.name)).toEqual(['search_meetings', 'list_meetings', 'read_meeting', 'now', 'location'])
-    expect(askToolbox({ settings: { meetings: false, memory: false }, parts, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })).toBeUndefined()
+    expect(askToolbox({ settings: { meetings: false, memory: false, web: false, ipLocation: false }, parts, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })).toBeUndefined()
   })
   it('HAR-40: memory has its own switch; with it on, its tools come after the meetings\'', () => {
     const withMemory = { ...parts, memory: () => [fake('memory_search'), fake('memory_save'), fake('memory_forget')] }
-    const both = askToolbox({ settings: { meetings: true, memory: true }, parts: withMemory, model: 'm', now, timeZone: 'Europe/Zurich' })!
+    const both = askToolbox({ settings: { meetings: true, memory: true, web: false, ipLocation: false }, parts: withMemory, model: 'm', now, timeZone: 'Europe/Zurich' })!
     expect(both.tools.map((t) => t.name)).toEqual(['search_meetings', 'list_meetings', 'read_meeting', 'memory_search', 'memory_save', 'memory_forget', 'now', 'location'])
     expect(both.system).toMatch(/Never save passwords/)
-    const only = askToolbox({ settings: { meetings: false, memory: true }, parts: withMemory, model: 'm', now, timeZone: 'Europe/Zurich' })!
+    const only = askToolbox({ settings: { meetings: false, memory: true, web: false, ipLocation: false }, parts: withMemory, model: 'm', now, timeZone: 'Europe/Zurich' })!
     expect(only.tools.map((t) => t.name)).toEqual(['memory_search', 'memory_save', 'memory_forget', 'now', 'location'])
   })
   it('HAR-41: Ask is told its model, today, its tools exactly, and what it cannot do', () => {
-    const box = askToolbox({ settings: { meetings: true, memory: true }, parts, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })!
+    const box = askToolbox({ settings: { meetings: true, memory: true, web: false, ipLocation: false }, parts, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })!
     expect(box.system).toContain('Qwen3.8-27B')
     expect(box.system).toContain('Wednesday, December 2, 2026')
     expect(box.system).toContain('Europe/Zurich')
@@ -45,9 +45,10 @@ describe('the toolbox', () => {
     const { meetingTools, clockTools } = await import('../src/main/ask/tools')
     const { memoryTools } = await import('../src/main/ask/memory')
     const { writeTools } = await import('../src/main/ask/writes')
-    const real = { meetings: () => meetingTools({ store: {} as never, library: {} as never, indexer: {} as never, embedder: {} as never, now: () => now, timeZone: 'Europe/Zurich' }), clock: () => clockTools({ now: () => now, timeZone: 'Europe/Zurich', region: 'CH' }), memory: () => memoryTools({} as never, () => {}, 'x'), writes: () => writeTools({ notes: {} as never, folder: () => '/vault', propose: () => ({}) as never }) }
-    const box = askToolbox({ settings: { meetings: true, memory: true }, parts: real, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })!
-    expect(box.tools).toHaveLength(10)
+    const { webTools } = await import('../src/main/ask/web')
+    const real = { meetings: () => meetingTools({ store: {} as never, library: {} as never, indexer: {} as never, embedder: {} as never, now: () => now, timeZone: 'Europe/Zurich' }), clock: () => clockTools({ now: () => now, timeZone: 'Europe/Zurich', region: 'CH' }), memory: () => memoryTools({} as never, () => {}, 'x'), writes: () => writeTools({ notes: {} as never, folder: () => '/vault', propose: () => ({}) as never }), web: () => webTools({ search: {} as never, guard: {} as never }) }
+    const box = askToolbox({ settings: { meetings: true, memory: true, web: true, ipLocation: false }, parts: real, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })!
+    expect(box.tools).toHaveLength(11)
     const chars = box.system.length + JSON.stringify(box.tools.map(({ name, description, parameters }) => ({ type: 'function', function: { name, description, parameters } }))).length
     // the same estimate the external engine uses: about 3.5 characters a token
     console.info(`toolbox: ${Math.ceil(chars / 3.5)} tokens`)

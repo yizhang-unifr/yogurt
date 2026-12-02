@@ -986,5 +986,18 @@
   "Suggesting a change to {title}": "Navrhuji změnu: {title}",
   "Suggesting a note: {name}": "Navrhuji poznámku: {name}",
   "The notes are being written. Try again in a moment.": "Poznámky se právě píšou. Zkuste to za chvíli znovu.",
-  "Yogurt couldn’t write this.": "Yogurt to nemohl zapsat."
+  "Yogurt couldn’t write this.": "Yogurt to nemohl zapsat.",
+  "Allowed": "Povoleno",
+  "Ask wants to look up where this computer is from its IP address.": "Dotazy chtějí zjistit polohu tohoto počítače podle IP adresy.",
+  "Ask wants to run: {command}": "Dotazy chtějí spustit: {command}",
+  "Ask wants to search the web again: {query}": "Dotazy chtějí znovu hledat na webu: {query}",
+  "Brave Search API key": "Klíč Brave Search API",
+  "Don’t allow": "Nepovolit",
+  "For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.": "Pro otázky jako počasí: posílá vaši IP adresu službě ipinfo.io, nejvýš jednou za hodinu.",
+  "Let Ask search the web": "Povolit dotazům hledat na webu",
+  "Look up location from IP address": "Zjistit polohu podle IP adresy",
+  "Look up where this computer is from its IP address": "Zjistit polohu tohoto počítače podle IP adresy",
+  "Not allowed": "Nepovoleno",
+  "Searched the web: {query}": "Hledáno na webu: {query}",
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Používá Brave Search API s vaším klíčem. Tento počítač opouštějí jen hledaná slova a každé hledání se zobrazí."
 }
