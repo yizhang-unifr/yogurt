@@ -978,5 +978,12 @@
   "Look up where this computer is from its IP address": "Averiguar dónde está este ordenador a partir de su dirección IP",
   "Not allowed": "No permitido",
   "Searched the web: {query}": "Buscado en la web: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Usa la API de Brave Search con tu clave. Solo las palabras de búsqueda salen de este ordenador, y Preguntar muestra cada búsqueda."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Usa la API de Brave Search con tu clave. Solo las palabras de búsqueda salen de este ordenador, y Preguntar muestra cada búsqueda.",
+  "Commands that run without asking": "Comandos que se ejecutan sin preguntar",
+  "Don’t run": "No ejecutar",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "En un contenedor de Docker sin red y sin ninguno de tus archivos. Los comandos de la lista se ejecutan al momento; Preguntar pide permiso para cualquier otro.",
+  "Let Ask run commands": "Permitir que Preguntar ejecute comandos",
+  "Ran: {command}": "Ejecutado: {command}",
+  "Run": "Ejecutar",
+  "The shell needs Docker, which isn’t running on this computer.": "La shell necesita Docker, que no se está ejecutando en este ordenador."
 }

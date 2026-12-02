@@ -996,5 +996,12 @@
   "Look up where this computer is from its IP address": "Визначити, де цей комп’ютер, за IP-адресою",
   "Not allowed": "Не дозволено",
   "Searched the web: {query}": "Пошук в інтернеті: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Використовує Brave Search API з вашим ключем. Цей комп’ютер залишають лише слова запиту, і кожен пошук показується."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Використовує Brave Search API з вашим ключем. Цей комп’ютер залишають лише слова запиту, і кожен пошук показується.",
+  "Commands that run without asking": "Команди, що виконуються без запитання",
+  "Don’t run": "Не виконувати",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "У контейнері Docker без мережі й без ваших файлів. Команди зі списку виконуються одразу; перед будь-якою іншою запитання питають дозволу.",
+  "Let Ask run commands": "Дозволити запитанням виконувати команди",
+  "Ran: {command}": "Виконано: {command}",
+  "Run": "Виконати",
+  "The shell needs Docker, which isn’t running on this computer.": "Для оболонки потрібен Docker, але він не запущений на цьому комп’ютері."
 }

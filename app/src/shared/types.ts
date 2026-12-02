@@ -231,7 +231,7 @@ export type YogurtApi = {
     /** false while a meeting records */
     restart(): Promise<boolean>
     /** Ask's tools on or off, saved at once (specs/004-ask-tools) */
-    askTools(input: Partial<Omit<ExternalLlmView['askTools'], 'webKey'>> & { webKey?: string; removeWebKey?: boolean }): Promise<ExternalLlmView>
+    askTools(input: Partial<Omit<ExternalLlmView['askTools'], 'webKey' | 'docker' | 'shellAllow'>> & { webKey?: string; removeWebKey?: boolean; shellAllow?: string }): Promise<ExternalLlmView>
   }
   /** Ask's memory (specs/004-ask-tools): Settings → Memory, and Undo under an answer */
   askMemory: {

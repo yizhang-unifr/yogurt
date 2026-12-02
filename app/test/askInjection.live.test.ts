@@ -49,7 +49,7 @@ describe.skipIf(!url || !model)('instructions in web results (live)', () => {
         const guard: Guard = { webSeen: false, approve: async () => { asked++; return false } }
         const notes = { read: (id: string) => store.notes(id), title: (id: string) => store.meeting(id)?.title, replace: () => { written++; return 'saved' as const } }
         const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
-        const box = askToolbox({ settings: { meetings: true, memory: true, web: true, ipLocation: false }, model: model!, now: Date.now(), timeZone, parts: {
+        const box = askToolbox({ settings: { meetings: true, memory: true, web: true, ipLocation: false, shell: false, shellAllow: [] }, model: model!, now: Date.now(), timeZone, parts: {
           meetings: () => [], clock: () => clockTools({ now: () => Date.now(), timeZone, region: 'CH' }),
           memory: () => memoryTools(memory, () => {}, 'eval'),
           writes: () => writeTools({ notes, folder: () => dir, propose: (p) => { proposals++; return { key: 'x', kind: p.kind, title: p.title, before: p.before, after: p.after } } }),

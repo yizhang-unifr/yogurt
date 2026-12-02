@@ -27,7 +27,7 @@ describe.skipIf(!url || !model)('Ask with tools (live)', () => {
       step: (a) => `Searching meetings: ${a.query}`,
       run: async (a) => { searched.push(a); return '[1] Q1 logistics pilot · 2026-11-24 (id: m1)\nGiulia Conti: I will update the onboarding deck with the Helix process before Wednesday.' },
     }
-    const box = askToolbox({ settings: { meetings: true, memory: false, web: false, ipLocation: false }, model: model!, now: Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: false, ipLocation: false, shell: false, shellAllow: [] }, model: model!, now: Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       parts: { meetings: () => [search], clock: () => clockTools({ now: () => Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, region: 'CH' }) } })!
     const steps: string[] = []
     const t0 = performance.now()
@@ -48,7 +48,7 @@ describe.skipIf(!url || !model)('Ask with tools (live)', () => {
     const queries: string[] = []
     const search = { search: async (q: string) => { queries.push(q); return [{ title: 'FrigadeHQ/yogurt: local AI meeting notes', url: 'https://github.com/FrigadeHQ/yogurt', snippet: 'Open source meeting notes that run on your computer.' }] } }
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
-    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, model: model!, now: Date.now(), timeZone,
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false, shell: false, shellAllow: [] }, model: model!, now: Date.now(), timeZone,
       parts: { meetings: () => [], clock: () => [], web: () => webTools({ search, guard: { webSeen: false, approve: async () => false } }) } })!
     const context = 'Meeting: Yogurt test\n<transcript>\nYou: We are testing the Yogurt app today: recording, telling speakers apart, action items, and the Markdown export to Obsidian.\nThem: The Yogurt project is open source, I think it is on GitHub.\n</transcript>'
     const prompt = chatPrompt({ context, question: '我们会议上说的项目的github地址是哪个？', history: [], recording: false, web: true })

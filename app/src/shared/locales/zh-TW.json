@@ -913,5 +913,12 @@
   "Look up where this computer is from its IP address": "根據 IP 位址查詢這台電腦所在的位置",
   "Not allowed": "未允許",
   "Searched the web: {query}": "已搜尋網路：{query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "用你的金鑰呼叫 Brave Search API。只有搜尋字詞會離開這台電腦，每次搜尋都會顯示出來。"
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "用你的金鑰呼叫 Brave Search API。只有搜尋字詞會離開這台電腦，每次搜尋都會顯示出來。",
+  "Commands that run without asking": "不必詢問即可執行的命令",
+  "Don’t run": "不執行",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "在一個沒有網路、沒有你任何檔案的 Docker 容器裡執行。清單裡的命令直接執行；其他命令執行前會先問你。",
+  "Let Ask run commands": "允許提問執行命令",
+  "Ran: {command}": "已執行：{command}",
+  "Run": "執行",
+  "The shell needs Docker, which isn’t running on this computer.": "shell 需要 Docker，但這台電腦上沒有執行 Docker。"
 }

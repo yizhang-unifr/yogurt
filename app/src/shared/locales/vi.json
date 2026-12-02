@@ -913,5 +913,12 @@
   "Look up where this computer is from its IP address": "Tìm vị trí của máy tính này từ địa chỉ IP",
   "Not allowed": "Không được phép",
   "Searched the web: {query}": "Đã tìm trên web: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Dùng Brave Search API với khóa của bạn. Chỉ từ khóa tìm kiếm rời khỏi máy tính này và Hỏi hiển thị mỗi lần tìm."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Dùng Brave Search API với khóa của bạn. Chỉ từ khóa tìm kiếm rời khỏi máy tính này và Hỏi hiển thị mỗi lần tìm.",
+  "Commands that run without asking": "Lệnh chạy mà không cần hỏi",
+  "Don’t run": "Không chạy",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Trong một container Docker không có mạng và không có tệp nào của bạn. Lệnh trong danh sách chạy ngay; với lệnh khác, Hỏi sẽ hỏi trước.",
+  "Let Ask run commands": "Cho phép Hỏi chạy lệnh",
+  "Ran: {command}": "Đã chạy: {command}",
+  "Run": "Chạy",
+  "The shell needs Docker, which isn’t running on this computer.": "Shell cần Docker, nhưng Docker không chạy trên máy tính này."
 }

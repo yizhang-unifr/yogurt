@@ -982,5 +982,12 @@
   "Look up where this computer is from its IP address": "Află unde se află acest computer după adresa IP",
   "Not allowed": "Nepermis",
   "Searched the web: {query}": "Căutat pe web: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Folosește Brave Search API cu cheia ta. Doar cuvintele căutate părăsesc acest computer, iar fiecare căutare este afișată."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Folosește Brave Search API cu cheia ta. Doar cuvintele căutate părăsesc acest computer, iar fiecare căutare este afișată.",
+  "Commands that run without asking": "Comenzi care rulează fără întrebare",
+  "Don’t run": "Nu rula",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Într-un container Docker fără rețea și fără niciun fișier al tău. Comenzile din listă rulează imediat; pentru oricare alta întrebările cer mai întâi voie.",
+  "Let Ask run commands": "Permite întrebărilor să ruleze comenzi",
+  "Ran: {command}": "Rulat: {command}",
+  "Run": "Rulează",
+  "The shell needs Docker, which isn’t running on this computer.": "Shell-ul are nevoie de Docker, care nu rulează pe acest computer."
 }

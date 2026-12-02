@@ -999,5 +999,12 @@
   "Look up where this computer is from its IP address": "Zjistit polohu tohoto počítače podle IP adresy",
   "Not allowed": "Nepovoleno",
   "Searched the web: {query}": "Hledáno na webu: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Používá Brave Search API s vaším klíčem. Tento počítač opouštějí jen hledaná slova a každé hledání se zobrazí."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Používá Brave Search API s vaším klíčem. Tento počítač opouštějí jen hledaná slova a každé hledání se zobrazí.",
+  "Commands that run without asking": "Příkazy, které se spustí bez ptaní",
+  "Don’t run": "Nespouštět",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "V kontejneru Docker bez sítě a bez vašich souborů. Příkazy ze seznamu se spustí hned; na ostatní se dotazy nejdřív zeptají.",
+  "Let Ask run commands": "Povolit dotazům spouštět příkazy",
+  "Ran: {command}": "Spuštěno: {command}",
+  "Run": "Spustit",
+  "The shell needs Docker, which isn’t running on this computer.": "Shell potřebuje Docker, který na tomto počítači neběží."
 }

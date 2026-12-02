@@ -1030,5 +1030,12 @@
   "Look up where this computer is from its IP address": "تحديد موقع هذا الكمبيوتر من عنوان IP الخاص به",
   "Not allowed": "غير مسموح",
   "Searched the web: {query}": "تم البحث في الويب: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "يستخدم Brave Search API بمفتاحك. لا يغادر هذا الكمبيوتر سوى كلمات البحث، ويعرض «اسأل» كل عملية بحث."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "يستخدم Brave Search API بمفتاحك. لا يغادر هذا الكمبيوتر سوى كلمات البحث، ويعرض «اسأل» كل عملية بحث.",
+  "Commands that run without asking": "أوامر تعمل دون سؤال",
+  "Don’t run": "عدم التشغيل",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "داخل حاوية Docker بلا شبكة وبلا أي من ملفاتك. تعمل الأوامر المدرجة فورًا، ويسأل «اسأل» قبل أي أمر آخر.",
+  "Let Ask run commands": "السماح لـ«اسأل» بتشغيل الأوامر",
+  "Ran: {command}": "تم التشغيل: {command}",
+  "Run": "تشغيل",
+  "The shell needs Docker, which isn’t running on this computer.": "تحتاج الصدفة إلى Docker، وهو غير قيد التشغيل على هذا الكمبيوتر."
 }

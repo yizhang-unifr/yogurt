@@ -913,5 +913,12 @@
   "Look up where this computer is from its IP address": "หาตำแหน่งของคอมพิวเตอร์เครื่องนี้จากที่อยู่ IP",
   "Not allowed": "ไม่ได้รับอนุญาต",
   "Searched the web: {query}": "ค้นหาเว็บแล้ว: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "ใช้ Brave Search API ด้วยคีย์ของคุณ มีเพียงคำค้นหาที่ออกจากคอมพิวเตอร์เครื่องนี้ และการถามจะแสดงการค้นหาทุกครั้ง"
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "ใช้ Brave Search API ด้วยคีย์ของคุณ มีเพียงคำค้นหาที่ออกจากคอมพิวเตอร์เครื่องนี้ และการถามจะแสดงการค้นหาทุกครั้ง",
+  "Commands that run without asking": "คำสั่งที่รันได้โดยไม่ต้องถาม",
+  "Don’t run": "ไม่รัน",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "ในคอนเทนเนอร์ Docker ที่ไม่มีเครือข่ายและไม่มีไฟล์ของคุณ คำสั่งในรายการรันได้ทันที ส่วนคำสั่งอื่นการถามจะขออนุญาตก่อน",
+  "Let Ask run commands": "ให้การถามรันคำสั่ง",
+  "Ran: {command}": "รันแล้ว: {command}",
+  "Run": "รัน",
+  "The shell needs Docker, which isn’t running on this computer.": "เชลล์ต้องใช้ Docker ซึ่งไม่ได้ทำงานอยู่บนคอมพิวเตอร์เครื่องนี้"
 }

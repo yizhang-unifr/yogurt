@@ -913,5 +913,12 @@
   "Look up where this computer is from its IP address": "IPアドレスからこのコンピュータの場所を調べる",
   "Not allowed": "許可されていません",
   "Searched the web: {query}": "Webを検索しました：{query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "あなたのキーでBrave Search APIを使います。このコンピュータから送られるのは検索語だけで、各検索は表示されます。"
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "あなたのキーでBrave Search APIを使います。このコンピュータから送られるのは検索語だけで、各検索は表示されます。",
+  "Commands that run without asking": "確認なしで実行するコマンド",
+  "Don’t run": "実行しない",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "ネットワークもあなたのファイルもないDockerコンテナ内で実行します。リストのコマンドはすぐに実行し、それ以外は実行前に確認します。",
+  "Let Ask run commands": "質問でコマンドを実行できるようにする",
+  "Ran: {command}": "実行しました：{command}",
+  "Run": "実行",
+  "The shell needs Docker, which isn’t running on this computer.": "シェルにはDockerが必要ですが、このコンピュータでは動いていません。"
 }

@@ -962,5 +962,12 @@
   "Look up where this computer is from its IP address": "Finn ut hvor denne datamaskinen er ut fra IP-adressen",
   "Not allowed": "Ikke tillatt",
   "Searched the web: {query}": "Søkte på nettet: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Bruker Brave Search API med nøkkelen din. Bare søkeordene forlater denne datamaskinen, og Spør viser hvert søk."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Bruker Brave Search API med nøkkelen din. Bare søkeordene forlater denne datamaskinen, og Spør viser hvert søk.",
+  "Commands that run without asking": "Kommandoer som kjører uten å spørre",
+  "Don’t run": "Ikke kjør",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "I en Docker-container uten nettverk og uten filene dine. Kommandoer på listen kjører med en gang; Spør spør før alle andre.",
+  "Let Ask run commands": "La Spør kjøre kommandoer",
+  "Ran: {command}": "Kjørte: {command}",
+  "Run": "Kjør",
+  "The shell needs Docker, which isn’t running on this computer.": "Skallet trenger Docker, som ikke kjører på denne datamaskinen."
 }

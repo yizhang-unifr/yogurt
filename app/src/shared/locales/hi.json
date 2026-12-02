@@ -947,5 +947,12 @@
   "Look up where this computer is from its IP address": "IP पते से इस कंप्यूटर की जगह पता करें",
   "Not allowed": "अनुमति नहीं दी गई",
   "Searched the web: {query}": "वेब पर खोजा गया: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "आपकी कुंजी से Brave Search API का इस्तेमाल करता है। सिर्फ़ खोज के शब्द इस कंप्यूटर से बाहर जाते हैं, और पूछें हर खोज दिखाता है।"
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "आपकी कुंजी से Brave Search API का इस्तेमाल करता है। सिर्फ़ खोज के शब्द इस कंप्यूटर से बाहर जाते हैं, और पूछें हर खोज दिखाता है।",
+  "Commands that run without asking": "बिना पूछे चलने वाले कमांड",
+  "Don’t run": "न चलाएँ",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "नेटवर्क और आपकी किसी फ़ाइल के बिना एक Docker कंटेनर में। सूची के कमांड तुरंत चलते हैं; किसी और से पहले पूछें आपसे पूछता है।",
+  "Let Ask run commands": "पूछें को कमांड चलाने दें",
+  "Ran: {command}": "चलाया गया: {command}",
+  "Run": "चलाएँ",
+  "The shell needs Docker, which isn’t running on this computer.": "शेल को Docker चाहिए, जो इस कंप्यूटर पर नहीं चल रहा है।"
 }

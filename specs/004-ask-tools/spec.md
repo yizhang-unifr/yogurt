@@ -123,7 +123,7 @@ Ask 一旦同时具备这三样，就形成了一条泄露路径：
 - **HAR-28** 白名单：Given 命令是**一个简单命令**（没有管道、重定向、`;`、`&&`、`||`、`&`、反引号、`$()`、`$变量`、通配符），并且程序名在白名单里，Then 直接运行，Ask 里显示一行，例如 "Ran: date"。白名单起始为 `date`、`cal`、`bc`、`expr`、`uptime`、`uname`、`echo`（都是容器里的 Linux 命令；本机 macOS 的信息由 `now`、`location` 提供），在代码里固定，不能由模型或网页内容修改；用户可以在设置里增删。判断用一个保守的解析器：拿不准是不是简单命令时，一律按"不在白名单"处理。
 - **HAR-29** 其他命令：先在 Ask 里显示完整命令，用户点"运行"后才执行；点"拒绝"时，把"用户拒绝了这条命令"作为结果返回给模型。设置里可以关掉整个 shell 工具。
 - **HAR-30** 沙箱用 Docker，白名单和非白名单命令一样：
-  - 镜像：Yogurt 指定的一个小镜像（Alpine 加 `bc` 等白名单命令），按 digest 固定版本，不能由模型修改。用户在设置里打开 shell 时下载一次
+  - 镜像：`busybox:1.37`，按 digest 固定版本（`busybox@sha256:a7dbc319…`，约 6 MB，白名单命令都在里面），不能由模型修改。用户在设置里打开 shell 时下载一次
   - 每次调用 `docker run --rm`，参数固定：`--network none`、`--read-only`、`--tmpfs /tmp`（最多 64 MB，可写）、`--cap-drop ALL`、`--security-opt no-new-privileges`、`--user 65534:65534`、`--memory 256m`、`--pids-limit 64`
   - **不挂载任何本机目录**，也不挂载 Docker 的 socket，所以读不到会议、Obsidian、钥匙串和各种 key，也控制不了 Docker 本身
   - 环境变量只给 `TZ`（本机时区）和 `LANG`；Yogurt 进程的环境变量（包括 `YOGURT_LLM_API_KEY`）一个都不传

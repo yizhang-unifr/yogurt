@@ -16,7 +16,8 @@ export type ExternalLlmView = {
   restartNeeded: boolean
   lastError: { kind: RemoteLlmErrorKind; at: number } | null
   /** Ask's own tools, each on or off (specs/004-ask-tools, HAR-40): saved at once, no restart */
-  askTools: { meetings: boolean; memory: boolean; web: boolean; ipLocation: boolean; /** a web search key is saved, or given by YOGURT_BRAVE_API_KEY; never the key */ webKey: boolean }
+  askTools: { meetings: boolean; memory: boolean; web: boolean; ipLocation: boolean; /** a web search key is saved, or given by YOGURT_BRAVE_API_KEY; never the key */ webKey: boolean
+    shell: boolean; shellAllow: string[]; /** Docker is there and answers: without it there is no shell (HAR-30) */ docker: boolean }
 }
 /** key: a new one; empty or left out keeps the saved one. removeKey: forget the saved one */
 export type ExternalLlmInput = { enabled: boolean; baseUrl: string; liveModel: string; afterModel: string; key?: string; removeKey?: boolean }

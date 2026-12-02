@@ -2,7 +2,7 @@ import { ipcMain } from 'electron'
 import type { ExternalLlmInput, ExternalLlmProblem, ExternalLlmSave, ExternalLlmTest, ExternalLlmView, RemoteLlmErrorKind } from '../shared/externalLlm'
 import { externalLlmSetting, listModels, onThisComputer, RemoteLlmError, type ExternalLlm, type ExternalLlmSettings } from './remoteEngine'
 import { loadSettings, updateSettings, type Settings } from './settings'
-import { askToolSettings } from './ask/toolbox'
+import { askToolSettings, COMMAND_NAME } from './ask/toolbox'
 
 /**
  * Settings → Local AI server (specs/001-local-llm, LLM-16 to LLM-20). Main checks everything the window sends, and the
@@ -16,7 +16,7 @@ export type LastLlmError = { kind: RemoteLlmErrorKind; at: number } | null
 
 const same = (a: ExternalLlm | undefined, b: ExternalLlm | undefined) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null)
 
-export function externalLlmView(s: Pick<Settings, 'externalLlm' | 'askTools' | 'webSearch'>, env: Record<string, string | undefined>, inUse: ExternalLlm | undefined, lastError: LastLlmError): ExternalLlmView {
+export function externalLlmView(s: Pick<Settings, 'externalLlm' | 'askTools' | 'webSearch'>, env: Record<string, string | undefined>, inUse: ExternalLlm | undefined, lastError: LastLlmError, docker = false): ExternalLlmView {
   const x = s.externalLlm ?? {}
   const keyFromEnv = !!env.YOGURT_LLM_API_KEY
   return {
@@ -24,7 +24,7 @@ export function externalLlmView(s: Pick<Settings, 'externalLlm' | 'askTools' | '
     hasKey: keyFromEnv || !!x.apiKey, keyFromEnv,
     restartNeeded: !same(externalLlmSetting(s, env), inUse),
     lastError,
-    askTools: { ...askToolSettings(s), webKey: !!env.YOGURT_BRAVE_API_KEY || !!s.webSearch?.apiKey },
+    askTools: { ...askToolSettings(s), webKey: !!env.YOGURT_BRAVE_API_KEY || !!s.webSearch?.apiKey, docker },
   }
 }
 
@@ -62,9 +62,11 @@ export function hookExternalLlm(d: { file: string; env: Record<string, string | 
   lastError: () => LastLlmError
   /** false when Yogurt can't restart now (recording) */
   relaunch: () => boolean
-  ipc?: Ipc; fetch?: typeof fetch }) {
+  ipc?: Ipc; fetch?: typeof fetch
+  /** whether Docker answers (for the shell, HAR-30), and fetching the shell's image once it is turned on */
+  docker?: { ready(): boolean; pull(): void } }) {
   const ipc: Ipc = d.ipc ?? ipcMain
-  const view = () => externalLlmView(loadSettings(d.file), d.env, d.inUse, d.lastError())
+  const view = () => externalLlmView(loadSettings(d.file), d.env, d.inUse, d.lastError(), d.docker?.ready() ?? false)
   ipc.handle('external-llm:get', () => view())
   ipc.handle('external-llm:test', (_e, input: unknown) => {
     const i = (input ?? {}) as { baseUrl?: unknown; key?: unknown }
@@ -81,7 +83,13 @@ export function hookExternalLlm(d: { file: string; env: Record<string, string | 
   // Ask's tools (specs/004-ask-tools, HAR-40): read for each question, so saved at once; only known switches, only true or false
   ipc.handle('external-llm:ask-tools', (_e, input: unknown) => {
     const i = (input ?? {}) as Record<string, unknown>
-    for (const k of ['meetings', 'memory', 'web', 'ipLocation'] as const) if (typeof i[k] === 'boolean') updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, [k]: i[k] } })
+    for (const k of ['meetings', 'memory', 'web', 'ipLocation', 'shell'] as const) if (typeof i[k] === 'boolean') updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, [k]: i[k] } })
+    if (i.shell === true) d.docker?.pull()
+    // the allowlist: plain command names only, or nothing changes (HAR-28)
+    if (typeof i.shellAllow === 'string') {
+      const names = i.shellAllow.split(/[\s,]+/).filter(Boolean)
+      if (names.length <= 40 && names.every((n) => COMMAND_NAME.test(n))) updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, shellAllow: names } })
+    }
     // the web search key goes one way: in from the window, never back (HAR-23)
     if (typeof i.webKey === 'string' && i.webKey.trim()) updateSettings(d.file, { webSearch: { apiKey: i.webKey.trim().slice(0, 500) } })
     if (i.removeWebKey === true) updateSettings(d.file, { webSearch: undefined })

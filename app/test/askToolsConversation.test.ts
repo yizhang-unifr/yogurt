@@ -15,6 +15,7 @@ import { AskMemory, hookAskMemory } from '../src/main/ask/memory'
 import { hookAskWrites, writeTools } from '../src/main/ask/writes'
 import { hookAskApprovals } from '../src/main/ask/approvals'
 import type { WebSearch } from '../src/main/ask/web'
+import type { Runner } from '../src/main/ask/shell'
 
 // specs/004-ask-tools: Ask with its tools, end to end through the conversations (model scripted). All made up.
 const dirs: string[] = []
@@ -26,7 +27,7 @@ afterEach(() => {
 const now = new Date(2026, 10, 4, 15, 30).getTime()
 
 type Script = Array<(req: TurnRequest) => TurnResult>
-async function rig(o: { script?: Script; meetingsOn?: boolean; memoryOn?: boolean; webOn?: boolean; search?: WebSearch; turn?: boolean; queue?: ReturnType<typeof createQueue> } = {}) {
+async function rig(o: { script?: Script; meetingsOn?: boolean; memoryOn?: boolean; webOn?: boolean; search?: WebSearch; runner?: Runner; turn?: boolean; queue?: ReturnType<typeof createQueue> } = {}) {
   const d = mkdtempSync(join(tmpdir(), 'yogurt-asktools-c-')); dirs.push(d)
   const store = openStore(join(d, 'yogurt.db')); stores.push(store)
   const library = new Library(store.db)
@@ -65,8 +66,8 @@ async function rig(o: { script?: Script; meetingsOn?: boolean; memoryOn?: boolea
   const chats = hookConversations({
     store, library, indexer, embedder, queue, model: { llm: async () => llm }, send: () => {}, sendList: () => {},
     waitsForMeeting: () => false, waitsForModel: () => false, now: () => now,
-    tools: { settings: () => ({ meetings: o.meetingsOn ?? true, memory: o.memoryOn ?? true, web: o.webOn ?? false, ipLocation: false }), model: () => 'Qwen3.8-27B', region: () => 'CH', timeZone: () => 'Europe/Zurich', memory: { store: memory, record: memoryHook.record },
-      web: () => o.search, approvals,
+    tools: { settings: () => ({ meetings: o.meetingsOn ?? true, memory: o.memoryOn ?? true, web: o.webOn ?? false, ipLocation: false, shell: !!o.runner, shellAllow: ['date'] }), model: () => 'Qwen3.8-27B', region: () => 'CH', timeZone: () => 'Europe/Zurich', memory: { store: memory, record: memoryHook.record },
+      web: () => o.search, approvals, shell: () => o.runner,
       writes: (onPropose) => writeTools({ notes, folder: () => undefined, propose: (p) => { const v = writesHook.propose(p); onPropose(v); return v } }) },
   })
   return { store, library, chats, sent, prompts, pricing, launch, queue, memory, undo: (key: string) => handlers.get('ask-memory:undo')!({}, key), apply: (key: string) => handlers.get('ask-writes:apply')!({}, key), answer: (key: string, allow: boolean) => handlers.get('ask-approvals:answer')!({}, key, allow) }
@@ -222,5 +223,26 @@ describe('Ask with tools', () => {
     expect(results).toMatch(/did not allow another web search/)
     expect(results).toMatch(/<tool_result source="web">/)
     expect(turn.toolSteps).toContain('Searched the web: Helix API rate limit')
+  })
+  it('HAR-29: a command off the list waits under the answer for Run, then runs in the container', async () => {
+    const ran: string[][] = []
+    const runner: Runner = async (args) => { ran.push(args); return { code: 0, stdout: '4\n', stderr: '', timedOut: false } }
+    let results = ''
+    const t = await rig({ runner, script: [
+      () => ({ text: '', calls: [call('shell', { command: 'date' })] }),
+      () => ({ text: '', calls: [call('shell', { command: 'echo 2+2 | bc' })] }),
+      (req) => { results = toolResult(req); return { text: 'It is 4.', calls: [] } },
+    ] })
+    const { id, done } = t.chats.ask(null, 'What is 2+2, by bc?')
+    await new Promise((r) => setTimeout(r, 50))
+    const waiting = t.chats.view(id)!.turns[0].approvals!
+    expect(waiting).toEqual([{ key: expect.any(String), kind: 'shell', text: 'echo 2+2 | bc', state: 'pending' }])
+    // the allowlisted one ran without asking; the other waits
+    expect(ran.map((a) => a.at(-1))).toEqual(['date'])
+    await t.answer(waiting[0].key, true)
+    await done
+    expect(ran.map((a) => a.at(-1))).toEqual(['date', 'echo 2+2 | bc'])
+    expect(results).toContain('4')
+    expect(t.chats.view(id)!.turns[0].toolSteps).toEqual(['Ran: date', 'Ran: echo 2+2 | bc'])
   })
 })

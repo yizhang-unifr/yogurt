@@ -913,5 +913,12 @@
   "Look up where this computer is from its IP address": "Cari tahu lokasi komputer ini dari alamat IP-nya",
   "Not allowed": "Tidak diizinkan",
   "Searched the web: {query}": "Dicari di web: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Memakai Brave Search API dengan kunci Anda. Hanya kata pencarian yang keluar dari komputer ini, dan Tanya menampilkan setiap pencarian."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Memakai Brave Search API dengan kunci Anda. Hanya kata pencarian yang keluar dari komputer ini, dan Tanya menampilkan setiap pencarian.",
+  "Commands that run without asking": "Perintah yang berjalan tanpa bertanya",
+  "Don’t run": "Jangan jalankan",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Di dalam kontainer Docker tanpa jaringan dan tanpa file Anda. Perintah dalam daftar langsung berjalan; untuk perintah lain Tanya akan bertanya dulu.",
+  "Let Ask run commands": "Izinkan Tanya menjalankan perintah",
+  "Ran: {command}": "Dijalankan: {command}",
+  "Run": "Jalankan",
+  "The shell needs Docker, which isn’t running on this computer.": "Shell memerlukan Docker, yang tidak berjalan di komputer ini."
 }

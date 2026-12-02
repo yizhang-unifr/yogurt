@@ -91,6 +91,8 @@ import { AskMemory, hookAskMemory } from './ask/memory'
 import { hookAskWrites, writeTools } from './ask/writes'
 import { hookAskApprovals } from './ask/approvals'
 import { braveSearch, DEFAULT_LOCATION_URL, ipLocator } from './ask/web'
+import { dockerFinder, dockerRunner, SHELL_IMAGE } from './ask/shell'
+import { execFile } from 'node:child_process'
 import { hookShare } from './share'
 import { hookBackup } from './backupIpc'
 import { hookAutoExport } from './autoExportIpc'
@@ -827,7 +829,14 @@ app.whenReady().then(() => {
   let lastLlmError: LastLlmError = null
   const engine = external ? new RemoteEngine({ baseUrl: external.baseUrl, apiKey: external.apiKey, local: localEngine, contextSize: external.contextSize,
     report: (r) => { lastLlmError = r.ok ? null : { kind: r.kind, at: Date.now() } } }) : localEngine
-  hookExternalLlm({ file: settingsFile, env: process.env, inUse: external, lastError: () => lastLlmError, relaunch: relaunchApp })
+  // Ask's shell needs Docker (specs/004-ask-tools, HAR-30): looked for now and at most once a minute after
+  const findDocker = dockerFinder()
+  let dockerPath: string | undefined
+  const refreshDocker = () => { void findDocker().then((p) => { dockerPath = p }) }
+  refreshDocker()
+  hookExternalLlm({ file: settingsFile, env: process.env, inUse: external, lastError: () => lastLlmError, relaunch: relaunchApp,
+    // the shell's image comes once it is turned on, from Docker Hub through Docker itself
+    docker: { ready: () => { refreshDocker(); return !!dockerPath }, pull: () => { if (dockerPath) execFile(dockerPath, ['pull', SHELL_IMAGE], (e) => { if (e) console.warn('ASK', 'the shell image could not be fetched') }) } } })
   if (localEngine instanceof UtilityEngine) probeGpu = () => localEngine.probe().then((g) => {
     console.info('NOTES', `graphics: ${g.gpuType || 'none'}${g.gpuNames.length ? ` (${g.gpuNames.join(', ')})` : ''}, ${g.vramTotalGB.toFixed(1)} GB`)
     return g
@@ -1017,6 +1026,7 @@ app.whenReady().then(() => {
       web: () => { const key = process.env.YOGURT_BRAVE_API_KEY || loadSettings(settingsFile).webSearch?.apiKey; return key ? braveSearch(key) : undefined },
       locator: () => askLocator,
       approvals: askApprovals,
+      shell: () => { refreshDocker(); return dockerPath ? dockerRunner(dockerPath) : undefined },
       writes: (onPropose) => writeTools({ notes: askNotes, folder: exportFolder, propose: (p) => { const v = askWrites.propose(p); onPropose(v); return v } }),
     },
   })

@@ -152,6 +152,17 @@ export function ExternalLlmForm(p: ExternalLlmFormProps) {
       {form.enabled && view.askTools.web && <WebKeyRow hasKey={view.askTools.webKey} busy={p.busy} onSave={(webKey) => p.onAskTools({ webKey })} onRemove={() => p.onAskTools({ removeWebKey: true })} />}
       {form.enabled && <div className="settings-row">
         <div className="settings-row-copy">
+          <label htmlFor="ask-tools-shell" className="settings-label">{t('Let Ask run commands')}</label>
+          <p id="ask-tools-shell-description" className="settings-description">{view.askTools.docker
+            ? t('In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.')
+            : t('The shell needs Docker, which isn’t running on this computer.')}</p>
+        </div>
+        <SettingsToggle id="ask-tools-shell" data-testid="ask-tools-shell" role="switch" aria-checked={view.askTools.shell} aria-describedby="ask-tools-shell-description"
+          disabled={p.busy} className="settings-toggle" onClick={() => p.onAskTools({ shell: !view.askTools.shell })}><span className="settings-toggle-knob" /></SettingsToggle>
+      </div>}
+      {form.enabled && view.askTools.shell && <ShellAllowRow allow={view.askTools.shellAllow} busy={p.busy} onSave={(shellAllow) => p.onAskTools({ shellAllow })} />}
+      {form.enabled && <div className="settings-row">
+        <div className="settings-row-copy">
           <label htmlFor="ask-tools-ip" className="settings-label">{t('Look up location from IP address')}</label>
           <p id="ask-tools-ip-description" className="settings-description">{t('For questions like the weather: sends your IP address to ipinfo.io, at most once an hour.')}</p>
         </div>
@@ -173,5 +184,15 @@ function WebKeyRow({ hasKey, busy, onSave, onRemove }: { hasKey: boolean; busy: 
     <input id="ask-tools-web-key" data-testid="ask-tools-web-key" type="password" value={key} spellCheck={false} autoComplete="off" onChange={(e) => setKey(e.target.value)} className="settings-name-field" />
     <button type="button" data-testid="ask-tools-web-key-save" disabled={busy || !key.trim()} onClick={() => { onSave(key); setKey('') }} className="workspace-button settings-action">{t('Save')}</button>
     {hasKey && <button type="button" data-testid="ask-tools-web-key-remove" disabled={busy} onClick={onRemove} className="workspace-button settings-action">{t('Remove')}</button>}
+  </div>
+}
+
+/** the commands that run without asking: plain names, separated by spaces (HAR-28) */
+function ShellAllowRow({ allow, busy, onSave }: { allow: string[]; busy: boolean; onSave(list: string): void }) {
+  const [text, setText] = useState(allow.join(' '))
+  return <div className="settings-row">
+    <div className="settings-row-copy"><label htmlFor="ask-tools-shell-allow" className="settings-label">{t('Commands that run without asking')}</label></div>
+    <input id="ask-tools-shell-allow" data-testid="ask-tools-shell-allow" value={text} spellCheck={false} autoComplete="off" onChange={(e) => setText(e.target.value)} className="settings-name-field" />
+    <button type="button" data-testid="ask-tools-shell-allow-save" disabled={busy || text.trim() === allow.join(' ')} onClick={() => onSave(text)} className="workspace-button settings-action">{t('Save')}</button>
   </div>
 }

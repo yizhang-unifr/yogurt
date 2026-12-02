@@ -76,8 +76,8 @@ export function ApprovalCard({ a, onAnswer }: { a: Approval; onAnswer(allow: boo
   return <div data-testid="chat-approval" data-state={a.state} className="chat-proposal">
     <p className="text-xs">{a.kind === 'web' ? t('Ask wants to search the web again: {query}', { query: a.text }) : a.kind === 'location' ? t('Ask wants to look up where this computer is from its IP address.') : t('Ask wants to run: {command}', { command: a.text })}</p>
     <div className="chat-proposal-actions">
-      {a.state === 'pending' && <><button type="button" data-testid="approval-allow" className="workspace-button" onClick={() => onAnswer(true)}>{t('Allow')}</button>
-        <button type="button" data-testid="approval-deny" className="text-action" onClick={() => onAnswer(false)}>{t('Don’t allow')}</button></>}
+      {a.state === 'pending' && <><button type="button" data-testid="approval-allow" className="workspace-button" onClick={() => onAnswer(true)}>{a.kind === 'shell' ? t('Run') : t('Allow')}</button>
+        <button type="button" data-testid="approval-deny" className="text-action" onClick={() => onAnswer(false)}>{a.kind === 'shell' ? t('Don’t run') : t('Don’t allow')}</button></>}
       {a.state === 'allowed' && <span className="text-xs text-muted">{t('Allowed')}</span>}
       {a.state === 'denied' && <span className="text-xs text-muted">{t('Not allowed')}</span>}
     </div>

@@ -962,5 +962,12 @@
   "Look up where this computer is from its IP address": "Alamin kung nasaan ang computer na ito mula sa IP address nito",
   "Not allowed": "Hindi pinayagan",
   "Searched the web: {query}": "Hinanap sa web: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Gumagamit ng Brave Search API gamit ang iyong key. Ang mga salitang hinahanap lang ang lumalabas sa computer na ito, at ipinapakita ng Magtanong ang bawat paghahanap."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Gumagamit ng Brave Search API gamit ang iyong key. Ang mga salitang hinahanap lang ang lumalabas sa computer na ito, at ipinapakita ng Magtanong ang bawat paghahanap.",
+  "Commands that run without asking": "Mga command na tumatakbo nang hindi nagtatanong",
+  "Don’t run": "Huwag patakbuhin",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Sa isang Docker container na walang network at wala ang alinman sa iyong mga file. Agad tumatakbo ang mga command sa listahan; nagtatanong muna ang Magtanong bago ang iba.",
+  "Let Ask run commands": "Hayaang magpatakbo ng mga command ang Magtanong",
+  "Ran: {command}": "Pinatakbo: {command}",
+  "Run": "Patakbuhin",
+  "The shell needs Docker, which isn’t running on this computer.": "Kailangan ng shell ang Docker, na hindi tumatakbo sa computer na ito."
 }

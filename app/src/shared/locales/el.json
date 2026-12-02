@@ -965,5 +965,12 @@
   "Look up where this computer is from its IP address": "Εύρεση της τοποθεσίας αυτού του υπολογιστή από τη διεύθυνση IP",
   "Not allowed": "Δεν επιτράπηκε",
   "Searched the web: {query}": "Αναζήτηση στον ιστό: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Χρησιμοποιεί το Brave Search API με το κλειδί σας. Μόνο οι λέξεις αναζήτησης φεύγουν από αυτόν τον υπολογιστή και κάθε αναζήτηση εμφανίζεται."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Χρησιμοποιεί το Brave Search API με το κλειδί σας. Μόνο οι λέξεις αναζήτησης φεύγουν από αυτόν τον υπολογιστή και κάθε αναζήτηση εμφανίζεται.",
+  "Commands that run without asking": "Εντολές που εκτελούνται χωρίς ερώτηση",
+  "Don’t run": "Να μην εκτελεστεί",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Σε κοντέινερ Docker χωρίς δίκτυο και χωρίς κανένα αρχείο σας. Οι εντολές της λίστας εκτελούνται αμέσως· για κάθε άλλη γίνεται ερώτηση πρώτα.",
+  "Let Ask run commands": "Να μπορούν οι ερωτήσεις να εκτελούν εντολές",
+  "Ran: {command}": "Εκτελέστηκε: {command}",
+  "Run": "Εκτέλεση",
+  "The shell needs Docker, which isn’t running on this computer.": "Το κέλυφος χρειάζεται Docker, που δεν τρέχει σε αυτόν τον υπολογιστή."
 }

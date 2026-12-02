@@ -913,5 +913,12 @@
   "Look up where this computer is from its IP address": "根据 IP 地址查找这台电脑所在的位置",
   "Not allowed": "未允许",
   "Searched the web: {query}": "已搜索网页：{query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "用你的密钥调用 Brave Search API。只有搜索词会离开这台电脑，每次搜索都会显示出来。"
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "用你的密钥调用 Brave Search API。只有搜索词会离开这台电脑，每次搜索都会显示出来。",
+  "Commands that run without asking": "无需询问即可运行的命令",
+  "Don’t run": "不运行",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "在一个没有网络、没有你任何文件的 Docker 容器里运行。列表里的命令直接运行；其他命令运行前会先问你。",
+  "Let Ask run commands": "允许提问运行命令",
+  "Ran: {command}": "已运行：{command}",
+  "Run": "运行",
+  "The shell needs Docker, which isn’t running on this computer.": "shell 需要 Docker，但这台电脑上没有运行 Docker。"
 }

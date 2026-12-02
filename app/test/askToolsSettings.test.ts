@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { hookExternalLlm } from '../src/main/externalLlmIpc'
 import { loadSettings } from '../src/main/settings'
-import { MemoryLines, ProposalCard, ToolSteps } from '../src/renderer/src/components/AskToolSteps'
+import { ApprovalCard, MemoryLines, ProposalCard, ToolSteps } from '../src/renderer/src/components/AskToolSteps'
 import { MemoryList } from '../src/renderer/src/components/AskMemorySettings'
 import { ExternalLlmForm, type ExternalLlmFormProps } from '../src/renderer/src/components/ExternalLlm'
 import type { ExternalLlmView } from '../src/shared/externalLlm'
@@ -24,12 +24,12 @@ describe('the switch', () => {
 
   it('HAR-40: reading meetings is on by default, turns off and on at once (no restart), and ignores anything malformed', async () => {
     hookExternalLlm({ file, env: {}, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
-    expect(((await call('external-llm:get')) as ExternalLlmView).askTools).toEqual({ meetings: true, memory: true, web: false, ipLocation: false, webKey: false })
+    expect(((await call('external-llm:get')) as ExternalLlmView).askTools).toEqual({ meetings: true, memory: true, web: false, ipLocation: false, webKey: false, shell: true, shellAllow: ['date', 'cal', 'bc', 'expr', 'uptime', 'uname', 'echo'], docker: false })
     const off = await call('external-llm:ask-tools', { meetings: false }) as ExternalLlmView
     expect(off.askTools).toMatchObject({ meetings: false, memory: true })
     expect(off.restartNeeded).toBe(false)
     expect(loadSettings(file).askTools).toEqual({ meetings: false })
-    await call('external-llm:ask-tools', { meetings: 'no', shell: true })
+    await call('external-llm:ask-tools', { meetings: 'no', wizard: true })
     expect(loadSettings(file).askTools).toEqual({ meetings: false })
     await call('external-llm:ask-tools', { meetings: true, memory: false })
     expect(loadSettings(file).askTools).toEqual({ meetings: true, memory: false })
@@ -45,6 +45,19 @@ describe('the switch', () => {
     hookExternalLlm({ file, env: { YOGURT_BRAVE_API_KEY: 'from-env' }, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
     expect(((await call('external-llm:get')) as ExternalLlmView).askTools.webKey).toBe(true)
   })
+  it('HAR-28: the shell and its allowlist are saved; a list with anything but plain command names is refused', async () => {
+    const pulls: string[] = []
+    hookExternalLlm({ file, env: {}, inUse: undefined, lastError: () => null, relaunch: () => true, ipc, docker: { ready: () => true, pull: () => { pulls.push('pull') } } })
+    expect(((await call('external-llm:get')) as ExternalLlmView).askTools.docker).toBe(true)
+    await call('external-llm:ask-tools', { shell: false })
+    expect(loadSettings(file).askTools).toEqual({ shell: false })
+    await call('external-llm:ask-tools', { shell: true })
+    expect(pulls).toEqual(['pull'])
+    await call('external-llm:ask-tools', { shellAllow: 'date, cal ls' })
+    expect(loadSettings(file).askTools?.shellAllow).toEqual(['date', 'cal', 'ls'])
+    await call('external-llm:ask-tools', { shellAllow: 'date; rm' })
+    expect(loadSettings(file).askTools?.shellAllow).toEqual(['date', 'cal', 'ls'])
+  })
   it('HAR-17: the IP lookup turns on and off like the others', async () => {
     hookExternalLlm({ file, env: {}, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
     expect(((await call('external-llm:ask-tools', { ipLocation: true })) as ExternalLlmView).askTools.ipLocation).toBe(true)
@@ -53,7 +66,7 @@ describe('the switch', () => {
 })
 
 describe('the form', () => {
-  const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true, memory: true, web: false, ipLocation: false, webKey: false } }
+  const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true, memory: true, web: false, ipLocation: false, webKey: false, shell: true, shellAllow: ['date', 'cal', 'bc', 'expr', 'uptime', 'uname', 'echo'], docker: true } }
   const noop = () => {}
   const props = (over: Partial<ExternalLlmFormProps> = {}): ExternalLlmFormProps => ({
     view, form: { enabled: true, baseUrl: view.baseUrl, key: '', liveModel: 'small', afterModel: '' }, models: [], busy: false, test: null, problem: null, restartRefused: false,
@@ -82,6 +95,13 @@ describe('the form', () => {
     expect(on).toContain('data-testid="ask-tools-web-key"')
     expect(on).toContain('type="password"')
     expect(on).toContain('Only the search words leave this computer')
+  })
+  it('HAR-29: the shell switch, its allowlist, and a word when Docker is missing', () => {
+    const out = html(createElement(ExternalLlmForm, props()))
+    expect(out).toMatch(/data-testid="ask-tools-shell"[^>]*aria-checked="true"|aria-checked="true"[^>]*data-testid="ask-tools-shell"/)
+    expect(out).toContain('value="date cal bc expr uptime uname echo"')
+    expect(out).not.toContain('needs Docker')
+    expect(html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { ...view.askTools, docker: false } } })))).toContain('needs Docker')
   })
   it('HAR-17: the IP lookup switch says it sends the IP address to a service', () => {
     const out = html(createElement(ExternalLlmForm, props()))
@@ -166,3 +186,11 @@ describe('a proposed change', () => {
   })
 })
 
+describe('asking to run a command', () => {
+  it('HAR-29: shows the whole command with Run and Don\'t run', () => {
+    const out = html(createElement(ApprovalCard, { a: { key: 'a1', kind: 'shell', text: 'echo 2+2 | bc', state: 'pending' }, onAnswer: () => {} }))
+    expect(out).toContain('Ask wants to run: echo 2+2 | bc')
+    expect(out).toMatch(/data-testid="approval-allow"[^>]*>Run</)
+    expect(out).toMatch(/data-testid="approval-deny"[^>]*>Don’t run</)
+  })
+})

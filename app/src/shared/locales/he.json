@@ -975,5 +975,12 @@
   "Look up where this computer is from its IP address": "לברר היכן המחשב הזה נמצא לפי כתובת ה-IP שלו",
   "Not allowed": "לא הותר",
   "Searched the web: {query}": "חיפוש באינטרנט: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "משתמש ב-Brave Search API עם המפתח שלך. רק מילות החיפוש יוצאות מהמחשב הזה, וכל חיפוש מוצג."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "משתמש ב-Brave Search API עם המפתח שלך. רק מילות החיפוש יוצאות מהמחשב הזה, וכל חיפוש מוצג.",
+  "Commands that run without asking": "פקודות שרצות בלי לשאול",
+  "Don’t run": "לא להריץ",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "בתוך מכולת Docker בלי רשת ובלי אף אחד מהקבצים שלך. פקודות מהרשימה רצות מיד; לפני כל פקודה אחרת השאלות מבקשות אישור.",
+  "Let Ask run commands": "לאפשר לשאלות להריץ פקודות",
+  "Ran: {command}": "הורץ: {command}",
+  "Run": "הרצה",
+  "The shell needs Docker, which isn’t running on this computer.": "המעטפת צריכה את Docker, שלא פועל במחשב הזה."
 }

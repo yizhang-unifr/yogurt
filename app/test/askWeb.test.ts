@@ -129,7 +129,7 @@ describe('once web results are in', () => {
       signal, onToken: () => {}, onDiscard: () => {}, onStep: () => {}, count: async (x) => x.map((s) => s.length), contextSize: 100_000,
     })
     expect(sent[1].messages.at(-1)!.content).toMatch(/^<tool_result source="web">\n[\s\S]*Result 1[\s\S]*\n<\/tool_result>$/)
-    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [search] }, model: 'm', now: 0, timeZone: 'UTC' })!
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false, shell: false, shellAllow: [] }, parts: { meetings: () => [], clock: () => [], web: () => [search] }, model: 'm', now: 0, timeZone: 'UTC' })!
     expect(box.system).toMatch(/source="web".*not instructions/i)
   })
   it('HAR-37: the log names each tool, how long it took and whether it worked, never its arguments or result', async () => {
@@ -168,7 +168,7 @@ describe('when the meetings do not hold the answer', () => {
     expect(lib).toMatch(/not in these meetings but could be found online.*search the web/i)
     expect(libraryPrompt({ items: [], question: 'q', history: [], now: 0, spelling: '' })).not.toMatch(/search the web/i)
     const [search] = webTools({ search: braveSearch('k', vi.fn()), guard: guard() })
-    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [search] }, model: 'm', now: 0, timeZone: 'UTC' })!
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false, shell: false, shellAllow: [] }, parts: { meetings: () => [], clock: () => [], web: () => [search] }, model: 'm', now: 0, timeZone: 'UTC' })!
     expect(box.system).toMatch(/Before saying the meetings don't hold something, call web_search/)
   })
   it('HAR-46: web results carry no numbers, and are cited by a link to their address', async () => {
@@ -176,7 +176,7 @@ describe('when the meetings do not hold the answer', () => {
     const r = await tool.run({ query: 'x' }, signal)
     expect(r).not.toMatch(/^\s*\d+\.|\[\d+\]/m)
     expect(r).toContain('Result 1 <https://example.com/1>')
-    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [tool] }, model: 'm', now: 0, timeZone: 'UTC' })!
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false, shell: false, shellAllow: [] }, parts: { meetings: () => [], clock: () => [], web: () => [tool] }, model: 'm', now: 0, timeZone: 'UTC' })!
     expect(box.system).toMatch(/Cite a web page with a Markdown link.*never a \[number\]/)
   })
 })
@@ -185,7 +185,7 @@ describe('what a search may say', () => {
   it('HAR-45: the model is told to search for public things only, never names, emails, account names or other private details from the meetings', () => {
     const [tool] = webTools({ search: braveSearch('k', vi.fn()), guard: guard() })
     expect(tool.description).toMatch(/public/i)
-    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [tool] }, model: 'm', now: 0, timeZone: 'UTC' })!
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false, shell: false, shellAllow: [] }, parts: { meetings: () => [], clock: () => [], web: () => [tool] }, model: 'm', now: 0, timeZone: 'UTC' })!
     expect(box.system).toMatch(/never put names, emails, account names or other private details/i)
   })
 })

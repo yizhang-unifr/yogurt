@@ -947,5 +947,12 @@
   "Look up where this computer is from its IP address": "Bu bilgisayarın nerede olduğunu IP adresinden bul",
   "Not allowed": "İzin verilmedi",
   "Searched the web: {query}": "Web'de arandı: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Anahtarınızla Brave Search API'yi kullanır. Bu bilgisayardan yalnızca arama sözcükleri çıkar ve Sor her aramayı gösterir."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Anahtarınızla Brave Search API'yi kullanır. Bu bilgisayardan yalnızca arama sözcükleri çıkar ve Sor her aramayı gösterir.",
+  "Commands that run without asking": "Sormadan çalışan komutlar",
+  "Don’t run": "Çalıştırma",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Ağı ve hiçbir dosyanız olmayan bir Docker kapsayıcısında. Listedeki komutlar hemen çalışır; diğerleri için Sor önce sorar.",
+  "Let Ask run commands": "Sor özelliğinin komut çalıştırmasına izin ver",
+  "Ran: {command}": "Çalıştırıldı: {command}",
+  "Run": "Çalıştır",
+  "The shell needs Docker, which isn’t running on this computer.": "Kabuk için Docker gerekiyor, ancak bu bilgisayarda çalışmıyor."
 }

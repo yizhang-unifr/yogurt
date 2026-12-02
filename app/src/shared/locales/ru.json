@@ -996,5 +996,12 @@
   "Look up where this computer is from its IP address": "Определить, где находится этот компьютер, по IP-адресу",
   "Not allowed": "Не разрешено",
   "Searched the web: {query}": "Поиск в интернете: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Использует Brave Search API с вашим ключом. Этот компьютер покидают только слова запроса, и каждый поиск показывается."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Использует Brave Search API с вашим ключом. Этот компьютер покидают только слова запроса, и каждый поиск показывается.",
+  "Commands that run without asking": "Команды, которые выполняются без вопроса",
+  "Don’t run": "Не выполнять",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "В контейнере Docker без сети и без ваших файлов. Команды из списка выполняются сразу; перед любыми другими вопросы спрашивают разрешения.",
+  "Let Ask run commands": "Разрешить вопросам выполнять команды",
+  "Ran: {command}": "Выполнено: {command}",
+  "Run": "Выполнить",
+  "The shell needs Docker, which isn’t running on this computer.": "Для оболочки нужен Docker, но он не запущен на этом компьютере."
 }

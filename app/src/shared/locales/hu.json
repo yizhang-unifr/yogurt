@@ -947,5 +947,12 @@
   "Look up where this computer is from its IP address": "A számítógép helyének meghatározása IP-cím alapján",
   "Not allowed": "Nem engedélyezve",
   "Searched the web: {query}": "Keresés a weben: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "A Brave Search API-t használja a kulcsoddal. Csak a keresőszavak hagyják el ezt a számítógépet, és minden keresés megjelenik."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "A Brave Search API-t használja a kulcsoddal. Csak a keresőszavak hagyják el ezt a számítógépet, és minden keresés megjelenik.",
+  "Commands that run without asking": "Kérdés nélkül futó parancsok",
+  "Don’t run": "Ne fusson",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Egy Docker-konténerben, hálózat és a fájljaid nélkül. A listán szereplő parancsok azonnal futnak; minden más előtt a Kérdezz rákérdez.",
+  "Let Ask run commands": "A Kérdezz futtathat parancsokat",
+  "Ran: {command}": "Lefutott: {command}",
+  "Run": "Futtatás",
+  "The shell needs Docker, which isn’t running on this computer.": "A shellhez Docker kell, ami nem fut ezen a számítógépen."
 }

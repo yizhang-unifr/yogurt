@@ -968,5 +968,12 @@
   "Look up where this computer is from its IP address": "Selvitä tämän tietokoneen sijainti IP-osoitteesta",
   "Not allowed": "Ei sallittu",
   "Searched the web: {query}": "Haettu verkosta: {query}",
-  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Käyttää Brave Search APIa avaimellasi. Vain hakusanat lähtevät tältä tietokoneelta, ja jokainen haku näytetään."
+  "Uses the Brave Search API with your key. Only the search words leave this computer, and Ask shows each search.": "Käyttää Brave Search APIa avaimellasi. Vain hakusanat lähtevät tältä tietokoneelta, ja jokainen haku näytetään.",
+  "Commands that run without asking": "Komennot, jotka suoritetaan kysymättä",
+  "Don’t run": "Älä suorita",
+  "In a Docker container with no network and none of your files. Commands on the list run at once; Ask asks before any other.": "Docker-säiliössä ilman verkkoa ja ilman tiedostojasi. Listan komennot suoritetaan heti; muista Kysy kysyy ensin.",
+  "Let Ask run commands": "Anna Kysy-toiminnon suorittaa komentoja",
+  "Ran: {command}": "Suoritettu: {command}",
+  "Run": "Suorita",
+  "The shell needs Docker, which isn’t running on this computer.": "Komentotulkki tarvitsee Dockerin, joka ei ole käynnissä tällä tietokoneella."
 }
