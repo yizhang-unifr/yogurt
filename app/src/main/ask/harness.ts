@@ -47,12 +47,42 @@ export async function runWithTools(o: {
   const specs: ToolSpec[] = o.tools.map(({ name, description, parameters }) => ({ name, description, parameters }))
   const maxRounds = o.maxRounds ?? MAX_ROUNDS
   let full = false
+  // the checks on an answer, each at most once a question (HAR-47, HAR-48)
+  const hasWeb = byName.has('web_search')
+  let webCalled = false, webChecked = false, linksChecked = false
+  /** what the checks add: never a source for a link */
+  const ours = new WeakSet<ToolMessage>()
+  const sendBack = (answer: string, why: string) => { const m: ToolMessage = { role: 'user', content: why }; ours.add(m); messages.push({ role: 'assistant', content: answer }, m) }
   for (let round = 0; ; round++) {
     if (o.signal.aborted) throw stopped()
     const final = full || round >= maxRounds || !specs.length
     let wrote = false
     const r = await o.turn({ messages, tools: specs, final, ...(o.maxTokens ? { maxTokens: o.maxTokens } : {}) }, (t) => { wrote = true; o.onToken(t) }, o.signal)
-    if (final || !r.calls.length) return r.text
+    if (final || !r.calls.length) {
+      const room = !final && !full
+      // a link in neither the meetings nor a tool result was made up: once more, then it goes (HAR-48)
+      const made = madeUpLinks(r.text, messages.filter((m) => m.role !== 'assistant' && !ours.has(m)))
+      if (made.length) {
+        if (room && !linksChecked) {
+          linksChecked = true
+          if (wrote) o.onDiscard()
+          sendBack(r.text, `These links are in neither the meetings nor a web result: ${made.join(', ')}. Never make links up: search the web for them, or say you don't have them. Then answer again.`)
+          continue
+        }
+        return withoutLinks(r.text, made)
+      }
+      // web search is on but was never used: is the answer an answer? A NO sends the model to the web (HAR-47)
+      if (room && hasWeb && !webCalled && !webChecked && r.text.trim()) {
+        webChecked = true
+        const check = await o.turn({ messages: [...messages, { role: 'assistant', content: r.text }, { role: 'user', content: 'Answer only YES or NO: does the answer above give the person the thing they asked for itself (not only that it is missing, or an offer to look)?' }], tools: specs, final: true, maxTokens: 5 }, () => {}, o.signal)
+        if (/^\W*no\b/i.test(check.text.trim())) {
+          if (wrote) o.onDiscard()
+          sendBack(r.text, 'The meetings do not have it. Search the web for it now with web_search, then answer, and say what came from the web.')
+          continue
+        }
+      }
+      return r.text
+    }
     if (wrote) o.onDiscard()
     messages.push({ role: 'assistant', content: r.text, toolCalls: r.calls })
     for (const c of r.calls) {
@@ -64,6 +94,7 @@ export async function runWithTools(o: {
   }
 
   async function result(name: string, raw: string): Promise<string> {
+    if (name === 'web_search') webCalled = true
     const tool = byName.get(name)
     if (!tool) return `Error: there is no tool called "${name}". The tools are: ${[...byName.keys()].join(', ') || 'none'}.`
     let args: Record<string, unknown>
@@ -97,4 +128,25 @@ export async function runWithTools(o: {
     if (line > keep * 0.8) keep = line
     return text.slice(0, Math.max(0, keep)) + note
   }
+}
+
+/** a link with its scheme, or a bare host with a path (github.com/x/y): a bare host alone is too often a word */
+const LINK = /\bhttps?:\/\/[^\s<>()[\]"'`*，。、）]+|\b(?:www\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}\/[^\s<>()[\]"'`*，。、）]+/gi
+const bare = (u: string) => u.toLowerCase().replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/+$/, '')
+/** the links in an answer that appear in nothing the model was given or found (HAR-48): pass only the sources */
+export function madeUpLinks(answer: string, messages: ToolMessage[]): string[] {
+  const seen = messages.map((m) => m.content).join('\n').toLowerCase().replace(/https?:\/\//g, '').replace(/\bwww\./g, '')
+  const links = [...new Set((answer.match(LINK) ?? []).map((u) => u.replace(/[.,;:!?]+$/, '')))]
+  return links.filter((u) => !seen.includes(bare(u)))
+}
+/** the answer with those links taken out, saying so */
+function withoutLinks(answer: string, links: string[]): string {
+  const note = '(link not verified, removed)'
+  let out = answer
+  for (const u of links) {
+    out = out.split(`](${u})`).join(`] ${note}`)
+    out = out.split(u).join(note)
+  }
+  // a Markdown link whose address went keeps its words
+  return out.replace(/\[([^\]]+)\] \(link not verified, removed\)/g, `$1 ${note}`)
 }

@@ -69,7 +69,7 @@ export function libraryPrompt(i: { items: Item[]; question: string; history: His
     ...(i.spelling ? [i.spelling] : []),
     'Answer the question below from these meetings, with the numbers of the parts like [1].',
     // after the fixed instructions, so they stay read from one question to the next (HAR-45)
-    ...(i.web ? ['If the answer is not in these meetings and is about the outside world (public facts, the weather, a company or project online), search the web first instead of saying your notes don\'t hold it, and say what came from the web.'] : []),
+    ...(i.web ? ['If the answer is not in these meetings but could be found online (a link, a website, a price, a public fact, the weather), search the web before answering instead of saying your notes don\'t hold it, and say what came from the web. Never give a link, address or number that is in neither these meetings nor a web result.'] : []),
     ...(i.history.length ? ['', 'Earlier in this chat:', ...i.history.flatMap((h) => ['<asked>', h.question, '</asked>', '<answered>', uncited(h.answer), '</answered>'])] : []),
     '',
     '<question>',

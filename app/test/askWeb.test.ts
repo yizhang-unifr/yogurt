@@ -163,13 +163,13 @@ describe('when the meetings do not hold the answer', () => {
     const on = chatPrompt({ context: 'ctx', question: 'q', history: [], recording: false, web: true })
     expect(off).toMatch(/If the answer is not there, say so/)
     expect(on).not.toMatch(/If the answer is not there, say so/)
-    expect(on).toMatch(/not in the meeting.*search the web/i)
+    expect(on).toMatch(/not in the meeting but could be found online.*search the web/i)
     const lib = libraryPrompt({ items: [], question: 'q', history: [], now: 0, spelling: '', web: true })
-    expect(lib).toMatch(/not in these meetings.*search the web/i)
+    expect(lib).toMatch(/not in these meetings but could be found online.*search the web/i)
     expect(libraryPrompt({ items: [], question: 'q', history: [], now: 0, spelling: '' })).not.toMatch(/search the web/i)
     const [search] = webTools({ search: braveSearch('k', vi.fn()), guard: guard() })
     const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [search] }, model: 'm', now: 0, timeZone: 'UTC' })!
-    expect(box.system).toMatch(/outside world.*search the web before answering/i)
+    expect(box.system).toMatch(/Before saying the meetings don't hold something, call web_search/)
   })
   it('HAR-46: web results carry no numbers, and are cited by a link to their address', async () => {
     const [tool] = webTools({ search: braveSearch('k', async () => json(brave(2))), guard: guard() })
@@ -178,5 +178,14 @@ describe('when the meetings do not hold the answer', () => {
     expect(r).toContain('Result 1 <https://example.com/1>')
     const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [tool] }, model: 'm', now: 0, timeZone: 'UTC' })!
     expect(box.system).toMatch(/Cite a web page with a Markdown link.*never a \[number\]/)
+  })
+})
+
+describe('what a search may say', () => {
+  it('HAR-45: the model is told to search for public things only, never names, emails, account names or other private details from the meetings', () => {
+    const [tool] = webTools({ search: braveSearch('k', vi.fn()), guard: guard() })
+    expect(tool.description).toMatch(/public/i)
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [tool] }, model: 'm', now: 0, timeZone: 'UTC' })!
+    expect(box.system).toMatch(/never put names, emails, account names or other private details/i)
   })
 })

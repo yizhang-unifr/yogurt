@@ -60,7 +60,7 @@ export function webTools(d: { search: WebSearch; guard: Guard }): Tool[] {
   return [{
     name: 'web_search',
     source: 'web',
-    description: 'Search the web: titles, addresses and snippets. Only the query leaves this computer; the person sees it.',
+    description: 'Search the web for public things: titles, addresses, snippets. The query leaves this computer.',
     parameters: { type: 'object', properties: { query: { type: 'string' }, count: { type: 'integer', minimum: 1, maximum: COUNT_MAX } }, required: ['query'] },
     step: (a) => t('Searched the web: {query}', { query: String(a.query ?? '') }),
     async run(a, signal) {

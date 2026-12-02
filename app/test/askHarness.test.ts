@@ -107,3 +107,76 @@ describe('the tool loop', () => {
     expect(m.sent).toHaveLength(1)
   })
 })
+
+describe('checks on the answer', () => {
+  const web = tool('web_search', (a) => `FrigadeHQ/yogurt <https://github.com/FrigadeHQ/yogurt>\nfound for ${a.query}`)
+  const search = tool('search_meetings', () => 'nothing about GitHub')
+  it('HAR-47: an answer given without searching the web is checked once; a NO sends the model to the web', async () => {
+    const m = scripted([
+      { text: 'The meeting does not mention a GitHub address.', calls: [] },
+      (req) => ({ text: req.final && !req.tools.length || req.final ? 'NO' : 'YES', calls: [] }),
+      (req) => ({ text: '', calls: req.final ? [] : [call('web_search', { query: 'Yogurt GitHub' })] }),
+      { text: 'It is https://github.com/FrigadeHQ/yogurt (from the web).', calls: [] },
+    ])
+    const r = run(m, [search, web])
+    expect(await r.done).toBe('It is https://github.com/FrigadeHQ/yogurt (from the web).')
+    // the check offers no tools and wants one word
+    expect(m.sent[1].final).toBe(true)
+    expect(m.sent[1].messages.at(-1)!.content).toMatch(/YES or NO/)
+    // the nudge comes after the answer it replaces, and the tools are back
+    expect(m.sent[2].messages.slice(-2).map((x) => x.role)).toEqual(['assistant', 'user'])
+    expect(m.sent[2].messages.at(-1)!.content).toMatch(/search the web/i)
+    expect(m.sent[2].final).toBeFalsy()
+    expect(r.discarded()).toBe(1)
+    expect(r.shown.join('')).toBe('It is https://github.com/FrigadeHQ/yogurt (from the web).')
+  })
+  it('HAR-47: a YES keeps the answer; no check once the web was searched, or without web search', async () => {
+    const yes = scripted([{ text: 'Pilot starts 17 March.', calls: [] }, { text: 'YES', calls: [] }])
+    expect(await run(yes, [search, web]).done).toBe('Pilot starts 17 March.')
+    expect(yes.sent).toHaveLength(2)
+    const searched = scripted([{ text: '', calls: [call('web_search', { query: 'x' })] }, { text: 'From the web: https://github.com/FrigadeHQ/yogurt', calls: [] }])
+    await run(searched, [search, web]).done
+    expect(searched.sent).toHaveLength(2)
+    const noWeb = scripted([{ text: 'Not in the meeting.', calls: [] }])
+    await run(noWeb, [search]).done
+    expect(noWeb.sent).toHaveLength(1)
+  })
+  it('HAR-48: a link found nowhere sends the answer back once; still there, it is taken out', async () => {
+    const m = scripted([
+      { text: '', calls: [call('search_meetings', {})] },
+      { text: 'It is https://github.com/eykneser/yogurt.', calls: [] },
+      (req) => ({ text: req.messages.at(-1)!.content.includes('github.com/eykneser/yogurt') ? 'Still https://github.com/eykneser/yogurt.' : 'x', calls: [] }),
+    ])
+    const r = run(m, [search])
+    const answer = await r.done
+    expect(m.sent[2].messages.at(-1)!.content).toMatch(/in neither the meetings nor a web result/)
+    expect(answer).not.toContain('eykneser')
+    expect(answer).toContain('(link not verified, removed)')
+  })
+  it('HAR-48: links the meeting or a web result gave are fine', async () => {
+    const m = scripted([
+      { text: '', calls: [call('web_search', { query: 'yogurt' })] },
+      { text: 'See https://github.com/FrigadeHQ/yogurt and https://example.com/notes.', calls: [] },
+    ])
+    const r = runWithTools({
+      turn: m.turn, tools: [web], signal: new AbortController().signal, onToken: () => {}, onDiscard: () => {}, onStep: () => {},
+      messages: [{ role: 'user', content: 'The notes link to https://example.com/notes. What is the repo?' }], count: async (xs) => xs.map((x) => x.length), contextSize: 100_000,
+    })
+    expect(await r).toBe('See https://github.com/FrigadeHQ/yogurt and https://example.com/notes.')
+    expect(m.sent).toHaveLength(2)
+  })
+})
+
+describe('checks on the answer, more', () => {
+  it('HAR-48: a link written without https:// is checked too', async () => {
+    const { madeUpLinks } = await import('../src/main/ask/harness')
+    const sources = [{ role: 'tool' as const, toolCallId: 'c', content: 'FrigadeHQ/yogurt <https://github.com/FrigadeHQ/yogurt>' }]
+    expect(madeUpLinks('At github.com/FrigadeHQ/yogurt, with a fork at github.com/ozxy/yogurt.', sources)).toEqual(['github.com/ozxy/yogurt'])
+    expect(madeUpLinks('See www.github.com/FrigadeHQ/yogurt/ or Node.js, e.g. 2.5.', sources)).toEqual([])
+  })
+  it('HAR-47: the check asks whether the thing asked for is in the answer, not just that it is missing', async () => {
+    const m = scripted([{ text: 'Not in the meeting; I can search the web if you like.', calls: [] }, { text: 'NO', calls: [] }, { text: 'From the web: it is X.', calls: [] }])
+    await run(m, [tool('web_search', () => 'x')]).done
+    expect(m.sent[1].messages.at(-1)!.content).toMatch(/the thing they asked for itself.*not only that it is missing/)
+  })
+})
