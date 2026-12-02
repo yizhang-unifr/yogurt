@@ -807,7 +807,6 @@
   "Mic mute couldn’t be confirmed.": "Die Stummschaltung konnte nicht bestätigt werden.",
   "Mic off. Yogurt can’t hear call audio.": "Mikrofon aus. Yogurt empfängt keinen Ton aus dem Gespräch.",
   "Save a copy of each meeting to a folder": "Eine Kopie jedes Meetings in einem Ordner sichern",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Jedes Meeting wird als Markdown-Datei gesichert und bleibt aktuell. Klappt mit Obsidian, Dropbox und Google Drive.",
   "Open folder": "Ordner öffnen",
   "Change": "Ändern",
   "Couldn't save to this folder. Choose another.": "In diesem Ordner ließ sich nichts sichern. Wähle einen anderen.",
@@ -969,5 +968,6 @@
   "Let Ask run commands": "Beim Fragen Befehle ausführen",
   "Ran: {command}": "Ausgeführt: {command}",
   "Run": "Ausführen",
-  "The shell needs Docker, which isn’t running on this computer.": "Die Shell braucht Docker, das auf diesem Computer nicht läuft."
+  "The shell needs Docker, which isn’t running on this computer.": "Die Shell braucht Docker, das auf diesem Computer nicht läuft.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Jedes Meeting wird als Markdown-Dateien (Zusammenfassung, deine Notizen, Transkript) gespeichert und aktuell gehalten. Funktioniert mit Obsidian, Dropbox und Google Drive."
 }

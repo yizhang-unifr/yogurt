@@ -795,7 +795,6 @@
   "Mic mute couldn’t be confirmed.": "Nem sikerült megerősíteni a mikrofon némítását.",
   "Mic off. Yogurt can’t hear call audio.": "A mikrofon néma. A Yogurt nem érzékeli a hívás hangját.",
   "Save a copy of each meeting to a folder": "Minden megbeszélés másolatának mentése egy mappába",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Minden megbeszélés Markdown-fájlként mentődik, és naprakész marad. Működik az Obsidiannel, a Dropboxszal és a Google Drive-val.",
   "Open folder": "Mappa megnyitása",
   "Change": "Módosítás",
   "Couldn't save to this folder. Choose another.": "Nem sikerült menteni ebbe a mappába. Válassz másikat.",
@@ -954,5 +953,6 @@
   "Let Ask run commands": "A Kérdezz futtathat parancsokat",
   "Ran: {command}": "Lefutott: {command}",
   "Run": "Futtatás",
-  "The shell needs Docker, which isn’t running on this computer.": "A shellhez Docker kell, ami nem fut ezen a számítógépen."
+  "The shell needs Docker, which isn’t running on this computer.": "A shellhez Docker kell, ami nem fut ezen a számítógépen.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Minden megbeszélés Markdown-fájlokként (összefoglaló, saját jegyzetek, átirat) mentődik, és naprakész marad. Működik az Obsidiannal, a Dropboxszal és a Google Drive-val."
 }

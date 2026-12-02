@@ -140,7 +140,8 @@ describe('createAutoExporter', () => {
     await x.tick()
     expect(files()).toEqual([])
     now += 2000; await x.tick()
-    expect(files()).toEqual(['2026-03-07 0905 Standup.md'])
+    // the person's notes are their own file (specs/003-obsidian-export, OBS-11)
+    expect(files()).toEqual(['2026-03-07 0905 Standup_my_notes.md', '2026-03-07 0905 Standup_summary.md'])
     expect(readFileSync(join(folder, files()[0]), 'utf8')).toContain('one')
   })
 
@@ -149,21 +150,21 @@ describe('createAutoExporter', () => {
     const m = add('Standup')
     await settle(x)
     store.setNotes(m.id, { mine: 'later' }); await settle(x)
-    expect(files()).toEqual(['2026-03-07 0905 Standup.md'])
+    expect(files()).toEqual(['2026-03-07 0905 Standup_my_notes.md', '2026-03-07 0905 Standup_summary.md'])
     expect(readFileSync(join(folder, files()[0]), 'utf8')).toContain('later')
     store.updateMeeting(m.id, { title: 'Daily' }); await settle(x)
-    expect(files()).toEqual(['2026-03-07 0905 Daily.md'])
+    expect(files()).toEqual(['2026-03-07 0905 Daily_my_notes.md', '2026-03-07 0905 Daily_summary.md'])
   })
 
   it('keeps the file name across restarts, and two meetings with one name get two files', async () => {
     let x = make(); x.start()
     add('Sync'); await settle(x)
     const b = add('Sync'); await settle(x)
-    expect(files()).toEqual(['2026-03-07 0905 Sync (2).md', '2026-03-07 0905 Sync.md'])
+    expect(files()).toEqual(['2026-03-07 0905 Sync (2)_summary.md', '2026-03-07 0905 Sync_summary.md'])
     x = make()
     store.setNotes(b.id, { mine: 'b notes' }); await settle(x)
-    expect(files()).toEqual(['2026-03-07 0905 Sync (2).md', '2026-03-07 0905 Sync.md'])
-    expect(readFileSync(join(folder, '2026-03-07 0905 Sync (2).md'), 'utf8')).toContain('b notes')
+    expect(files()).toEqual(['2026-03-07 0905 Sync (2)_my_notes.md', '2026-03-07 0905 Sync (2)_summary.md', '2026-03-07 0905 Sync_summary.md'])
+    expect(readFileSync(join(folder, '2026-03-07 0905 Sync (2)_my_notes.md'), 'utf8')).toContain('b notes')
   })
 
   it('waits for a recording to end and for notes being written', async () => {
@@ -176,7 +177,7 @@ describe('createAutoExporter', () => {
     expect(files()).toEqual([])
     busy.delete(m.id)
     now += 2000; await x.tick()
-    expect(files()).toEqual(['2026-03-07 0905 Call.md'])
+    expect(files()).toEqual(['2026-03-07 0905 Call_summary.md'])
   })
 
   it('keeps the file when a meeting is trashed or deleted', async () => {
@@ -184,7 +185,7 @@ describe('createAutoExporter', () => {
     const m = add('Old'); await settle(x)
     store.trashMeeting(m.id); await settle(x)
     store.deleteMeeting(m.id); await settle(x)
-    expect(files()).toEqual(['2026-03-07 0905 Old.md'])
+    expect(files()).toEqual(['2026-03-07 0905 Old_summary.md'])
   })
 
   it('leaves no half-written or temporary files behind', async () => {
@@ -202,7 +203,7 @@ describe('createAutoExporter', () => {
     expect(console.error).toHaveBeenCalledTimes(1)
     mkdirSync(folder)
     add('Other'); await settle(x)
-    expect(files()).toEqual(['2026-03-07 0905 Other.md', '2026-03-07 0905 Trip.md'])
+    expect(files()).toEqual(['2026-03-07 0905 Other_summary.md', '2026-03-07 0905 Trip_summary.md'])
     expect(x.status().failed).toBe(false)
     expect(statuses).toEqual([true, false])
     expect(m.id).toBeTruthy()
@@ -228,28 +229,28 @@ describe('createAutoExporter', () => {
     const seen: Array<[number, number]> = []
     const r = await x.saveEarlier((done, total) => seen.push([done, total]))
     expect(r).toEqual({ saved: 2, failed: false })
-    expect(files()).toEqual(['2026-03-07 0905 One.md', '2026-03-07 0906 Two.md'])
+    expect(files()).toEqual(['2026-03-07 0905 One_summary.md', '2026-03-07 0906 Two_summary.md'])
     expect(seen.at(-1)).toEqual([2, 2])
   })
 
   it('a file someone put in place of ours is left alone', async () => {
     const x = make(); x.start()
     const m = add('Plan'); await settle(x)
-    writeFileSync(join(folder, '2026-03-07 0905 Plan.md'), 'replaced by hand')
+    writeFileSync(join(folder, '2026-03-07 0905 Plan_summary.md'), 'replaced by hand')
     store.setNotes(m.id, { mine: 'new' }); await settle(x)
-    expect(readFileSync(join(folder, '2026-03-07 0905 Plan.md'), 'utf8')).toBe('replaced by hand')
-    expect(readFileSync(join(folder, '2026-03-07 0905 Plan (2).md'), 'utf8')).toContain('new')
+    expect(readFileSync(join(folder, '2026-03-07 0905 Plan_summary.md'), 'utf8')).toBe('replaced by hand')
+    expect(readFileSync(join(folder, '2026-03-07 0905 Plan (2)_my_notes.md'), 'utf8')).toContain('new')
   })
 
   it('never overwrites a file it did not write, and starts fresh in a new folder', async () => {
-    writeFileSync(join(folder, '2026-03-07 0905 Mine.md'), 'my own file')
+    writeFileSync(join(folder, '2026-03-07 0905 Mine_summary.md'), 'my own file')
     const x = make(); x.start()
     add('Mine'); await settle(x)
-    expect(readFileSync(join(folder, '2026-03-07 0905 Mine.md'), 'utf8')).toBe('my own file')
-    expect(files()).toContain('2026-03-07 0905 Mine (2).md')
+    expect(readFileSync(join(folder, '2026-03-07 0905 Mine_summary.md'), 'utf8')).toBe('my own file')
+    expect(files()).toContain('2026-03-07 0905 Mine (2)_summary.md')
     const other = join(root, 'Elsewhere'); mkdirSync(other); folder = other
     x.start()
     await x.saveEarlier()
-    expect(files()).toEqual(['2026-03-07 0905 Mine.md'])
+    expect(files()).toEqual(['2026-03-07 0905 Mine_summary.md'])
   })
 })

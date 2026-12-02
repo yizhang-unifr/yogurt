@@ -765,7 +765,6 @@
   "Mic mute couldn’t be confirmed.": "마이크가 음소거되었는지 확인할 수 없습니다.",
   "Mic off. Yogurt can’t hear call audio.": "마이크가 꺼져 있습니다. Yogurt에서 통화 소리를 들을 수 없습니다.",
   "Save a copy of each meeting to a folder": "각 회의의 사본을 폴더에 저장",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "회의마다 Markdown 파일로 저장되고 항상 최신 상태로 유지돼요. Obsidian, Dropbox, Google Drive에서 쓸 수 있어요.",
   "Open folder": "폴더 열기",
   "Change": "변경",
   "Couldn't save to this folder. Choose another.": "이 폴더에 저장하지 못했어요. 다른 폴더를 고르세요.",
@@ -920,5 +919,6 @@
   "Let Ask run commands": "질문이 명령을 실행하도록 허용",
   "Ran: {command}": "실행함: {command}",
   "Run": "실행",
-  "The shell needs Docker, which isn’t running on this computer.": "셸에는 Docker가 필요하지만 이 컴퓨터에서 실행 중이 아닙니다."
+  "The shell needs Docker, which isn’t running on this computer.": "셸에는 Docker가 필요하지만 이 컴퓨터에서 실행 중이 아닙니다.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "각 회의는 Markdown 파일(요약, 내 메모, 대화록)로 저장되고 계속 최신 상태로 유지됩니다. Obsidian, Dropbox, Google Drive와 함께 쓸 수 있습니다."
 }

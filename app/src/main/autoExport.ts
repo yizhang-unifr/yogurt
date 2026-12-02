@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { closeSync, openSync, readFileSync, readSync, renameSync, writeFileSync } from 'node:fs'
-import { rename, rm, stat, writeFile } from 'node:fs/promises'
+import { readFile, rename, rm, stat, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import type { DatabaseSync } from 'node:sqlite'
 import { toMarkdownFile } from '../shared/exportNotes'
@@ -9,9 +9,11 @@ import { obsidianFrontMatter } from './obsidian'
 import type { Meeting, Notes, Segment, Store } from './store'
 
 /**
- * A copy of each meeting in a folder the person picked (Obsidian, Dropbox, Google Drive): one Markdown file per meeting,
- * written again when it changes. One way only, so the database never sits in a synced folder. Changes are read from the
- * phone's change log (store.ts), so every write path counts. Files are never deleted: they are the person's copy.
+ * A copy of each meeting in a folder the person picked (Obsidian, Dropbox, Google Drive), written again when it changes:
+ * its summary, its notes and its transcript, each in its own Markdown file (specs/003-obsidian-export, OBS-11). One way
+ * only, so the database never sits in a synced folder. Changes are read from the phone's change log (store.ts), so
+ * every write path counts. A file is the person's copy: only one Yogurt wrote and nobody changed since is ever removed
+ * (a part that emptied, OBS-15, or the single file of before, OBS-16).
  */
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -30,6 +32,20 @@ export function exportStem(title: string, startedAt: number): string {
   // Windows drops trailing dots and spaces, which would make two names one
   const name = short.join('').replace(/[. ]+$/, '').replace(/^\.+/, '').trim()
   return `${when} ${name || t('Meeting')}`
+}
+
+/** a meeting's files: the summary always, the others when they hold something (OBS-11) */
+export const PARTS = ['summary', 'my_notes', 'transcript'] as const
+export type Part = typeof PARTS[number]
+export const partName = (base: string, part: Part) => `${base}_${part}.md`
+
+/** the first free name for all of a meeting's files at once (OBS-13), as pickName for one */
+export function pickBase(stem: string, id: string, taken: Set<string>, onDisk: (name: string) => string | null | undefined): string {
+  for (let i = 1; ; i++) {
+    const base = i === 1 ? stem : `${stem} (${i})`
+    const ok = PARTS.every((p) => { const n = partName(base, p); if (taken.has(n.toLowerCase())) return false; const o = onDisk(n); return o === undefined || o === id })
+    if (ok) return base
+  }
 }
 
 /**
@@ -51,13 +67,32 @@ export function idInFile(head: string): string | null {
 }
 
 /**
- * The file for an Obsidian vault: its properties up front (yogurt-id first), then the summary, the person's own notes
- * and the whole transcript. Never the Recorded with Yogurt credit (specs/003-obsidian-export).
+ * The whole meeting as one file: properties up front (yogurt-id first), then the summary, the person's own notes and
+ * the whole transcript, never the Recorded with Yogurt credit. The exporter now writes exportParts instead (OBS-11);
+ * this stays as upstream has it, so merges stay simple.
  */
 export function exportMarkdown(m: Meeting, notes: Notes, segments: Segment[], o: { folders?: string[]; tags?: string[] } = {}): string {
   const summary = notes.enhanced != null
   const body = toMarkdownFile(m, summary ? notes.enhanced! : notes.mine, segments, false, summary ? notes.mine : '')
   return `${obsidianFrontMatter(m, segments, o)}\n${body}`
+}
+
+/**
+ * The meeting's files for an Obsidian vault (OBS-11, OBS-12): each with the whole front matter (yogurt-id first) and
+ * which part it is, the title, date and people, its own content, and links to the other parts there are.
+ */
+export function exportParts(m: Meeting, notes: Notes, segments: Segment[], o: { base: string; folders?: string[]; tags?: string[] }): Array<{ part: Part; name: string; text: string }> {
+  const bodies: Partial<Record<Part, string>> = {
+    summary: toMarkdownFile(m, notes.enhanced ?? '', [], false),
+    ...(notes.mine.trim() ? { my_notes: toMarkdownFile(m, notes.mine, [], false) } : {}),
+    ...(segments.length ? { transcript: toMarkdownFile(m, '', segments, false) } : {}),
+  }
+  const present = PARTS.filter((p) => bodies[p] !== undefined)
+  return present.map((part) => {
+    const others = present.filter((p) => p !== part).map((p) => `[[${o.base}_${p}]]`)
+    const text = `${obsidianFrontMatter(m, segments, { folders: o.folders, tags: o.tags, part })}\n${bodies[part]!.trimEnd()}\n${others.length ? `\n${others.join(' · ')}\n` : ''}`
+    return { part, name: partName(o.base, part), text }
+  })
 }
 
 /** the names of the Yogurt folders a meeting is in */
@@ -80,7 +115,11 @@ export class Debounce {
   }
 }
 
-type Entry = { name: string; stem: string; hash: string }
+type PartEntry = { name: string; hash: string }
+/** a meeting's files: its parts under one base name; name and hash: the single file of before (OBS-16) */
+type Entry = { stem: string; base?: string; parts?: Partial<Record<Part, PartEntry>>; name?: string; hash?: string }
+const namesOf = (e: Entry): string[] => [...(e.name ? [e.name] : []), ...Object.values(e.parts ?? {}).map((p) => p!.name)]
+const sha = (text: string) => createHash('sha256').update(text).digest('hex')
 type Index = { folder?: string; cursor: number; files: Record<string, Entry> }
 export type AutoExportStatus = { failed: boolean }
 
@@ -140,6 +179,21 @@ export function createAutoExporter(d: {
     } catch { return null } finally { closeSync(fd) }
   }
 
+  /** the hash of what is in a file now, or undefined when it can't be read */
+  const onDiskHash = async (folder: string, name: string) => { try { return sha(await readFile(join(folder, name), 'utf8')) } catch { return undefined } }
+  /** removed only when it is ours and nobody changed it since it was written (OBS-15, OBS-16) */
+  const removeIfUntouched = async (folder: string, id: string, f: PartEntry) => {
+    if (owner(folder, f.name) === id && await onDiskHash(folder, f.name) === f.hash) await rm(join(folder, f.name), { force: true })
+  }
+  /** a whole file or none: a syncing app never sees half of one */
+  const writeWhole = async (file: string, text: string, folder: string) => {
+    const tmp = join(folder, `.${randomUUID()}.yogurt-tmp`)
+    try {
+      await writeFile(tmp, text, 'utf8')
+      await rename(tmp, file)
+    } catch (e) { await rm(tmp, { force: true }).catch(() => {}); throw e }
+  }
+
   /** false: not ready yet (or gone); throws when the folder can't be written */
   async function write(folder: string, id: string): Promise<boolean> {
     const m = d.store.meeting(id)
@@ -147,29 +201,28 @@ export function createAutoExporter(d: {
     if (m.state === 'recording' || d.busy(id)) { waiting.add(id); return false }
     waiting.delete(id)
     if (!(await stat(folder)).isDirectory()) throw new Error('not a folder')
-    const text = exportMarkdown(m, d.store.notes(id), d.store.segments(id), { folders: folderNames(d.store.db, id) })
-    const hash = createHash('sha256').update(text).digest('hex')
     const stem = exportStem(m.title, m.startedAt)
     const was = index.files[id]
-    // the same title keeps its name (and its " (2)"), unless someone else's file has taken that name since
-    const held = was && owner(folder, was.name)
-    let name = was?.stem === stem && (held === undefined || held === id) ? was.name : undefined
-    if (!name) {
-      const taken = new Set(Object.entries(index.files).filter(([k]) => k !== id).map(([, e]) => e.name.toLowerCase()))
-      name = pickName(stem, id, taken, (n) => owner(folder, n))
+    // the same title keeps its base name (and its " (2)"), unless someone else's file has taken one of its names since
+    let base = was?.base && was.stem === stem && PARTS.every((p) => { const o = owner(folder, partName(was.base!, p)); return o === undefined || o === id }) ? was.base : undefined
+    if (!base) {
+      const taken = new Set(Object.entries(index.files).filter(([k]) => k !== id).flatMap(([, e]) => namesOf(e)).map((n) => n.toLowerCase()))
+      base = pickBase(stem, id, taken, (n) => owner(folder, n))
     }
-    if (basename(name) !== name) throw new Error('bad name')
-    const file = join(folder, name)
-    if (was?.name === name && was.hash === hash && owner(folder, name) === id) return true
-    // a new title: move the old file, so links and sync history follow it
-    if (was && was.name !== name && owner(folder, was.name) === id) await rename(join(folder, was.name), file).catch(() => {})
-    // a whole file or none: a syncing app never sees half of one
-    const tmp = join(folder, `.${randomUUID()}.yogurt-tmp`)
-    try {
-      await writeFile(tmp, text, 'utf8')
-      await rename(tmp, file)
-    } catch (e) { await rm(tmp, { force: true }).catch(() => {}); throw e }
-    index.files[id] = { name, stem, hash }
+    if (basename(base) !== base) throw new Error('bad name')
+    const next: Entry = { stem, base, parts: {} }
+    for (const p of exportParts(m, d.store.notes(id), d.store.segments(id), { base, folders: folderNames(d.store.db, id) })) {
+      const file = join(folder, p.name), hash = sha(p.text), prev = was?.parts?.[p.part]
+      if (prev?.name === p.name && prev.hash === hash && owner(folder, p.name) === id) { next.parts![p.part] = prev; continue }
+      // a new title: move the old file, so links and sync history follow it (OBS-14)
+      if (prev && prev.name !== p.name && owner(folder, prev.name) === id && owner(folder, p.name) === undefined) await rename(join(folder, prev.name), file).catch(() => {})
+      await writeWhole(file, p.text, folder)
+      next.parts![p.part] = { name: p.name, hash }
+    }
+    // a part that emptied (OBS-15), and the single file of before (OBS-16)
+    for (const part of PARTS) { const prev = was?.parts?.[part]; if (prev && !next.parts![part]) await removeIfUntouched(folder, id, prev) }
+    if (was?.name && was.hash) await removeIfUntouched(folder, id, { name: was.name, hash: was.hash })
+    index.files[id] = next
     save()
     return true
   }
@@ -223,7 +276,9 @@ export function createAutoExporter(d: {
         index.cursor = top
         save()
       }
-      const due = new Set([...debounce.due(now()), ...waiting, ...(moved ? retry : [])])
+      // meetings still in the single file of before move to parts now, not at their next change (OBS-16)
+      const single = Object.entries(index.files).filter(([, e]) => e.name && !e.base).map(([id]) => id)
+      const due = new Set([...debounce.due(now()), ...waiting, ...(moved ? retry : []), ...single])
       if (due.size) await run(folder, [...due])
     }),
     /** every meeting outside the Trash, oldest first */

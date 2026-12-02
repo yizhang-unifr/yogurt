@@ -807,7 +807,6 @@
   "Mic mute couldn’t be confirmed.": "Hindi makumpirmang naka-mute ang mikropono.",
   "Mic off. Yogurt can’t hear call audio.": "Naka-mute ang mikropono. Hindi marinig ng Yogurt ang audio ng tawag.",
   "Save a copy of each meeting to a folder": "Mag-save ng kopya ng bawat meeting sa isang folder",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Sine-save ang bawat meeting bilang Markdown file at pinapanatiling updated. Gumagana sa Obsidian, Dropbox at Google Drive.",
   "Open folder": "Buksan ang folder",
   "Change": "Palitan",
   "Couldn't save to this folder. Choose another.": "Hindi ma-save sa folder na ito. Pumili ng iba.",
@@ -969,5 +968,6 @@
   "Let Ask run commands": "Hayaang magpatakbo ng mga command ang Magtanong",
   "Ran: {command}": "Pinatakbo: {command}",
   "Run": "Patakbuhin",
-  "The shell needs Docker, which isn’t running on this computer.": "Kailangan ng shell ang Docker, na hindi tumatakbo sa computer na ito."
+  "The shell needs Docker, which isn’t running on this computer.": "Kailangan ng shell ang Docker, na hindi tumatakbo sa computer na ito.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Ang bawat meeting ay sine-save bilang mga Markdown file (buod, iyong mga tala, transcript) at pinananatiling updated. Gumagana sa Obsidian, Dropbox at Google Drive."
 }

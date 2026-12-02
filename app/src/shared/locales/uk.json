@@ -835,7 +835,6 @@
   "Mic mute couldn’t be confirmed.": "Не вдалося підтвердити вимкнення мікрофона.",
   "Mic off. Yogurt can’t hear call audio.": "Мікрофон вимкнено. Yogurt не чує звуку дзвінка.",
   "Save a copy of each meeting to a folder": "Зберігати копію кожної зустрічі в папку",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Кожна зустріч зберігається як файл Markdown і залишається актуальною. Працює з Obsidian, Dropbox і Google Диском.",
   "Open folder": "Відкрити папку",
   "Change": "Змінити",
   "Couldn't save to this folder. Choose another.": "Не вдалося зберегти в цю папку. Виберіть іншу.",
@@ -1003,5 +1002,6 @@
   "Let Ask run commands": "Дозволити запитанням виконувати команди",
   "Ran: {command}": "Виконано: {command}",
   "Run": "Виконати",
-  "The shell needs Docker, which isn’t running on this computer.": "Для оболонки потрібен Docker, але він не запущений на цьому комп’ютері."
+  "The shell needs Docker, which isn’t running on this computer.": "Для оболонки потрібен Docker, але він не запущений на цьому комп’ютері.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Кожна зустріч зберігається у файли Markdown (підсумок, ваші нотатки, розшифровка) і оновлюється. Працює з Obsidian, Dropbox і Google Диском."
 }

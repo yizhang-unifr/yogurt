@@ -807,7 +807,6 @@
   "Mic mute couldn’t be confirmed.": "Het dempen van de microfoon kon niet worden bevestigd.",
   "Mic off. Yogurt can’t hear call audio.": "Microfoon uit. Yogurt ontvangt geen gespreksaudio.",
   "Save a copy of each meeting to a folder": "Bewaar een kopie van elke meeting in een map",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Elke meeting wordt bewaard als Markdown-bestand en blijft up-to-date. Werkt met Obsidian, Dropbox en Google Drive.",
   "Open folder": "Map openen",
   "Change": "Wijzigen",
   "Couldn't save to this folder. Choose another.": "Kan niet in deze map bewaren. Kies een andere.",
@@ -969,5 +968,6 @@
   "Let Ask run commands": "Laat Vragen opdrachten uitvoeren",
   "Ran: {command}": "Uitgevoerd: {command}",
   "Run": "Uitvoeren",
-  "The shell needs Docker, which isn’t running on this computer.": "De shell heeft Docker nodig, dat niet draait op deze computer."
+  "The shell needs Docker, which isn’t running on this computer.": "De shell heeft Docker nodig, dat niet draait op deze computer.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Elke vergadering wordt opgeslagen als Markdown-bestanden (samenvatting, je notities, transcript) en bijgewerkt. Werkt met Obsidian, Dropbox en Google Drive."
 }

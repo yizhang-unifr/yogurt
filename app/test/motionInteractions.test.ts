@@ -1539,7 +1539,7 @@ it('indexes the Markdown folder setting in Storage & backup in every language', 
       const tree = renderer(() => (autoExport.type as Function)(autoExport.props))()
       const label = find(tree, 'settings-label').props
       expect(label.children).toBe(t('Save a copy of each meeting to a folder'))
-      expect(label['data-settings-keywords']).toBe(t('Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.'))
+      expect(label['data-settings-keywords']).toBe(t('Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.'))
       expect(label['data-settings-keywords'].toLowerCase()).toContain('markdown')
     }
   } finally { setLanguage('en') }

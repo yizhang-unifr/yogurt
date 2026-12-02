@@ -76,7 +76,7 @@ describe('editing notes', () => {
     await t.use('edit_notes', { id: t.m.id, old_text: 'Pilot starts 17 March', new_text: 'Pilot starts 24 March' })
     await call('ask-writes:apply', t.proposals[0].key)
     await exporter.tick(); now += 2000; await exporter.tick()
-    expect(readFileSync(join(vault, `${exportStem(t.m.title, t.m.startedAt)}.md`), 'utf8')).toContain('Pilot starts 24 March')
+    expect(readFileSync(join(vault, `${exportStem(t.m.title, t.m.startedAt)}_summary.md`), 'utf8')).toContain('Pilot starts 24 March')
   })
 })
 

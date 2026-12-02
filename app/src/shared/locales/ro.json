@@ -824,7 +824,6 @@
   "Mic mute couldn’t be confirmed.": "Oprirea microfonului nu a putut fi confirmată.",
   "Mic off. Yogurt can’t hear call audio.": "Microfon oprit. Yogurt nu poate auzi sunetul apelului.",
   "Save a copy of each meeting to a folder": "Salvați o copie a fiecărei întâlniri într-un dosar",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Fiecare întâlnire e salvată ca fișier Markdown și ținută la zi. Merge cu Obsidian, Dropbox și Google Drive.",
   "Open folder": "Deschideți dosarul",
   "Change": "Schimbați",
   "Couldn't save to this folder. Choose another.": "Nu am putut salva în acest dosar. Alegeți altul.",
@@ -989,5 +988,6 @@
   "Let Ask run commands": "Permite întrebărilor să ruleze comenzi",
   "Ran: {command}": "Rulat: {command}",
   "Run": "Rulează",
-  "The shell needs Docker, which isn’t running on this computer.": "Shell-ul are nevoie de Docker, care nu rulează pe acest computer."
+  "The shell needs Docker, which isn’t running on this computer.": "Shell-ul are nevoie de Docker, care nu rulează pe acest computer.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Fiecare întâlnire este salvată ca fișiere Markdown (rezumat, notițele tale, transcriere) și ținută la zi. Funcționează cu Obsidian, Dropbox și Google Drive."
 }

@@ -817,7 +817,6 @@
   "Mic mute couldn’t be confirmed.": "לא ניתן היה לאשר שהמיקרופון הושתק.",
   "Mic off. Yogurt can’t hear call audio.": "המיקרופון מושתק. Yogurt לא קולט את שמע השיחה.",
   "Save a copy of each meeting to a folder": "שמירת עותק של כל פגישה בתיקייה",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "כל פגישה נשמרת כקובץ Markdown ומתעדכנת. עובד עם Obsidian, ‏Dropbox ו-Google Drive.",
   "Open folder": "פתיחת התיקייה",
   "Change": "שינוי",
   "Couldn't save to this folder. Choose another.": "לא ניתן היה לשמור בתיקייה הזו. אפשר לבחור תיקייה אחרת.",
@@ -982,5 +981,6 @@
   "Let Ask run commands": "לאפשר לשאלות להריץ פקודות",
   "Ran: {command}": "הורץ: {command}",
   "Run": "הרצה",
-  "The shell needs Docker, which isn’t running on this computer.": "המעטפת צריכה את Docker, שלא פועל במחשב הזה."
+  "The shell needs Docker, which isn’t running on this computer.": "המעטפת צריכה את Docker, שלא פועל במחשב הזה.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "כל פגישה נשמרת כקובצי Markdown (סיכום, ההערות שלך, תמלול) ומתעדכנת. עובד עם Obsidian‏, Dropbox ו-Google Drive."
 }

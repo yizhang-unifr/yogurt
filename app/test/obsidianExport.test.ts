@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { parse } from 'yaml'
-import { createAutoExporter, exportMarkdown, exportStem, idInFile } from '../src/main/autoExport'
+import { createAutoExporter, exportParts, exportStem, idInFile } from '../src/main/autoExport'
 import { linkSafe, meetingPeople, sourceOf } from '../src/main/obsidian'
 import { openStore, type Meeting, type Notes, type Segment, type Store } from '../src/main/store'
 
@@ -18,7 +18,9 @@ const segments = [seg(0, 'me', 'Hello there.', 'me'), seg(65_000, 'them', 'Hi!',
 
 /** the YAML between the first two --- lines */
 const frontMatter = (md: string) => parse(/^---\n([\s\S]*?)\n---\n/.exec(md)![1])
-const file = (m = meeting(), n = notes, s = segments, o: { folders?: string[] } = {}) => exportMarkdown(m, n, s, o)
+/** a meeting's files (OBS-11), the summary first: every part carries the same front matter */
+const parts = (m = meeting(), n = notes, s = segments, o: { folders?: string[] } = {}) => exportParts(m, n, s, { base: 'B', ...o })
+const file = (m = meeting(), n = notes, s = segments, o: { folders?: string[] } = {}) => parts(m, n, s, o)[0].text
 
 describe('Obsidian file names', () => {
   it('OBS-02: takes out the characters that break an Obsidian link', () => {
@@ -75,22 +77,20 @@ describe('Obsidian body', () => {
     expect(file()).not.toContain('Recorded with')
     expect(file()).not.toContain('yogurt.so')
   })
-  it('OBS-06: has the summary, then My notes, then the whole transcript with names and times', () => {
-    const md = file()
-    const summary = md.indexOf('## Summary'), mine = md.indexOf('## My notes'), transcript = md.indexOf('## Transcript')
-    expect(summary).toBeGreaterThan(0)
-    expect(mine).toBeGreaterThan(summary)
-    expect(transcript).toBeGreaterThan(mine)
-    expect(md.slice(transcript)).toContain('**You** (0:00)')
-    expect(md.slice(transcript)).toContain('**Ada Lovelace** (1:05)')
-    // names in the transcript stay plain text
-    expect(md.slice(transcript)).not.toContain('[[')
+  it('OBS-06: the summary, the person’s notes and the whole transcript (names and times) are each in their own file', () => {
+    const [summary, mine, transcript] = parts().map((p) => p.text)
+    expect(summary).toContain('## Summary')
+    expect(mine).toContain('call the bank')
+    expect(transcript).toContain('**You** (0:00)')
+    expect(transcript).toContain('**Ada Lovelace** (1:05)')
+    // names in the transcript stay plain text: the only links are to the other parts
+    expect(transcript.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/\[\[B_\w+\]\]/g, '')).not.toContain('[[')
   })
-  it('OBS-06: without a summary the person’s notes are the notes, and no empty sections', () => {
-    const md = file(meeting(), { mine: 'just mine', enhanced: null, edited: false }, [])
-    expect(md).toContain('just mine')
-    expect(md).not.toContain('## My notes')
-    expect(md).not.toContain('## Transcript')
+  it('OBS-06: without a summary the summary file has the meeting’s details only, and no empty parts', () => {
+    const p = parts(meeting(), { mine: 'just mine', enhanced: null, edited: false }, [])
+    expect(p.map((x) => x.part)).toEqual(['summary', 'my_notes'])
+    expect(p[0].text).not.toContain('just mine')
+    expect(p[1].text).toContain('just mine')
   })
 })
 
@@ -135,8 +135,8 @@ describe('exporting into a vault', () => {
     await x.tick(); now += 2000; await x.tick()
 
     const names = readdirSync(vault)
-    expect(names).toEqual(['2026-03-07 0905 Kickoff 1 Acme.md'])
-    const path = join(vault, names[0])
+    expect(names.sort()).toEqual(['2026-03-07 0905 Kickoff 1 Acme_my_notes.md', '2026-03-07 0905 Kickoff 1 Acme_summary.md'])
+    const path = join(vault, '2026-03-07 0905 Kickoff 1 Acme_summary.md')
     const fm = frontMatter(readFileSync(path, 'utf8'))
     expect(fm).toMatchObject({ 'yogurt-id': m.id, title: 'Kickoff #1 [Acme]', duration: 30, attendees: ['[[Giorgos]]'], source: 'teams', folders: ['Clients'], tags: ['meeting'] })
 

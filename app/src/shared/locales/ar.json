@@ -863,7 +863,6 @@
   "Mic mute couldn’t be confirmed.": "تعذّر التأكد من كتم الميكروفون.",
   "Mic off. Yogurt can’t hear call audio.": "الميكروفون مكتوم. لا يستطيع Yogurt سماع صوت المكالمة.",
   "Save a copy of each meeting to a folder": "حفظ نسخة من كل اجتماع في مجلد",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "يُحفظ كل اجتماع كملف Markdown ويبقى محدّثًا. يعمل مع Obsidian وDropbox وGoogle Drive.",
   "Open folder": "فتح المجلد",
   "Change": "تغيير",
   "Couldn't save to this folder. Choose another.": "تعذّر الحفظ في هذا المجلد. اختر مجلدًا آخر.",
@@ -1037,5 +1036,6 @@
   "Let Ask run commands": "السماح لـ«اسأل» بتشغيل الأوامر",
   "Ran: {command}": "تم التشغيل: {command}",
   "Run": "تشغيل",
-  "The shell needs Docker, which isn’t running on this computer.": "تحتاج الصدفة إلى Docker، وهو غير قيد التشغيل على هذا الكمبيوتر."
+  "The shell needs Docker, which isn’t running on this computer.": "تحتاج الصدفة إلى Docker، وهو غير قيد التشغيل على هذا الكمبيوتر.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "تُحفظ كل جلسة في ملفات Markdown (الملخص وملاحظاتك والنص الكامل) وتبقى محدّثة. يعمل مع Obsidian وDropbox وGoogle Drive."
 }

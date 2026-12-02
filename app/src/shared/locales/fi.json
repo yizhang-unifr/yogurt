@@ -813,7 +813,6 @@
   "Mic mute couldn’t be confirmed.": "Mikrofonin mykistystä ei voitu vahvistaa.",
   "Mic off. Yogurt can’t hear call audio.": "Mikrofoni on mykistetty. Yogurt ei kuule puhelun ääntä.",
   "Save a copy of each meeting to a folder": "Tallenna kopio jokaisesta kokouksesta kansioon",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Jokainen kokous tallennetaan Markdown-tiedostona ja pidetään ajan tasalla. Toimii Obsidianin, Dropboxin ja Google Driven kanssa.",
   "Open folder": "Avaa kansio",
   "Change": "Vaihda",
   "Couldn't save to this folder. Choose another.": "Tähän kansioon ei voitu tallentaa. Valitse toinen.",
@@ -975,5 +974,6 @@
   "Let Ask run commands": "Anna Kysy-toiminnon suorittaa komentoja",
   "Ran: {command}": "Suoritettu: {command}",
   "Run": "Suorita",
-  "The shell needs Docker, which isn’t running on this computer.": "Komentotulkki tarvitsee Dockerin, joka ei ole käynnissä tällä tietokoneella."
+  "The shell needs Docker, which isn’t running on this computer.": "Komentotulkki tarvitsee Dockerin, joka ei ole käynnissä tällä tietokoneella.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Jokainen kokous tallennetaan Markdown-tiedostoina (yhteenveto, omat muistiinpanot, litterointi) ja pidetään ajan tasalla. Toimii Obsidianin, Dropboxin ja Google Driven kanssa."
 }

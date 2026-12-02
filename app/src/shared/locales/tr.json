@@ -795,7 +795,6 @@
   "Mic mute couldn’t be confirmed.": "Mikrofonun sessize alındığı doğrulanamadı.",
   "Mic off. Yogurt can’t hear call audio.": "Mikrofon kapalı. Yogurt aramanın sesini alamıyor.",
   "Save a copy of each meeting to a folder": "Her toplantının bir kopyasını bir klasöre kaydet",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Her toplantı bir Markdown dosyası olarak kaydedilir ve güncel tutulur. Obsidian, Dropbox ve Google Drive ile çalışır.",
   "Open folder": "Klasörü aç",
   "Change": "Değiştir",
   "Couldn't save to this folder. Choose another.": "Bu klasöre kaydedilemedi. Başka bir klasör seçin.",
@@ -954,5 +953,6 @@
   "Let Ask run commands": "Sor özelliğinin komut çalıştırmasına izin ver",
   "Ran: {command}": "Çalıştırıldı: {command}",
   "Run": "Çalıştır",
-  "The shell needs Docker, which isn’t running on this computer.": "Kabuk için Docker gerekiyor, ancak bu bilgisayarda çalışmıyor."
+  "The shell needs Docker, which isn’t running on this computer.": "Kabuk için Docker gerekiyor, ancak bu bilgisayarda çalışmıyor.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Her toplantı Markdown dosyaları (özet, notlarınız, döküm) olarak kaydedilir ve güncel tutulur. Obsidian, Dropbox ve Google Drive ile çalışır."
 }

@@ -843,7 +843,6 @@
   "Mic mute couldn’t be confirmed.": "Nie udało się potwierdzić wyciszenia mikrofonu.",
   "Mic off. Yogurt can’t hear call audio.": "Mikrofon wyciszony. Yogurt nie odbiera dźwięku rozmowy.",
   "Save a copy of each meeting to a folder": "Zapisuj kopię każdego spotkania w folderze",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Każde spotkanie jest zapisywane jako plik Markdown i na bieżąco aktualizowane. Działa z Obsidianem, Dropboxem i Dyskiem Google.",
   "Open folder": "Otwórz folder",
   "Change": "Zmień",
   "Couldn't save to this folder. Choose another.": "Nie udało się zapisać w tym folderze. Wybierz inny.",
@@ -1011,5 +1010,6 @@
   "Let Ask run commands": "Pozwól pytaniom uruchamiać polecenia",
   "Ran: {command}": "Uruchomiono: {command}",
   "Run": "Uruchom",
-  "The shell needs Docker, which isn’t running on this computer.": "Powłoka wymaga Dockera, który nie działa na tym komputerze."
+  "The shell needs Docker, which isn’t running on this computer.": "Powłoka wymaga Dockera, który nie działa na tym komputerze.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Każde spotkanie jest zapisywane w plikach Markdown (podsumowanie, Twoje notatki, transkrypcja) i na bieżąco aktualizowane. Działa z Obsidianem, Dropboxem i Dyskiem Google."
 }

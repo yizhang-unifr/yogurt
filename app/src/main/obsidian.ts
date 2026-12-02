@@ -52,7 +52,7 @@ function minutes(m: Pick<Meeting, 'startedAt' | 'endedAt' | 'durationMs'>): numb
 }
 
 /** The front matter, yogurt-id on its first line (idInFile reads it there) */
-export function obsidianFrontMatter(m: Meeting, segments: Segment[], o: { folders?: string[]; tags?: string[] } = {}): string {
+export function obsidianFrontMatter(m: Meeting, segments: Segment[], o: { folders?: string[]; tags?: string[]; /** which of the meeting's files (OBS-12) */ part?: string } = {}): string {
   const people = meetingPeople(m, segments).map(linkSafe).filter(Boolean).map((n) => `[[${n}]]`)
   const length = minutes(m)
   const lines = [
@@ -64,6 +64,7 @@ export function obsidianFrontMatter(m: Meeting, segments: Segment[], o: { folder
     `source: ${q(sourceOf(m))}`,
     ...(o.folders?.length ? [list('folders', o.folders)] : []),
     list('tags', o.tags ?? ['meeting']),
+    ...(o.part ? [`part: ${o.part}`] : []),
   ]
   return `---\n${lines.join('\n')}\n---\n`
 }

@@ -765,7 +765,6 @@
   "Mic mute couldn’t be confirmed.": "ยืนยันไม่ได้ว่าปิดไมค์แล้ว",
   "Mic off. Yogurt can’t hear call audio.": "ไมค์ปิดอยู่ Yogurt ไม่ได้ยินเสียงการโทร",
   "Save a copy of each meeting to a folder": "บันทึกสำเนาของทุกการประชุมลงในโฟลเดอร์",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "การประชุมแต่ละครั้งจะถูกบันทึกเป็นไฟล์ Markdown และอัปเดตอยู่เสมอ ใช้ได้กับ Obsidian, Dropbox และ Google Drive",
   "Open folder": "เปิดโฟลเดอร์",
   "Change": "เปลี่ยน",
   "Couldn't save to this folder. Choose another.": "บันทึกลงในโฟลเดอร์นี้ไม่ได้ เลือกโฟลเดอร์อื่น",
@@ -920,5 +919,6 @@
   "Let Ask run commands": "ให้การถามรันคำสั่ง",
   "Ran: {command}": "รันแล้ว: {command}",
   "Run": "รัน",
-  "The shell needs Docker, which isn’t running on this computer.": "เชลล์ต้องใช้ Docker ซึ่งไม่ได้ทำงานอยู่บนคอมพิวเตอร์เครื่องนี้"
+  "The shell needs Docker, which isn’t running on this computer.": "เชลล์ต้องใช้ Docker ซึ่งไม่ได้ทำงานอยู่บนคอมพิวเตอร์เครื่องนี้",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "การประชุมแต่ละครั้งจะบันทึกเป็นไฟล์ Markdown (สรุป บันทึกของคุณ ข้อความถอดเสียง) และอัปเดตอยู่เสมอ ใช้ได้กับ Obsidian, Dropbox และ Google Drive"
 }

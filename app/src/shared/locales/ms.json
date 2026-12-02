@@ -765,7 +765,6 @@
   "Mic mute couldn’t be confirmed.": "Mikrofon tidak dapat disahkan telah disenyapkan.",
   "Mic off. Yogurt can’t hear call audio.": "Mikrofon disenyapkan. Yogurt tidak dapat mendengar audio panggilan.",
   "Save a copy of each meeting to a folder": "Simpan salinan setiap mesyuarat ke dalam folder",
-  "Each meeting is saved as a Markdown file and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Setiap mesyuarat disimpan sebagai fail Markdown dan sentiasa dikemas kini. Berfungsi dengan Obsidian, Dropbox dan Google Drive.",
   "Open folder": "Buka folder",
   "Change": "Tukar",
   "Couldn't save to this folder. Choose another.": "Tidak dapat menyimpan ke folder ini. Pilih folder lain.",
@@ -920,5 +919,6 @@
   "Let Ask run commands": "Benarkan Tanya menjalankan arahan",
   "Ran: {command}": "Dijalankan: {command}",
   "Run": "Jalankan",
-  "The shell needs Docker, which isn’t running on this computer.": "Shell memerlukan Docker, yang tidak berjalan pada komputer ini."
+  "The shell needs Docker, which isn’t running on this computer.": "Shell memerlukan Docker, yang tidak berjalan pada komputer ini.",
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Setiap mesyuarat disimpan sebagai fail Markdown (ringkasan, nota anda, transkrip) dan sentiasa dikemas kini. Berfungsi dengan Obsidian, Dropbox dan Google Drive."
 }
