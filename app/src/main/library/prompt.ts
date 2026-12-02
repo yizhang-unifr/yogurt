@@ -23,6 +23,7 @@ export const libraryHead = [
   '- Say their notes don\'t hold the answer (in a sentence, with no numbers) only when nothing in them is about the question.',
   '- After each fact, put the number of the part it came from in square brackets, like [2]. Use only the numbers given.',
   '- Be brief and direct: a sentence or two, or short "- " bullets for a list. **Bold** only the key facts. No headings, no introduction, no closing line.',
+  '- Write in Markdown. Put code in a fenced code block with its language (```python). Write math in LaTeX: $…$ inline, $$…$$ on its own line.',
   peopleRule.replace('the person these notes are for', 'the person asking'),
   '- When asked to write something (an email, a message, a summary), write it in full, ready to use.',
   '',
@@ -59,14 +60,17 @@ const uncited = (answer: string) => answer.replace(CITE, '').replace(/ +([.,;:!?
 
 export type History = Array<{ question: string; answer: string }>
 
-export function libraryPrompt(i: { items: Item[]; question: string; history: History; now: number; spelling: string }): string {
+export function libraryPrompt(i: { items: Item[]; question: string; history: History; now: number; spelling: string; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string; /** web search is on (HAR-45) */ web?: boolean }): string {
   return [
     libraryHead + (i.items.length ? sourcesText(i.items) : 'No meetings matched this question.'),
     '</meetings>',
     '',
     `Today is ${day(i.now)}.`,
+    ...(i.about ? [i.about] : []),
     ...(i.spelling ? [i.spelling] : []),
     'Answer the question below from these meetings, with the numbers of the parts like [1].',
+    // after the fixed instructions, so they stay read from one question to the next (HAR-45)
+    ...(i.web ? ['If the answer is not in these meetings but could be found online (a link, a website, a price, a public fact, the weather), search the web before answering instead of saying your notes don\'t hold it, and say what came from the web. Never give a link, address or number that is in neither these meetings nor a web result.'] : []),
     ...(i.history.length ? ['', 'Earlier in this chat:', ...i.history.flatMap((h) => ['<asked>', h.question, '</asked>', '<answered>', uncited(h.answer), '</answered>'])] : []),
     '',
     '<question>',

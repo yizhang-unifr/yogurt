@@ -74,6 +74,8 @@ import { cleanJargon } from '../shared/jargon'
 import { setGenericTitles } from './titles'
 import { installAppMenu } from './appMenu'
 import { backendOrder, engineShim, SHIM, UtilityEngine } from './engine'
+import { externalLlmSetting, modelForPhase, releasesSpeechBeforeLoad, RemoteEngine } from './remoteEngine'
+import { hookExternalLlm, type LastLlmError } from './externalLlmIpc'
 import { createNotesModel } from './notes/model'
 import { FakeEngine } from './notes/fake'
 import { hookNotes } from './notes'
@@ -84,6 +86,13 @@ import { Library } from './library/store'
 import { createEmbedder } from './library/embedder'
 import { createIndexer } from './library/indexer'
 import { hookConversations } from './library/conversations'
+import { askToolSettings } from './ask/toolbox'
+import { AskMemory, hookAskMemory } from './ask/memory'
+import { hookAskWrites, writeTools } from './ask/writes'
+import { hookAskApprovals } from './ask/approvals'
+import { braveSearch, DEFAULT_LOCATION_URL, ipLocator } from './ask/web'
+import { dockerFinder, dockerRunner, SHELL_IMAGE } from './ask/shell'
+import { execFile } from 'node:child_process'
 import { hookShare } from './share'
 import { hookBackup } from './backupIpc'
 import { hookAutoExport } from './autoExportIpc'
@@ -232,6 +241,8 @@ function createSetup(): SetupController {
   console.info(`MODELS dir=${modelsDir}`)
   return new SetupController({
     modelsDir,
+    // notes from a server on this computer: no bundled notes model is downloaded (specs/001-local-llm, LLM-21)
+    externalNotes: !isFake() && !!externalLlmSetting(loadSettings(join(userDataDir(), 'settings.json')), process.env),
     upgradePreference: {
       load: () => loadSettings(join(userDataDir(), 'settings.json')).notesUpgradeSkipped === true,
       save: (skipped) => { updateSettings(join(userDataDir(), 'settings.json'), { notesUpgradeSkipped: skipped }) },
@@ -661,6 +672,14 @@ app.whenReady().then(() => {
   }) : null
   if (calendarLinks) setCalendarLinkSource(calendarLinks, { alongside: !caps.calendarLink })
   const usedGranola = isFake() ? process.env.YOGURT_FAKE_GRANOLA === '1' : granolaUsed()
+  // never mid-meeting: quitting would end the recording
+  const relaunchApp = (): boolean => {
+    if (activeMeeting()) return false
+    if (isFake()) { relaunched++; return true }
+    stripAppImageEnv()
+    app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit()
+    return true
+  }
   const preferences = hookPreferences({
     detectionChanged: on => detectionChanged(on),
     usedGranola,
@@ -675,14 +694,7 @@ app.whenReady().then(() => {
     setDockVisible: (on) => setDockVisible(on, win),
     loginOn: (saved) => (isFake() ? !!saved : loginItemOn(saved)),
     macName,
-    // never mid-meeting: quitting would end the recording
-    relaunch: () => {
-      if (activeMeeting()) return false
-      if (isFake()) { relaunched++; return true }
-      stripAppImageEnv()
-      app.relaunch(relaunchOptions(process.platform, app.isPackaged, process.execPath, process.env.APPIMAGE)); app.quit()
-      return true
-    },
+    relaunch: relaunchApp,
     slowStartMs: isFake() ? Number(process.env.YOGURT_FAKE_BOOT_MS ?? 0) : 0,
     onSpoken: () => { spokenChanged(); if (wantsWhisper()) setup.wantWhisper() },
   })
@@ -795,7 +807,10 @@ app.whenReady().then(() => {
     // recording that can't go on ends the meeting, with the notes kept
     stopMeeting: (id) => { stopMeeting(id, 'recorder') } })
   // 32 GB and up: the notes model reads each meeting in as it happens (notes/readAhead.ts)
-  const readsAhead = !isFake() && readAheadAllowed(os.totalmem())
+  // the notes model behind a server on this computer instead (specs/001-local-llm): read once, a change needs a restart
+  const external = isFake() ? undefined : externalLlmSetting(loadSettings(settingsFile), process.env)
+  if (external) console.info('NOTES', `external LLM at ${external.baseUrl}: ${external.liveModel} while recording, ${external.afterModel ?? external.liveModel} after`)
+  const readsAhead = !isFake() && readAheadAllowed(os.totalmem(), process.platform, !!external)
   // the notes model: one job at a time, recording first; loaded when needed, the best one downloaded
   // Linux: the shim that keeps the engine from crashing on the processor (#32); without it, the card is the only way
   const shim = engineShim(process.platform, [process.resourcesPath && join(process.resourcesPath, 'bin', SHIM), join(__dirname, '../../resources/bin', SHIM)].filter((x): x is string => !!x), existsSync)
@@ -803,24 +818,40 @@ app.whenReady().then(() => {
   // Windows and Linux: a CUDA build that won't start finds no card; Vulkan is tried next, and kept when it finds one (#32)
   const saved = loadSettings(settingsFile)
   const backends = backendOrder(process.platform, process.env, saved.notesGpuBackend)
-  const engine = isFake() ? new FakeEngine() : new UtilityEngine(join(__dirname, 'engine.js'), {
+  const localEngine = isFake() ? new FakeEngine() : new UtilityEngine(join(__dirname, 'engine.js'), {
     gpuFallback: process.platform !== 'darwin', cpuCrashes: process.platform === 'linux' && !shim, ...(shim ? { preload: shim } : {}),
     backends, onBackend: (b) => { console.info('NOTES', `graphics found with ${b === 'auto' ? 'the default build' : b}; kept for next time`); updateSettings(settingsFile, { notesGpuBackend: b === 'vulkan' ? b : undefined }) },
     // the card ran out of memory (#165): fewer layers from the next launch on, too
     ...(saved.notesGpuLayers ? { gpuLayers: saved.notesGpuLayers } : {}), onGpuLayers: (l) => updateSettings(settingsFile, { notesGpuLayers: l }),
   })
-  if (engine instanceof UtilityEngine) probeGpu = () => engine.probe().then((g) => {
+  // embeddings for search stay on the local engine either way
+  // the last failure of the external model, for Settings (cleared by the next reply)
+  let lastLlmError: LastLlmError = null
+  const engine = external ? new RemoteEngine({ baseUrl: external.baseUrl, apiKey: external.apiKey, local: localEngine, contextSize: external.contextSize,
+    report: (r) => { lastLlmError = r.ok ? null : { kind: r.kind, at: Date.now() } } }) : localEngine
+  // Ask's shell needs Docker (specs/004-ask-tools, HAR-30): looked for now and at most once a minute after
+  const findDocker = dockerFinder()
+  let dockerPath: string | undefined
+  const refreshDocker = () => { void findDocker().then((p) => { dockerPath = p }) }
+  refreshDocker()
+  hookExternalLlm({ file: settingsFile, env: process.env, inUse: external, lastError: () => lastLlmError, relaunch: relaunchApp,
+    // the shell's image comes once it is turned on, from Docker Hub through Docker itself
+    docker: { ready: () => { refreshDocker(); return !!dockerPath }, pull: () => { if (dockerPath) execFile(dockerPath, ['pull', SHELL_IMAGE], (e) => { if (e) console.warn('ASK', 'the shell image could not be fetched') }) } } })
+  if (localEngine instanceof UtilityEngine) probeGpu = () => localEngine.probe().then((g) => {
     console.info('NOTES', `graphics: ${g.gpuType || 'none'}${g.gpuNames.length ? ` (${g.gpuNames.join(', ')})` : ''}, ${g.vramTotalGB.toFixed(1)} GB`)
     return g
   }, (e) => { console.warn("couldn't check the graphics", e); return null })
   // fake mode: the fixed Mac (a bigger one) unless a test asks for a 16 GB one
   const smallMac = isFake() ? process.env.YOGURT_FAKE_SMALL_MAC === '1' : isSmallMac(os.totalmem())
   const memory = notesMemory(smallMac)
-  const model = createNotesModel({ engine, modelPath: () => setup.notesPath(), onLoaded: path => setup.notesModelLoaded(path), contextSize: memory.contextSize, ...(memory.releaseSpeech ? { beforeLoad: releaseIdleSpeech } : {}) })
+  // with an external server, the "path" is the model's name for this phase of the meeting
+  const notesPath = (): string | undefined => external ? modelForPhase(external, !!activeMeeting()) : setup.notesPath()
+  const model = createNotesModel({ engine, modelPath: notesPath, ...(external ? {} : { onLoaded: (path: string) => setup.notesModelLoaded(path) }),
+    contextSize: external ? external.contextSize : memory.contextSize, ...(releasesSpeechBeforeLoad(!!external, memory.releaseSpeech) ? { beforeLoad: releaseIdleSpeech } : {}) })
   // first run: the notes model lands after recording already works; jobs wait in the queue for it
   // the embedding model (meaning search across meetings) runs in the same worker and is let go with the notes model
   const embedder = createEmbedder({ engine, modelPath: () => setup.installed()?.embed, id: bundledCatalog.embedding.id, dims: bundledCatalog.embedding.dims })
-  const queue = createQueue({ recording: () => !!activeMeeting(), smallMac, idleMs: memory.idleMs, backlogMs: transcriptionBacklogMs, onIdle: () => { void model.unload().catch(e => console.error('letting the notes model go failed', e)); void embedder.unload() }, modelReady: () => !!setup.notesPath() })
+  const queue = createQueue({ recording: () => !!activeMeeting(), smallMac, idleMs: memory.idleMs, backlogMs: transcriptionBacklogMs, onIdle: () => { void model.unload().catch(e => console.error('letting the notes model go failed', e)); void embedder.unload() }, modelReady: () => !!notesPath() })
   ipcMain.handle('setup:remove-upgrade', () => setup.removeUpgrade(remove => queue.enqueue(async () => {
     await model.unload()
     remove()
@@ -962,6 +993,19 @@ app.whenReady().then(() => {
     onMeetingStart(changed)
     onMeetingStop(changed)
   }
+  // Ask's memory, in Yogurt's database (specs/004-ask-tools)
+  const askMemory = new AskMemory(store.db)
+  const askMemoryHook = hookAskMemory({ memory: askMemory })
+  // what Ask may write: notes and the Obsidian folder meetings are saved to, each applied by the person (specs/004-ask-tools)
+  const askNotes = {
+    read: (id: string) => store.notes(id), title: (id: string) => store.meeting(id)?.title,
+    replace: (id: string, side: 'mine' | 'enhanced', md: string) => { const r = notes.replace(id, side, md); if (r === 'saved') win?.webContents.send('meetings:changed'); return r },
+  }
+  const askWrites = hookAskWrites({ notes: askNotes })
+  const askApprovals = hookAskApprovals()
+  // the place from the IP address is kept for its hour across questions; asked only with the lookup on (HAR-17)
+  const askLocator = ipLocator(DEFAULT_LOCATION_URL)
+  const exportFolder = () => { const s = loadSettings(settingsFile); return s.autoExport && s.autoExportFolder ? s.autoExportFolder : undefined }
   // Both Ask surfaces share saved conversations and the same recording-first model queue.
   const conversations = hookConversations({
     store, library, indexer, embedder, queue, model,
@@ -969,9 +1013,22 @@ app.whenReady().then(() => {
       win?.webContents.send('conversations:changed', v)
       if (v.chips.length === 1 && v.chips[0].kind === 'meeting') win?.webContents.send('chat:changed', { ...v, meetingId: v.chips[0].id })
     }, sendList: (l) => win?.webContents.send('conversations:list', l),
-    waitsForMeeting, waitsForModel: () => !setup.notesPath(),
+    waitsForMeeting, waitsForModel: () => !notesPath(),
     // a meeting read in ahead during a recording only where reading ahead is allowed (32 GB and up; the fake Mac is big)
-    warmAllowed: () => !activeMeeting() || (isFake() ? !smallMac : readAheadAllowed(os.totalmem())),
+    warmAllowed: () => !activeMeeting() || (isFake() ? !smallMac : readAheadAllowed(os.totalmem(), process.platform, !!external)),
+    // Ask's own tools, for an external model only (specs/004-ask-tools); the switches are read for each question
+    tools: {
+      settings: () => askToolSettings(loadSettings(settingsFile)),
+      model: () => (external ? modelForPhase(external, !!activeMeeting()) : undefined),
+      region: () => app.getLocaleCountryCode() || new Intl.Locale(app.getSystemLocale() || 'en-US').maximize().region || '',
+      timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+      memory: { store: askMemory, record: askMemoryHook.record },
+      web: () => { const key = process.env.YOGURT_BRAVE_API_KEY || loadSettings(settingsFile).webSearch?.apiKey; return key ? braveSearch(key) : undefined },
+      locator: () => askLocator,
+      approvals: askApprovals,
+      shell: () => { refreshDocker(); return dockerPath ? dockerRunner(dockerPath) : undefined },
+      writes: (onPropose) => writeTools({ notes: askNotes, folder: exportFolder, propose: (p) => { const v = askWrites.propose(p); onPropose(v); return v } }),
+    },
   })
   const validChips = (value: unknown): value is ContextChip[] => Array.isArray(value) && value.length <= 40 && value.every(c =>
     c && (c.kind === 'meeting' || c.kind === 'folder') && isId(c.id)) && new Set(value.map(c => `${c.kind}:${c.id}`)).size === value.length
@@ -1040,7 +1097,7 @@ app.whenReady().then(() => {
     beforeExport: () => { notes.retryDrafts(); return notes.pendingDraftId() } })
   // a copy of each meeting in the person's own folder, kept up to date; the database itself stays here
   hookAutoExport({ settingsFile, indexFile: join(userDataDir(), 'auto-export.json'), store, window: () => win,
-    credit: () => includesRecordingCredit(loadSettings(settingsFile)), busy: (id) => ['waiting', 'writing'].includes(notes.view(id).status) })
+    busy: (id) => ['waiting', 'writing'].includes(notes.view(id).status) })
   // AI apps change things only through the functions behind the app's own buttons
   const noteSaved = (id: string, r: ReturnType<typeof notes.replace>) => { if (r === 'saved') win?.webContents.send('meetings:changed'); return r }
   const meetingActions: McpApp = {
@@ -1060,7 +1117,7 @@ app.whenReady().then(() => {
     setMyNotes: (id, md) => noteSaved(id, notes.replace(id, 'mine', md)),
     setSummary: (id, md) => noteSaved(id, notes.replace(id, 'enhanced', md)),
     rewriteSummary: (id, instruction) => (['waiting', 'writing'].includes(notes.view(id).status) || !writeAgain(id, instruction) ? 'busy' : 'queued'),
-    notesReady: () => !!setup.notesPath(),
+    notesReady: () => !!notesPath(),
     startRecording: (o) => recordingControls?.start(o) ?? Promise.resolve({ error: 'failed' as const }),
     pauseRecording: (id, paused) => recordingControls?.pause(id, paused) ?? false,
     stopRecording: (id) => { if (activeMeeting()?.id !== id) return false; stopMeeting(id, 'ai-app'); return true },

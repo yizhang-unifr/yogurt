@@ -17,7 +17,9 @@
     "bonjour-service": "1.4.4",
     "chrono-node": "2.10.3",
     "electron-updater": "6.8.10",
+    "highlight.js": "11.12.0",
     "ical.js": "2.2.1",
+    "katex": "0.19.1",
     "libsodium-wrappers-sumo": "0.8.4",
     "node-llama-cpp": "3.22.1"
   },
@@ -52,6 +54,7 @@
     "typescript": "5.9.3",
     "vite": "8.3.4",
     "vitest": "5.0.4",
+    "yaml": "2.9.1",
     "yauzl": "3.4.0",
     "yazl": "3.3.1"
   },

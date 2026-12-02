@@ -9,8 +9,11 @@ const notAllowed = [
   /(^|\/)(AGENTS|CLAUDE)\.md$/i,
 ]
 
+// This fork keeps its specs in the top-level specs/ (specs/README.md): kept out of any pull request to upstream.
+const forkSpecs = /^specs\//
+
 export function planDocs(paths: string[]): string[] {
-  return paths.filter((p) => notAllowed.some((re) => re.test(p)))
+  return paths.filter((p) => !forkSpecs.test(p) && notAllowed.some((re) => re.test(p)))
 }
 
 describe('no plan documents in the repo', () => {
@@ -23,6 +26,11 @@ describe('no plan documents in the repo', () => {
       'AGENTS.md',
       'app/CLAUDE.md',
     ])).toHaveLength(6)
+  })
+
+  it('leaves the fork’s own specs alone, but not specs anywhere else', () => {
+    expect(planDocs(['specs/001-local-llm/spec.md', 'specs/README.md'])).toEqual([])
+    expect(planDocs(['docs/specs/x.md', 'app/specs/y.md'])).toHaveLength(2)
   })
 
   it('leaves normal docs and test files alone', () => {

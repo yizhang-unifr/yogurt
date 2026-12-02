@@ -15,6 +15,8 @@ export function stepText(step: AskStep | undefined, tick: number): string {
 
 function wordings(step: AskStep | undefined): string[] {
   if (!step || step.kind === 'loading') return [t('Thinking…'), t('Still thinking…')]
+  // a tool Ask is using: its own line (specs/004-ask-tools, HAR-39)
+  if (step.kind === 'tool') return [step.label || t('Thinking…')]
   if (step.kind === 'searching') return [t('Searching your meetings…'), t('Still searching your meetings…')]
   const next = t('Still reading…')
   const title = step.title?.trim() || t('Untitled meeting')

@@ -21,7 +21,8 @@ import { cutTurn, languageName, partBudget, reusable, summaryHead, summaryPrompt
  * Mac they would share the graphics card's own memory, which the notes model mostly fills: a long call then ran the
  * card flat out and could freeze the computer (#37).
  */
-export const readAheadAllowed = (totalBytes: number, platform: string = process.platform): boolean => platform === 'darwin' && totalBytes >= 32 * 2 ** 30
+// external: the notes model is behind an HTTP server, which has no sequence to read into (specs/001-local-llm, LLM-11)
+export const readAheadAllowed = (totalBytes: number, platform: string = process.platform, external = false): boolean => !external && platform === 'darwin' && totalBytes >= 32 * 2 ** 30
 
 /** read in once this much more transcript has settled */
 export const READ_EVERY_MS = 3 * 60_000

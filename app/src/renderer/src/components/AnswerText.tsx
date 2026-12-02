@@ -8,6 +8,7 @@ import { citationHighlights } from '../../../shared/citationHighlights'
 import { t } from '../../../shared/i18n'
 import { dayLabel } from '../dates'
 import { clock } from '../../../shared/transcript'
+import { highlightCode, typeset } from '../answerFormat'
 import { SourceCitationCard } from './SourceCitation'
 import { useCitationIntent } from '../useCitationIntent'
 import { InlineText } from './InlineText'
@@ -108,6 +109,16 @@ function render(node: PMNode, c: Ctx): ReactNode {
     c.at.n += text.length
     return <InlineText key={key} marks={node.marks}>{out}</InlineText>
   }
+  // code is shown exactly as written, all at once, never word by word (specs/005-answer-code)
+  if (node.type === 'codeBlock') { c.at.n += 1; return <AnswerCode key={key} code={node.content?.[0]?.text ?? ''} language={String(node.attrs?.language ?? '')} /> }
+  // a formula, typeset; one that does not parse shows as written (CODE-07)
+  if (node.type === 'math' || node.type === 'mathBlock') {
+    c.at.n += 1
+    const tex = String(node.attrs?.tex ?? ''), display = node.type === 'mathBlock'
+    const html = typeset(tex, display)
+    if (!html) return <code key={key} className="answer-math-raw">{display ? `$$${tex}$$` : `$${tex}$`}</code>
+    return display ? <div key={key} className="answer-math" dangerouslySetInnerHTML={{ __html: html }} /> : <span key={key} dangerouslySetInnerHTML={{ __html: html }} />
+  }
   const kids = (node.content ?? []).map(n => render(n, c))
   c.at.n += 1
   switch (node.type) {
@@ -129,4 +140,20 @@ function words(text: string, from: number, live: boolean): ReactNode[] {
     at += w.length
   }
   return out
+}
+
+/** A code block in an answer: monospace, scrolling sideways, with its language and Copy (CODE-04) */
+function AnswerCode({ code, language }: { code: string; language: string }) {
+  const [copied, setCopied] = useState(false)
+  const highlighted = useMemo(() => highlightCode(code, language), [code, language])
+  return <div className="answer-code-block">
+    <div className="answer-code-bar">
+      {language && <span className="answer-code-language">{language}</span>}
+      <button type="button" data-testid="answer-code-copy" className="text-action answer-code-copy"
+        onClick={() => { void navigator.clipboard.writeText(code).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500) }) }}>{copied ? t('Copied') : t('Copy')}</button>
+    </div>
+    {highlighted
+      ? <pre data-testid="answer-code" data-language={language || undefined}><code className="hljs" dangerouslySetInnerHTML={{ __html: highlighted }} /></pre>
+      : <pre data-testid="answer-code" data-language={language || undefined}><code>{code}</code></pre>}
+  </div>
 }

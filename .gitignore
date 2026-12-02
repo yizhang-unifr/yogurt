@@ -52,3 +52,9 @@ ios/YogurtKit/.swiftpm/
 docs/superpowers/
 AGENTS.md
 CLAUDE.md
+
+# accented-English evaluation data: meeting audio and text, never committed
+app/eval/asr/data/
+
+# local list of private strings the privacy test looks for (app/test/repoPrivacy.test.ts)
+.private-patterns

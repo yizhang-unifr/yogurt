@@ -274,6 +274,28 @@ const api: YogurtApi = {
     importCsv: text => ipcRenderer.invoke('granola:csv', text),
     onChange: cb => { ipcRenderer.on('granola:changed', cb); return () => { ipcRenderer.off('granola:changed', cb) } },
   },
+  externalLlm: {
+    get: () => ipcRenderer.invoke('external-llm:get'),
+    test: (input) => ipcRenderer.invoke('external-llm:test', input),
+    save: (input) => ipcRenderer.invoke('external-llm:save', input),
+    restart: () => ipcRenderer.invoke('external-llm:restart'),
+    askTools: (input) => ipcRenderer.invoke('external-llm:ask-tools', input),
+  },
+  askMemory: {
+    list: (query) => ipcRenderer.invoke('ask-memory:list', query),
+    update: (id, text) => ipcRenderer.invoke('ask-memory:update', id, text),
+    remove: (id) => ipcRenderer.invoke('ask-memory:remove', id),
+    clear: () => ipcRenderer.invoke('ask-memory:clear'),
+    undo: (key) => ipcRenderer.invoke('ask-memory:undo', key),
+  },
+  askApprovals: {
+    answer: (key, allow) => ipcRenderer.invoke('ask-approvals:answer', key, allow),
+  },
+  askWrites: {
+    apply: (key) => ipcRenderer.invoke('ask-writes:apply', key),
+    discard: (key) => ipcRenderer.invoke('ask-writes:discard', key),
+    undo: (key) => ipcRenderer.invoke('ask-writes:undo', key),
+  },
   backup: {
     status: () => ipcRenderer.invoke('backup:status'),
     export: () => ipcRenderer.invoke('backup:export'),

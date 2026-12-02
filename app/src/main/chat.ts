@@ -5,6 +5,7 @@ import type { Queue } from './notes/queue'
 import { transcriptHead, transcriptText } from './notes/enhance'
 import { meetingWords, respell, spellingLine } from './vocab'
 import { aboutAsk } from './askAbout'
+import { runWithTools, type Tool } from './ask/harness'
 import type { AskStep, ChatTurn, ChatView } from '../shared/types'
 
 /**
@@ -126,7 +127,7 @@ export type History = Array<{ question: string; answer: string }>
  */
 export const chatPrefix = (context: string): string => context + '\n'
 
-export function chatPrompt(i: { context: string; question: string; history: History; recording: boolean }): string {
+export function chatPrompt(i: { context: string; question: string; history: History; recording: boolean; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string; /** web search is on: what the meeting lacks is searched for (HAR-45) */ web?: boolean }): string {
   return chatPrefix(i.context) + [
     '',
     ...(i.recording ? ['The meeting is still going on: the transcript is what has been said so far.'] : []),
@@ -135,11 +136,16 @@ export function chatPrompt(i: { context: string; question: string; history: Hist
     '',
     // after the transcript, not before it: the start stays the notes prompt's, so the model keeps the meeting read
     aboutAsk,
+    ...(i.about ? [i.about] : []),
     '',
     'How to answer:',
     '- Answer in the language the question is written in.',
-    '- Use only what was said in the meeting and what is in the notes. If the answer is not there, say so in a sentence. Never make anything up.',
+    i.web
+      ? '- Use what was said in the meeting and what is in the notes. If the answer is not in the meeting but could be found online (a link, a website, a price, a public fact, the weather), search the web before answering, and say what came from the web. Never give a link, address or number that is in neither the meeting nor a web result.'
+      : '- Use only what was said in the meeting and what is in the notes. If the answer is not there, say so in a sentence. Never make anything up.',
     '- Be brief and direct: a sentence or two, or short "- " bullets for a list. **Bold** only the key facts. No headings, no introduction, no closing line.',
+    // shown as Markdown, with code and formulas typeset (specs/005-answer-code, CODE-08)
+    '- Write in Markdown. Put code in a fenced code block with its language (```python). Write math in LaTeX: $…$ inline, $$…$$ on its own line.',
     '- People: call them by their name when it is known, and "you" for the person asking. "Them" in the transcript is not a name: for anyone without one, say who they are in plain words from what they said or do (like "the designer", "the client"), or leave out who said it. Never make up a name.',
     '- When asked to write something (an email, a message, a summary), write it in full, ready to use.',
     '',
@@ -149,12 +155,14 @@ export function chatPrompt(i: { context: string; question: string; history: Hist
   ].join('\n')
 }
 
-type Deps = { store: Pick<Store, 'meeting' | 'notes' | 'segments' | 'segmentHits'>; queue: Pick<Queue, 'enqueue'>; model: Pick<NotesModel, 'llm'> & Partial<Pick<NotesModel, 'needsLoad'>> }
+type Deps = { store: Pick<Store, 'meeting' | 'notes' | 'segments' | 'segmentHits'>; queue: Pick<Queue, 'enqueue'>; model: Pick<NotesModel, 'llm'> & Partial<Pick<NotesModel, 'needsLoad'>>
+  /** Ask's tools for a question asked now, and who Ask is (specs/004-ask-tools); none for the built-in model */
+  questionTools?: (now: number) => { box?: { tools: Tool[]; system: string }; about?: string } }
 type Model = Awaited<ReturnType<NotesModel['llm']>>
 
 /** What the model reads about the meeting for this question, sized to the room left by the question and history */
-async function prepare(d: Pick<Deps, 'store'>, llm: Model, m: Meeting, question: string, history: History, recording: boolean): Promise<{ context: string; recent: History }> {
-  const total = llm.contextSize - ANSWER_TOKENS - MARGIN_TOKENS
+async function prepare(d: Pick<Deps, 'store'>, llm: Model, m: Meeting, question: string, history: History, recording: boolean, /** room kept for tool results */ reserve = 0): Promise<{ context: string; recent: History }> {
+  const total = llm.contextSize - ANSWER_TOKENS - MARGIN_TOKENS - reserve
   // the notes take at most a quarter of the room: long ones are cut at a line
   let notes = d.store.notes(m.id)
   const words = meetingWords(m)
@@ -206,7 +214,7 @@ export function warm(d: Deps, meetingId: string): Promise<void> {
  * onStep: what it is doing before the first words (loading the model, then reading the meeting).
  */
 export async function* ask(d: Deps, meetingId: string, question: string, history: History,
-  o: { signal?: AbortSignal; onStart?: () => void; onRestart?: () => void; onComplete?: (answer: string) => void; onStep?: (step: AskStep) => void } = {}): AsyncIterable<string> {
+  o: { signal?: AbortSignal; onStart?: () => void; onRestart?: () => void; onComplete?: (answer: string) => void; onStep?: (step: AskStep) => void; /** what was written came before a tool call: it is not the answer */ onDiscard?: () => void } = {}): AsyncIterable<string> {
   const buf: string[] = []
   let wake: (() => void) | undefined
   let done = false, failed: unknown
@@ -225,11 +233,22 @@ export async function* ask(d: Deps, meetingId: string, question: string, history
       if (d.model.needsLoad?.()) o.onStep?.({ kind: 'loading' })
       const llm = await d.model.llm(signal)
       const recording = m.state === 'recording'
-      const { context, recent } = await prepare(d, llm, m, question, history, recording)
+      // with tools (specs/004-ask-tools) a quarter of the room, at most 16k tokens, stays free for what they find
+      const asked = d.questionTools?.(Date.now()) ?? {}
+      const box = llm.turn ? asked.box : undefined
+      const { context, recent } = await prepare(d, llm, m, question, history, recording, box ? Math.min(16_000, Math.floor(llm.contextSize / 4)) : 0)
       if (signal.aborted) return
       o.onStep?.({ kind: 'reading', title: m.title })
+      const prompt = chatPrompt({ context, question, history: recent, recording, ...(box ? { web: box.tools.some((t) => t.name === 'web_search') } : { about: asked.about }) })
+      const shown = (t: string) => { if (!signal.aborted) push(t) }
       // the engine ends an answer it is told to stop and returns what it had (no error)
-      const answer = await llm.chat(chatPrompt({ context, question, history: recent, recording }), (t) => { if (!signal.aborted) push(t) }, { maxTokens: ANSWER_TOKENS })
+      const answer = box
+        ? await runWithTools({
+          turn: (req, onToken) => llm.turn!(req, onToken), messages: [{ role: 'system', content: box.system }, { role: 'user', content: prompt }], tools: box.tools, signal,
+          onToken: shown, onDiscard: () => { buf.length = 0; o.onDiscard?.() }, onStep: (label) => o.onStep?.({ kind: 'tool', label }),
+          count: llm.count, contextSize: llm.contextSize, maxTokens: ANSWER_TOKENS,
+        })
+        : await llm.chat(prompt, shown, { maxTokens: ANSWER_TOKENS })
       if (!signal.aborted) o.onComplete?.(answer)
     } catch (e) {
       // stopped by the person: what was written stands

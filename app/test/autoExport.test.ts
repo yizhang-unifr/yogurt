@@ -73,8 +73,10 @@ const seg = (startMs: number, track: 'me' | 'them', text: string, speaker: strin
 describe('exportMarkdown', () => {
   const segments = [seg(0, 'me', 'Hello there.'), seg(65_000, 'them', 'Hi!', 'Ada')]
   it('has the id up front, then title, date, people, summary, own notes and the transcript with names and times', () => {
-    const out = exportMarkdown(meeting(), { mine: 'call the bank', enhanced: '## Summary\n- ship it', edited: false }, segments, false)
-    expect(out.startsWith('---\nyogurt-id: m1\n---\n\n# Roadmap\n')).toBe(true)
+    const out = exportMarkdown(meeting(), { mine: 'call the bank', enhanced: '## Summary\n- ship it', edited: false }, segments)
+    // the Obsidian properties sit between (specs/003-obsidian-export)
+    expect(out.startsWith('---\nyogurt-id: m1\n')).toBe(true)
+    expect(out).toMatch(/\n---\n\n# Roadmap\n/)
     expect(out).toContain('With: Ada, Lin')
     expect(out.indexOf('## Summary')).toBeLessThan(out.indexOf('## My notes'))
     expect(out.indexOf('call the bank')).toBeGreaterThan(out.indexOf('## My notes'))
@@ -84,13 +86,10 @@ describe('exportMarkdown', () => {
     expect(out).not.toContain('Recorded with')
   })
   it('the person’s notes are the notes when there is no summary', () => {
-    const out = exportMarkdown(meeting(), { mine: 'just mine', enhanced: null, edited: false }, [], false)
+    const out = exportMarkdown(meeting(), { mine: 'just mine', enhanced: null, edited: false }, [])
     expect(out).toContain('just mine')
     expect(out).not.toContain('## My notes')
     expect(out).not.toContain('## Transcript')
-  })
-  it('adds the credit when the setting is on, like Export Markdown', () => {
-    expect(exportMarkdown(meeting(), { mine: '', enhanced: null, edited: false }, [], true)).toContain('Recorded with')
   })
 })
 
@@ -118,7 +117,7 @@ describe('Debounce', () => {
 describe('createAutoExporter', () => {
   let store: Store, root: string, folder: string, on: boolean, busy: Set<string>, now: number
   const statuses: boolean[] = []
-  const make = () => createAutoExporter({ store, indexFile: join(root, 'auto-export.json'), folder: () => (on ? folder : undefined), credit: () => false,
+  const make = () => createAutoExporter({ store, indexFile: join(root, 'auto-export.json'), folder: () => (on ? folder : undefined),
     busy: (id) => busy.has(id), now: () => now, quietMs: 1000, maxWaitMs: 5000, status: (s) => statuses.push(s.failed) })
   const files = () => readdirSync(folder).sort()
   const add = (title: string, over: Partial<Meeting> = {}) => store.createMeeting({ title, startedAt: at, endedAt: at + 1000, eventId: null, app: null, attendees: [], state: 'done', ...over })

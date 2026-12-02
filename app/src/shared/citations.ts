@@ -1,4 +1,4 @@
-import { mdToDoc, type PMNode } from './markdown'
+import { FENCE, mdToDoc, type PMNode } from './markdown'
 
 /**
  * Citations in an answer across meetings: [1], [2, 3] point at the numbered sources it was given. Tidied the same way
@@ -15,14 +15,40 @@ const PILE_FROM = 4
 const numbers = (run: string) => [...run.matchAll(CITE)].flatMap((m) => m[1].split(',').map((x) => Number(x.trim())))
 
 /** the source numbers an answer cites, in order, each once */
-export const citedIn = (answer: string): number[] => [...new Set(numbers(answer))]
+export const citedIn = (answer: string): number[] => { const found: number[] = []; outsideCode(answer, (t) => { found.push(...numbers(t)); return t }); return [...new Set(found)] }
 
 /**
  * The answer with each run of citations as one: numbers that were never given out (a small model sometimes makes one
  * up), a meeting cited once however many of its parts were (its first part wins), and a pile naming most of the
  * meetings dropped (a small model cites everything it was given, even when it says nothing there answers).
  */
+/**
+ * The answer's text outside fenced code blocks, changed by `f`; code stays exactly as written (specs/005-answer-code,
+ * CODE-02). An unclosed fence (still streaming) keeps the rest as code.
+ */
+export function outsideCode(md: string, f: (text: string) => string): string {
+  const lines = md.split('\n'), out: string[] = []
+  let prose: string[] = []
+  const flush = () => { if (prose.length) { out.push(f(prose.join('\n'))); prose = [] } }
+  for (let at = 0; at < lines.length; at++) {
+    const fence = FENCE.exec(lines[at])
+    if (!fence) { prose.push(lines[at]); continue }
+    flush()
+    const close = new RegExp(`^ {0,3}${fence[1][0] === '`' ? '`' : '~'}{${fence[1].length},}[\\t ]*$`)
+    let end = at + 1
+    while (end < lines.length && !close.test(lines[end])) end++
+    out.push(lines.slice(at, end + 1).join('\n'))
+    at = end
+  }
+  flush()
+  return out.join('\n')
+}
+
 export function tidyCitations(answer: string, sources: Array<{ n: number; meetingId: string }>): string {
+  return outsideCode(answer, (text) => tidyProse(text, sources))
+}
+
+function tidyProse(answer: string, sources: Array<{ n: number; meetingId: string }>): string {
   const meetingOf = new Map(sources.map((s) => [s.n, s.meetingId]))
   const meetings = new Set(meetingOf.values()).size
   return answer.replace(RUN, (run) => {
@@ -48,7 +74,8 @@ function placeCitations(nodes: PMNode[], pending: boolean, meetings?: Map<number
   const out: PMNode[] = []
   for (let i = 0; i < nodes.length; i++) {
     const node = nodes[i]
-    if (node.type !== 'citation') { if (node.text) out.push(node); continue }
+    // a formula has no text but stays (specs/005-answer-code, CODE-07)
+    if (node.type !== 'citation') { if (node.text || node.type === 'math') out.push(node); continue }
     while (out.at(-1)?.type === 'text') {
       const previous = out.at(-1)!
       previous.text = previous.text!.trimEnd()
@@ -112,12 +139,14 @@ function placeCitations(nodes: PMNode[], pending: boolean, meetings?: Map<number
 /** Keep passage IDs intact; each paragraph retains its last supporting mark per meeting. */
 export function citationDoc(answer: string, sources: Array<{ n: number; meetingId: string }>, live = false, collapseParagraph = true): PMNode {
   const text = tidyCitations(live ? answer.replace(/\[[\d,\s]*$/, '') : answer, sources)
-  const doc = mdToDoc(text.replace(/\n{2,}/g, '\n'), { streaming: live })
+  const doc = mdToDoc(outsideCode(text, (t) => t.replace(/\n{2,}/g, '\n')), { streaming: live, codeBlocks: true, inlineCode: true, math: true })
   const meetingOf = new Map(sources.map(s => [s.n, s.meetingId]))
   const numbers = new Map<string, number>()
   const lastBlock = (node: PMNode): PMNode => node.content?.length && node.type !== 'paragraph' && node.type !== 'heading' ? lastBlock(node.content.at(-1)!) : node
   const pending = live ? lastBlock(doc) : null
   const transform = (node: PMNode): PMNode[] => {
+    // code is shown as written: no citations in it (CODE-02)
+    if (node.type === 'codeBlock') return [node]
     if (node.type !== 'text') {
       if (!node.content) return [node]
       const content = node.content.flatMap(transform)

@@ -1,4 +1,5 @@
 import { CONTEXT, MIN_CONTEXT, type EngineMessage } from '../../shared/engine-protocol'
+import type { TurnRequest } from '../ask/types'
 import { GraphicsFullError, GraphicsGaveUpError, type Engine } from '../engine'
 import type { Llm } from './enhance'
 import { readInSteps } from './readAhead'
@@ -85,6 +86,7 @@ export function createNotesModel(o: { engine: Engine; modelPath: () => string | 
           return again(async () => { if (!first) await ensure(); first = false; return ask() }, () => !wrote && !signal?.aborted)
             .then((r) => { if (!signal?.aborted) held = messages[0].content; return r })
         },
+        ...(o.engine.turn ? { turn: (req: TurnRequest, onToken: (t: string) => void) => { held = ''; return o.engine.turn!(req, onToken, signal) } } : {}),
         readAhead: async (text, stop) => {
           const s = stop ?? signal
           held = await readInSteps(held, text, async (part) => { await o.engine.preload([{ role: 'user', content: part }], s) }, s)

@@ -1,0 +1,51 @@
+{
+  "note": "Synthetic meeting written for this evaluation: every name, company and number is made up.",
+  "title": "Q1 logistics pilot",
+  "attendees": [{ "name": "Giorgos Papadakis", "email": null }, { "name": "Giulia Conti", "email": null }, { "name": "Marco Bianchi", "email": null }],
+  "minutes": 15,
+  "transcript": [
+    "You: Morning everyone. Can you hear me okay?",
+    "Giorgos Papadakis: Yes, yes, we hear you good. Sorry, I am little late, the traffic from the airport was crazy.",
+    "Giulia Conti: Giorgos, how was the weekend? You went to Rhodes, no?",
+    "Giorgos Papadakis: Ah, Rhodes was beautiful, the weather was perfect, we eat too much fish. But okay, okay, let's start.",
+    "You: Great. So today I want to close three things: the launch date for the pilot, the vendor, and the budget. Giulia, you want to start with the date?",
+    "Giulia Conti: Yes. So, the original plan was the 3rd of March for the pilot start. But the warehouse in Thessaloniki, they told us the new scanners arrive only end of February. So with the installation and the training of the people, the 3rd of March is not realistic. I propose we move it two weeks, to the 17th of March.",
+    "Marco Bianchi: For me the 17th is fine. The integration on our side needs maybe ten working days after the scanners are there, so it fits.",
+    "You: Any objection to the 17th of March? No? Okay, decided: the pilot starts on the 17th of March.",
+    "Giorgos Papadakis: Now the vendor. We have two offers. The current one, Northwind Freight, is two euro forty-five per unit. Helix Logistics offer is two euro ten per unit, so it is thirty-five cents less, around fourteen percent cheaper. And Helix has already a hub in Thessaloniki, which for the pilot is very convenient.",
+    "Giulia Conti: The price is good, but I am a little worried about their tracking API. In the demo the API was okay, but they said there is a rate limit, maybe one hundred requests per minute. For our volume this can be a problem in the peak hours.",
+    "Marco Bianchi: Yes, with the peak we do maybe three hundred requests per minute. If the limit is really one hundred, we need batching or they need to raise it. I can ask them directly what is the real limit and if they can increase for us.",
+    "You: Okay. So my proposal: we go with Helix for the pilot only, in Thessaloniki, and we keep Northwind for everything else until we see the results. Marco checks the rate limit before we sign. Is that okay?",
+    "Giorgos Papadakis: Agreed. I can prepare the pilot contract with Helix and send it to everybody by Friday.",
+    "Giulia Conti: Agreed for me too.",
+    "You: Good. Decided: Helix for the pilot in Thessaloniki, Northwind stays for the rest. Last point, the budget. Giorgos, the numbers?",
+    "Giorgos Papadakis: For the pilot we estimated forty thousand euro in total. This includes the scanners, the integration work, and three months of shipping with Helix. Finance already approved forty thousand last Thursday, so we are covered. If we want to extend the pilot to Athens later, it is another twenty-five thousand, but this is not approved yet.",
+    "You: Okay, so forty thousand is approved, and the Athens extension is an open question for later. I will set up a meeting with finance next week to talk about Athens.",
+    "Giulia Conti: One more thing. The onboarding deck for the warehouse team still shows the old process with Northwind. I will update the deck with the Helix process before Wednesday, so the trainers can use it.",
+    "Marco Bianchi: And I will send the API questions to Helix today and share the answer in the channel.",
+    "You: Perfect. So to recap: pilot starts 17th of March, Helix for the pilot in Thessaloniki, forty thousand approved, Athens is open. Thanks everybody.",
+    "Giorgos Papadakis: Thank you, bye bye.",
+    "Giulia Conti: Ciao, thank you."
+  ],
+  "expect": {
+    "facts": [
+      ["17th of march", "march 17", "17 march", "17th march", "march 17th"],
+      ["helix"],
+      ["thessaloniki"],
+      ["2.10", "€2.10", "2,10"],
+      ["2.45", "€2.45", "2,45"],
+      ["40,000", "40000", "40k", "€40", "forty thousand"],
+      ["athens"],
+      ["25,000", "25000", "25k", "twenty-five thousand"],
+      ["rate limit"],
+      ["scanner"]
+    ],
+    "actions": [
+      { "who": "Giorgos", "what": ["contract"] },
+      { "who": "Giulia", "what": ["deck", "onboarding"] },
+      { "who": "Marco", "what": ["rate limit", "api"] },
+      { "who": "You", "what": ["finance"] }
+    ],
+    "forbid": ["Rhodes", "fish", "traffic"]
+  }
+}

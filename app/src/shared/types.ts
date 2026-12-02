@@ -8,6 +8,7 @@ import type { WidgetLayout, WidgetSurface } from './widgetMorph'
 import type { ContextChip, ContextTarget } from './askContext'
 import type { FolderAppearance } from './folderAppearance'
 import type { LiveWord } from './liveWords'
+import type { ExternalLlmInput, ExternalLlmSave, ExternalLlmTest, ExternalLlmView } from './externalLlm'
 import type { Meeting, MeetingCard as StoredMeetingCard, Person, Segment, SnippetPart, Folder } from '../main/store'
 import type { CalEvent, CalendarSource, CalendarStatus } from '../main/calendar'
 /** a connected calendar link, as the window sees it: never its address */
@@ -221,6 +222,32 @@ export type YogurtApi = {
     importApi(): Promise<void>
     importCsv(text: string): Promise<void>
     onChange(cb: () => void): () => void
+  }
+  /** Settings → Local AI server (externalLlm.ts): the key goes in, never out */
+  externalLlm: {
+    get(): Promise<ExternalLlmView>
+    test(input: { baseUrl: string; key?: string }): Promise<ExternalLlmTest>
+    save(input: ExternalLlmInput): Promise<ExternalLlmSave>
+    /** false while a meeting records */
+    restart(): Promise<boolean>
+    /** Ask's tools on or off, saved at once (specs/004-ask-tools) */
+    askTools(input: Partial<Omit<ExternalLlmView['askTools'], 'webKey' | 'docker' | 'shellAllow'>> & { webKey?: string; removeWebKey?: boolean; shellAllow?: string }): Promise<ExternalLlmView>
+  }
+  /** Ask's memory (specs/004-ask-tools): Settings → Memory, and Undo under an answer */
+  askMemory: {
+    list(query?: string): Promise<Array<{ id: number; text: string; about: string | null; createdAt: number; updatedAt: number; source: string | null }>>
+    update(id: number, text: string): Promise<boolean>
+    remove(id: number): Promise<boolean>
+    clear(): Promise<number>
+    undo(key: string): Promise<boolean>
+  }
+  /** Allow or Don't allow, for what Ask asked under an answer (specs/004-ask-tools) */
+  askApprovals: { answer(key: string, allow: boolean): Promise<boolean> }
+  /** what Ask proposed to write: applied, discarded or undone only by the person (specs/004-ask-tools) */
+  askWrites: {
+    apply(key: string): Promise<{ ok: true } | { ok: false; problem: 'gone' | 'changed' | 'busy' | 'unsafe' | 'failed' }>
+    discard(key: string): Promise<boolean>
+    undo(key: string): Promise<boolean>
   }
   backup: {
     /** import waits while a meeting records */
@@ -520,8 +547,16 @@ export type LibrarySource = {
 
 /** One question across meetings and its answer as it is written; sources: what [1], [2]… in the answer point to */
 /** what an answer is doing before its first words: the model loading, searching meetings, or reading what it found */
-export type AskStep = { kind: 'loading' | 'searching' | 'reading'; title?: string; meetings?: number }
-export type ConversationTurn = { id: number; question: string; answer: string; scope?: ContextTarget[]; status: ChatTurn['status']; sources: LibrarySource[]; step?: AskStep }
+export type AskStep = { kind: 'loading' | 'searching' | 'reading' | 'tool'; title?: string; meetings?: number; /** tool: what it is doing, already in the person's language (specs/004-ask-tools) */ label?: string }
+export type ConversationTurn = { id: number; question: string; answer: string; scope?: ContextTarget[]; status: ChatTurn['status']; sources: LibrarySource[]; step?: AskStep
+  /** the tools Ask used for this answer, one line each (specs/004-ask-tools, HAR-39); only while the conversation is open */
+  toolSteps?: string[]
+  /** what Ask remembered or forgot for this answer, each with the key that undoes it (HAR-19) */
+  memoryWrites?: Array<{ key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }>
+  /** changes Ask proposes to notes or Obsidian notes, applied only by the person (HAR-33, HAR-34) */
+  proposals?: Array<{ key: string; kind: 'notes' | 'obsidian'; title: string; before: string | null; after: string }>
+  /** what Ask asked the person to allow, and what they decided (HAR-36) */
+  approvals?: Array<{ key: string; kind: 'web' | 'location' | 'shell'; text: string; state: 'pending' | 'allowed' | 'denied' }> }
 export type ConversationView = {
   waitsForTranscript?: boolean
   id: string; title: string; chips: ContextTarget[]; draft: string; draftChips: ContextTarget[]; firstChips: ContextTarget[] | null; turns: ConversationTurn[]
