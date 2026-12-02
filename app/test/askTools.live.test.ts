@@ -4,6 +4,8 @@ import { runWithTools, type Tool } from '../src/main/ask/harness'
 import { askToolbox } from '../src/main/ask/toolbox'
 import { clockTools } from '../src/main/ask/tools'
 import { RemoteEngine } from '../src/main/remoteEngine'
+import { chatPrompt } from '../src/main/chat'
+import { webTools } from '../src/main/ask/web'
 
 /**
  * specs/004-ask-tools against a real server, run by hand, one model per run:
@@ -39,4 +41,26 @@ describe.skipIf(!url || !model)('Ask with tools (live)', () => {
     expect(answer.toLowerCase()).toContain('deck')
     expect(answer).toContain('[1]')
   }, 1_200_000)
+  it('HAR-45: what the meeting lacks about the outside world is searched for on the web, and cited by its link (HAR-46)', async () => {
+    const local = { onExit: () => {}, dispose: () => {} } as unknown as Engine
+    const e = new RemoteEngine({ baseUrl: url!, apiKey: process.env.YOGURT_LLM_API_KEY ?? '', local, firstTokenMs: 900_000 })
+    await e.load(model!)
+    const queries: string[] = []
+    const search = { search: async (q: string) => { queries.push(q); return [{ title: 'FrigadeHQ/yogurt: local AI meeting notes', url: 'https://github.com/FrigadeHQ/yogurt', snippet: 'Open source meeting notes that run on your computer.' }] } }
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, model: model!, now: Date.now(), timeZone,
+      parts: { meetings: () => [], clock: () => [], web: () => webTools({ search, guard: { webSeen: false, approve: async () => false } }) } })!
+    const context = 'Meeting: Yogurt test\n<transcript>\nYou: We are testing the Yogurt app today: recording, telling speakers apart, action items, and the Markdown export to Obsidian.\nThem: The Yogurt project is open source, I think it is on GitHub.\n</transcript>'
+    const prompt = chatPrompt({ context, question: '我们会议上说的项目的github地址是哪个？', history: [], recording: false, web: true })
+    const answer = await runWithTools({
+      turn: (req, onToken) => e.turn(req, onToken), tools: box.tools, signal: new AbortController().signal,
+      messages: [{ role: 'system', content: box.system }, { role: 'user', content: prompt }],
+      onToken: () => {}, onDiscard: () => {}, onStep: () => {}, count: (x) => e.count(x), contextSize: 65536, maxTokens: 400,
+    })
+    console.info(`queries: ${JSON.stringify(queries)}\n${answer}`)
+    expect(queries.length).toBeGreaterThan(0)
+    expect(answer).toContain('github.com/FrigadeHQ/yogurt')
+    expect(answer).not.toMatch(/\[\d+\]/)
+  }, 1_200_000)
 })
+

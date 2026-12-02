@@ -59,7 +59,7 @@ const uncited = (answer: string) => answer.replace(CITE, '').replace(/ +([.,;:!?
 
 export type History = Array<{ question: string; answer: string }>
 
-export function libraryPrompt(i: { items: Item[]; question: string; history: History; now: number; spelling: string; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string }): string {
+export function libraryPrompt(i: { items: Item[]; question: string; history: History; now: number; spelling: string; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string; /** web search is on (HAR-45) */ web?: boolean }): string {
   return [
     libraryHead + (i.items.length ? sourcesText(i.items) : 'No meetings matched this question.'),
     '</meetings>',
@@ -68,6 +68,8 @@ export function libraryPrompt(i: { items: Item[]; question: string; history: His
     ...(i.about ? [i.about] : []),
     ...(i.spelling ? [i.spelling] : []),
     'Answer the question below from these meetings, with the numbers of the parts like [1].',
+    // after the fixed instructions, so they stay read from one question to the next (HAR-45)
+    ...(i.web ? ['If the answer is not in these meetings and is about the outside world (public facts, the weather, a company or project online), search the web first instead of saying your notes don\'t hold it, and say what came from the web.'] : []),
     ...(i.history.length ? ['', 'Earlier in this chat:', ...i.history.flatMap((h) => ['<asked>', h.question, '</asked>', '<answered>', uncited(h.answer), '</answered>'])] : []),
     '',
     '<question>',

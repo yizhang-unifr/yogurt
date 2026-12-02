@@ -208,7 +208,7 @@ export function hookConversations(p: Deps) {
         // the sources go out at once, so citations become links as they are written
         if (!over) flush()
         if (signal.aborted) return
-        const prompt = libraryPrompt({ items, question, history: recent, now: now(), spelling, ...(box ? {} : { about: asked.about }) })
+        const prompt = libraryPrompt({ items, question, history: recent, now: now(), spelling, ...(box ? { web: box.tools.some((t) => t.name === 'web_search') } : { about: asked.about }) })
         const shown = (t: string) => {
           if (signal.aborted) return
           written += t; turn.answer = withoutPreamble(written, { streaming: true }); later()

@@ -127,7 +127,7 @@ export type History = Array<{ question: string; answer: string }>
  */
 export const chatPrefix = (context: string): string => context + '\n'
 
-export function chatPrompt(i: { context: string; question: string; history: History; recording: boolean; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string }): string {
+export function chatPrompt(i: { context: string; question: string; history: History; recording: boolean; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string; /** web search is on: what the meeting lacks is searched for (HAR-45) */ web?: boolean }): string {
   return chatPrefix(i.context) + [
     '',
     ...(i.recording ? ['The meeting is still going on: the transcript is what has been said so far.'] : []),
@@ -140,7 +140,9 @@ export function chatPrompt(i: { context: string; question: string; history: Hist
     '',
     'How to answer:',
     '- Answer in the language the question is written in.',
-    '- Use only what was said in the meeting and what is in the notes. If the answer is not there, say so in a sentence. Never make anything up.',
+    i.web
+      ? '- Use what was said in the meeting and what is in the notes. If the answer is not in the meeting and is about the outside world (public facts, the weather, a company or project online), search the web first, and say what came from the web. Never make anything up.'
+      : '- Use only what was said in the meeting and what is in the notes. If the answer is not there, say so in a sentence. Never make anything up.',
     '- Be brief and direct: a sentence or two, or short "- " bullets for a list. **Bold** only the key facts. No headings, no introduction, no closing line.',
     '- People: call them by their name when it is known, and "you" for the person asking. "Them" in the transcript is not a name: for anyone without one, say who they are in plain words from what they said or do (like "the designer", "the client"), or leave out who said it. Never make up a name.',
     '- When asked to write something (an email, a message, a summary), write it in full, ready to use.',
@@ -235,7 +237,7 @@ export async function* ask(d: Deps, meetingId: string, question: string, history
       const { context, recent } = await prepare(d, llm, m, question, history, recording, box ? Math.min(16_000, Math.floor(llm.contextSize / 4)) : 0)
       if (signal.aborted) return
       o.onStep?.({ kind: 'reading', title: m.title })
-      const prompt = chatPrompt({ context, question, history: recent, recording, ...(box ? {} : { about: asked.about }) })
+      const prompt = chatPrompt({ context, question, history: recent, recording, ...(box ? { web: box.tools.some((t) => t.name === 'web_search') } : { about: asked.about }) })
       const shown = (t: string) => { if (!signal.aborted) push(t) }
       // the engine ends an answer it is told to stop and returns what it had (no error)
       const answer = box

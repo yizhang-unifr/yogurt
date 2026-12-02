@@ -154,3 +154,29 @@ describe('what reaches outside', () => {
     expect([...new Set(web.match(/https:\/\/[a-z0-9.-]+/gi))].sort()).toEqual(['https://api.search.brave.com', 'https://ipinfo.io'])
   })
 })
+
+describe('when the meetings do not hold the answer', () => {
+  it('HAR-45: with web search on, both Asks tell the model to search the web for what the meetings lack', async () => {
+    const { chatPrompt } = await import('../src/main/chat')
+    const { libraryPrompt } = await import('../src/main/library/prompt')
+    const off = chatPrompt({ context: 'ctx', question: 'q', history: [], recording: false })
+    const on = chatPrompt({ context: 'ctx', question: 'q', history: [], recording: false, web: true })
+    expect(off).toMatch(/If the answer is not there, say so/)
+    expect(on).not.toMatch(/If the answer is not there, say so/)
+    expect(on).toMatch(/not in the meeting.*search the web/i)
+    const lib = libraryPrompt({ items: [], question: 'q', history: [], now: 0, spelling: '', web: true })
+    expect(lib).toMatch(/not in these meetings.*search the web/i)
+    expect(libraryPrompt({ items: [], question: 'q', history: [], now: 0, spelling: '' })).not.toMatch(/search the web/i)
+    const [search] = webTools({ search: braveSearch('k', vi.fn()), guard: guard() })
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [search] }, model: 'm', now: 0, timeZone: 'UTC' })!
+    expect(box.system).toMatch(/outside world.*search the web before answering/i)
+  })
+  it('HAR-46: web results carry no numbers, and are cited by a link to their address', async () => {
+    const [tool] = webTools({ search: braveSearch('k', async () => json(brave(2))), guard: guard() })
+    const r = await tool.run({ query: 'x' }, signal)
+    expect(r).not.toMatch(/^\s*\d+\.|\[\d+\]/m)
+    expect(r).toContain('Result 1 <https://example.com/1>')
+    const box = askToolbox({ settings: { meetings: true, memory: false, web: true, ipLocation: false }, parts: { meetings: () => [], clock: () => [], web: () => [tool] }, model: 'm', now: 0, timeZone: 'UTC' })!
+    expect(box.system).toMatch(/Cite a web page with a Markdown link.*never a \[number\]/)
+  })
+})

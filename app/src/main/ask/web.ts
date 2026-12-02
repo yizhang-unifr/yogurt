@@ -74,7 +74,8 @@ export function webTools(d: { search: WebSearch; guard: Guard }): Tool[] {
       const results = await d.search.search(query, count, signal)
       d.guard.webSeen = true
       if (!results.length) return 'No results.'
-      return results.map((r, k) => `${k + 1}. ${r.title}\n${r.url}\n${r.snippet}`).join('\n\n')
+      // no numbers: [n] cites meetings only; a web page is cited by its link (HAR-46)
+      return results.map((r) => `${r.title} <${r.url}>\n${r.snippet}`).join('\n\n')
     },
   }]
 }
