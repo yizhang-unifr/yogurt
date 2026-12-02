@@ -958,5 +958,16 @@
   "Search memory": "Caută în memorie",
   "Searching memory: {what}": "Se caută în memorie: {what}",
   "Undone": "Anulat",
-  "Updated memory: {text}": "Memorie actualizată: {text}"
+  "Updated memory: {text}": "Memorie actualizată: {text}",
+  "Applied": "Aplicat",
+  "Apply": "Aplică",
+  "Discard": "Renunță",
+  "Discarded": "Renunțat",
+  "It changed since Ask suggested this, so nothing was written.": "S-a schimbat de când a fost sugerat, așa că nu s-a scris nimic.",
+  "Suggested change to {title}": "Modificare sugerată pentru {title}",
+  "Suggested new note: {title}": "Notă nouă sugerată: {title}",
+  "Suggesting a change to {title}": "Se sugerează o modificare pentru {title}",
+  "Suggesting a note: {name}": "Se sugerează o notă: {name}",
+  "The notes are being written. Try again in a moment.": "Notițele se scriu acum. Încearcă din nou peste un moment.",
+  "Yogurt couldn’t write this.": "Yogurt nu a putut scrie asta."
 }

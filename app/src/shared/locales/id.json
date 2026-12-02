@@ -889,5 +889,16 @@
   "Search memory": "Cari di memori",
   "Searching memory: {what}": "Mencari di memori: {what}",
   "Undone": "Diurungkan",
-  "Updated memory: {text}": "Memori diperbarui: {text}"
+  "Updated memory: {text}": "Memori diperbarui: {text}",
+  "Applied": "Diterapkan",
+  "Apply": "Terapkan",
+  "Discard": "Buang",
+  "Discarded": "Dibuang",
+  "It changed since Ask suggested this, so nothing was written.": "Ini sudah berubah sejak Tanya menyarankannya, jadi tidak ada yang ditulis.",
+  "Suggested change to {title}": "Perubahan yang disarankan untuk {title}",
+  "Suggested new note: {title}": "Catatan baru yang disarankan: {title}",
+  "Suggesting a change to {title}": "Menyarankan perubahan untuk {title}",
+  "Suggesting a note: {name}": "Menyarankan catatan: {name}",
+  "The notes are being written. Try again in a moment.": "Catatan sedang ditulis. Coba lagi sebentar lagi.",
+  "Yogurt couldn’t write this.": "Yogurt tidak dapat menulis ini."
 }

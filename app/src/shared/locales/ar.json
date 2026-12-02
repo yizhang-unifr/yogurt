@@ -1006,5 +1006,16 @@
   "Search memory": "البحث في الذاكرة",
   "Searching memory: {what}": "جارٍ البحث في الذاكرة: {what}",
   "Undone": "تم التراجع",
-  "Updated memory: {text}": "تم تحديث الذاكرة: {text}"
+  "Updated memory: {text}": "تم تحديث الذاكرة: {text}",
+  "Applied": "تم التطبيق",
+  "Apply": "تطبيق",
+  "Discard": "تجاهل",
+  "Discarded": "تم التجاهل",
+  "It changed since Ask suggested this, so nothing was written.": "تغيّر منذ أن اقترحه «اسأل»، لذلك لم تتم كتابة أي شيء.",
+  "Suggested change to {title}": "تغيير مقترح على {title}",
+  "Suggested new note: {title}": "ملاحظة جديدة مقترحة: {title}",
+  "Suggesting a change to {title}": "جارٍ اقتراح تغيير على {title}",
+  "Suggesting a note: {name}": "جارٍ اقتراح ملاحظة: {name}",
+  "The notes are being written. Try again in a moment.": "تتم كتابة الملاحظات الآن. حاول مرة أخرى بعد لحظة.",
+  "Yogurt couldn’t write this.": "تعذّر على Yogurt كتابة هذا."
 }

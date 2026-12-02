@@ -241,6 +241,12 @@ export type YogurtApi = {
     clear(): Promise<number>
     undo(key: string): Promise<boolean>
   }
+  /** what Ask proposed to write: applied, discarded or undone only by the person (specs/004-ask-tools) */
+  askWrites: {
+    apply(key: string): Promise<{ ok: true } | { ok: false; problem: 'gone' | 'changed' | 'busy' | 'unsafe' | 'failed' }>
+    discard(key: string): Promise<boolean>
+    undo(key: string): Promise<boolean>
+  }
   backup: {
     /** import waits while a meeting records */
     status(): Promise<{ recording: boolean }>
@@ -544,7 +550,9 @@ export type ConversationTurn = { id: number; question: string; answer: string; s
   /** the tools Ask used for this answer, one line each (specs/004-ask-tools, HAR-39); only while the conversation is open */
   toolSteps?: string[]
   /** what Ask remembered or forgot for this answer, each with the key that undoes it (HAR-19) */
-  memoryWrites?: Array<{ key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }> }
+  memoryWrites?: Array<{ key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }>
+  /** changes Ask proposes to notes or Obsidian notes, applied only by the person (HAR-33, HAR-34) */
+  proposals?: Array<{ key: string; kind: 'notes' | 'obsidian'; title: string; before: string | null; after: string }> }
 export type ConversationView = {
   waitsForTranscript?: boolean
   id: string; title: string; chips: ContextTarget[]; draft: string; draftChips: ContextTarget[]; firstChips: ContextTarget[] | null; turns: ConversationTurn[]

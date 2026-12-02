@@ -975,5 +975,16 @@
   "Search memory": "Hledat v paměti",
   "Searching memory: {what}": "Hledám v paměti: {what}",
   "Undone": "Vráceno",
-  "Updated memory: {text}": "Paměť upravena: {text}"
+  "Updated memory: {text}": "Paměť upravena: {text}",
+  "Applied": "Použito",
+  "Apply": "Použít",
+  "Discard": "Zahodit",
+  "Discarded": "Zahozeno",
+  "It changed since Ask suggested this, so nothing was written.": "Od návrhu se to změnilo, takže se nic nezapsalo.",
+  "Suggested change to {title}": "Navržená změna: {title}",
+  "Suggested new note: {title}": "Navržená nová poznámka: {title}",
+  "Suggesting a change to {title}": "Navrhuji změnu: {title}",
+  "Suggesting a note: {name}": "Navrhuji poznámku: {name}",
+  "The notes are being written. Try again in a moment.": "Poznámky se právě píšou. Zkuste to za chvíli znovu.",
+  "Yogurt couldn’t write this.": "Yogurt to nemohl zapsat."
 }

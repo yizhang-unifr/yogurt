@@ -951,5 +951,16 @@
   "Search memory": "חיפוש בזיכרון",
   "Searching memory: {what}": "מחפש בזיכרון: {what}",
   "Undone": "בוטל",
-  "Updated memory: {text}": "הזיכרון עודכן: {text}"
+  "Updated memory: {text}": "הזיכרון עודכן: {text}",
+  "Applied": "הוחל",
+  "Apply": "החלה",
+  "Discard": "ביטול",
+  "Discarded": "בוטל",
+  "It changed since Ask suggested this, so nothing was written.": "זה השתנה מאז ההצעה, לכן שום דבר לא נכתב.",
+  "Suggested change to {title}": "שינוי מוצע ב-{title}",
+  "Suggested new note: {title}": "הערה חדשה מוצעת: {title}",
+  "Suggesting a change to {title}": "מציע שינוי ב-{title}",
+  "Suggesting a note: {name}": "מציע הערה: {name}",
+  "The notes are being written. Try again in a moment.": "ההערות נכתבות כעת. נסו שוב בעוד רגע.",
+  "Yogurt couldn’t write this.": "Yogurt לא הצליח לכתוב את זה."
 }

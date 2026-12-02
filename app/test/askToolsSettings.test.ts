@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { hookExternalLlm } from '../src/main/externalLlmIpc'
 import { loadSettings } from '../src/main/settings'
-import { MemoryLines, ToolSteps } from '../src/renderer/src/components/AskToolSteps'
+import { MemoryLines, ProposalCard, ToolSteps } from '../src/renderer/src/components/AskToolSteps'
 import { MemoryList } from '../src/renderer/src/components/AskMemorySettings'
 import { ExternalLlmForm, type ExternalLlmFormProps } from '../src/renderer/src/components/ExternalLlm'
 import type { ExternalLlmView } from '../src/shared/externalLlm'
@@ -112,3 +112,27 @@ describe('Settings → Memory', () => {
     expect(out).not.toContain('data-testid="ask-memory-clear"')
   })
 })
+
+describe('a proposed change', () => {
+  const p = { key: 'w1', kind: 'notes' as const, title: 'Q1 logistics pilot', before: '## Decisions\n- Pilot starts 17 March', after: '## Decisions\n- Pilot starts 24 March' }
+  const card = (state: 'proposed' | 'applied' | 'discarded' | 'undone', problem?: string) => html(createElement(ProposalCard, { p, state, problem, onApply: () => {}, onDiscard: () => {}, onUndo: () => {} }))
+  it('HAR-34: shows what changes, line by line, with Apply and Discard', () => {
+    const out = card('proposed')
+    expect(out).toContain('Q1 logistics pilot')
+    expect(out).toMatch(/data-kind="removed"[^>]*>- Pilot starts 17 March/)
+    expect(out).toMatch(/data-kind="added"[^>]*>- Pilot starts 24 March/)
+    expect(out).toContain('data-testid="proposal-apply"')
+    expect(out).toContain('data-testid="proposal-discard"')
+    expect(out).not.toContain('data-testid="proposal-undo"')
+  })
+  it('HAR-34: once applied it can be undone; discarded or undone it says so', () => {
+    expect(card('applied')).toContain('data-testid="proposal-undo"')
+    expect(card('applied')).not.toContain('data-testid="proposal-apply"')
+    expect(card('discarded')).toContain('Discarded')
+    expect(card('undone')).toContain('Undone')
+  })
+  it('HAR-34: says why an apply did not happen', () => {
+    expect(card('proposed', 'changed')).toContain('changed since')
+  })
+})
+

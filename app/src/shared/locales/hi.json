@@ -923,5 +923,16 @@
   "Search memory": "मेमोरी में खोजें",
   "Searching memory: {what}": "मेमोरी में खोजा जा रहा है: {what}",
   "Undone": "पूर्ववत किया गया",
-  "Updated memory: {text}": "मेमोरी अपडेट हुई: {text}"
+  "Updated memory: {text}": "मेमोरी अपडेट हुई: {text}",
+  "Applied": "लागू किया गया",
+  "Apply": "लागू करें",
+  "Discard": "छोड़ें",
+  "Discarded": "छोड़ दिया गया",
+  "It changed since Ask suggested this, so nothing was written.": "पूछें के सुझाव के बाद से यह बदल गया, इसलिए कुछ नहीं लिखा गया।",
+  "Suggested change to {title}": "{title} में सुझाया गया बदलाव",
+  "Suggested new note: {title}": "सुझाया गया नया नोट: {title}",
+  "Suggesting a change to {title}": "{title} में बदलाव सुझाया जा रहा है",
+  "Suggesting a note: {name}": "नोट सुझाया जा रहा है: {name}",
+  "The notes are being written. Try again in a moment.": "नोट्स अभी लिखे जा रहे हैं। थोड़ी देर में फिर कोशिश करें।",
+  "Yogurt couldn’t write this.": "Yogurt इसे नहीं लिख सका।"
 }

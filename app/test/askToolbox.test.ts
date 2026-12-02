@@ -44,11 +44,13 @@ describe('the toolbox', () => {
   it('HAR-10: the instructions and every tool\'s definition stay under the token budget', async () => {
     const { meetingTools, clockTools } = await import('../src/main/ask/tools')
     const { memoryTools } = await import('../src/main/ask/memory')
-    const real = { meetings: () => meetingTools({ store: {} as never, library: {} as never, indexer: {} as never, embedder: {} as never, now: () => now, timeZone: 'Europe/Zurich' }), clock: () => clockTools({ now: () => now, timeZone: 'Europe/Zurich', region: 'CH' }), memory: () => memoryTools({} as never, () => {}, 'x') }
+    const { writeTools } = await import('../src/main/ask/writes')
+    const real = { meetings: () => meetingTools({ store: {} as never, library: {} as never, indexer: {} as never, embedder: {} as never, now: () => now, timeZone: 'Europe/Zurich' }), clock: () => clockTools({ now: () => now, timeZone: 'Europe/Zurich', region: 'CH' }), memory: () => memoryTools({} as never, () => {}, 'x'), writes: () => writeTools({ notes: {} as never, folder: () => '/vault', propose: () => ({}) as never }) }
     const box = askToolbox({ settings: { meetings: true, memory: true }, parts: real, model: 'Qwen3.8-27B', now, timeZone: 'Europe/Zurich' })!
-    expect(box.tools).toHaveLength(8)
+    expect(box.tools).toHaveLength(10)
     const chars = box.system.length + JSON.stringify(box.tools.map(({ name, description, parameters }) => ({ type: 'function', function: { name, description, parameters } }))).length
     // the same estimate the external engine uses: about 3.5 characters a token
+    console.info(`toolbox: ${Math.ceil(chars / 3.5)} tokens`)
     expect(Math.ceil(chars / 3.5)).toBeLessThanOrEqual(TOOLBOX_TOKENS)
     expect(TOOLBOX_TOKENS).toBe(1500)
   })

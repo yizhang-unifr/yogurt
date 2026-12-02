@@ -288,6 +288,11 @@ const api: YogurtApi = {
     clear: () => ipcRenderer.invoke('ask-memory:clear'),
     undo: (key) => ipcRenderer.invoke('ask-memory:undo', key),
   },
+  askWrites: {
+    apply: (key) => ipcRenderer.invoke('ask-writes:apply', key),
+    discard: (key) => ipcRenderer.invoke('ask-writes:discard', key),
+    undo: (key) => ipcRenderer.invoke('ask-writes:undo', key),
+  },
   backup: {
     status: () => ipcRenderer.invoke('backup:status'),
     export: () => ipcRenderer.invoke('backup:export'),

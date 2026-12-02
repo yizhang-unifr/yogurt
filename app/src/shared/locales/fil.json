@@ -938,5 +938,16 @@
   "Search memory": "Maghanap sa memorya",
   "Searching memory: {what}": "Hinahanap sa memorya: {what}",
   "Undone": "Na-undo",
-  "Updated memory: {text}": "Na-update ang memorya: {text}"
+  "Updated memory: {text}": "Na-update ang memorya: {text}",
+  "Applied": "Nailapat na",
+  "Apply": "Ilapat",
+  "Discard": "Itapon",
+  "Discarded": "Itinapon",
+  "It changed since Ask suggested this, so nothing was written.": "Nagbago ito mula nang imungkahi ng Magtanong, kaya walang naisulat.",
+  "Suggested change to {title}": "Iminungkahing pagbabago sa {title}",
+  "Suggested new note: {title}": "Iminungkahing bagong tala: {title}",
+  "Suggesting a change to {title}": "Nagmumungkahi ng pagbabago sa {title}",
+  "Suggesting a note: {name}": "Nagmumungkahi ng tala: {name}",
+  "The notes are being written. Try again in a moment.": "Isinusulat pa ang mga tala. Subukan ulit mamaya.",
+  "Yogurt couldn’t write this.": "Hindi ito naisulat ng Yogurt."
 }

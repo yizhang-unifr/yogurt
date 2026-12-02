@@ -938,5 +938,16 @@
   "Search memory": "Søg i hukommelsen",
   "Searching memory: {what}": "Søger i hukommelsen: {what}",
   "Undone": "Fortrudt",
-  "Updated memory: {text}": "Hukommelse opdateret: {text}"
+  "Updated memory: {text}": "Hukommelse opdateret: {text}",
+  "Applied": "Anvendt",
+  "Apply": "Anvend",
+  "Discard": "Kassér",
+  "Discarded": "Kasseret",
+  "It changed since Ask suggested this, so nothing was written.": "Det er ændret, siden Spørg foreslog dette, så intet blev skrevet.",
+  "Suggested change to {title}": "Foreslået ændring af {title}",
+  "Suggested new note: {title}": "Foreslået ny note: {title}",
+  "Suggesting a change to {title}": "Foreslår en ændring af {title}",
+  "Suggesting a note: {name}": "Foreslår en note: {name}",
+  "The notes are being written. Try again in a moment.": "Noterne skrives lige nu. Prøv igen om lidt.",
+  "Yogurt couldn’t write this.": "Yogurt kunne ikke skrive dette."
 }

@@ -889,5 +889,16 @@
   "Search memory": "ค้นหาในความจำ",
   "Searching memory: {what}": "กำลังค้นหาในความจำ: {what}",
   "Undone": "เลิกทำแล้ว",
-  "Updated memory: {text}": "อัปเดตความจำแล้ว: {text}"
+  "Updated memory: {text}": "อัปเดตความจำแล้ว: {text}",
+  "Applied": "ใช้แล้ว",
+  "Apply": "ใช้",
+  "Discard": "ทิ้ง",
+  "Discarded": "ทิ้งแล้ว",
+  "It changed since Ask suggested this, so nothing was written.": "มีการเปลี่ยนแปลงหลังจากที่การถามแนะนำ จึงไม่ได้เขียนอะไร",
+  "Suggested change to {title}": "การเปลี่ยนแปลงที่แนะนำใน {title}",
+  "Suggested new note: {title}": "บันทึกใหม่ที่แนะนำ: {title}",
+  "Suggesting a change to {title}": "กำลังแนะนำการเปลี่ยนแปลงใน {title}",
+  "Suggesting a note: {name}": "กำลังแนะนำบันทึก: {name}",
+  "The notes are being written. Try again in a moment.": "กำลังเขียนบันทึกอยู่ ลองอีกครั้งในอีกสักครู่",
+  "Yogurt couldn’t write this.": "Yogurt เขียนสิ่งนี้ไม่ได้"
 }

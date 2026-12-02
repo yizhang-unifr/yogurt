@@ -889,5 +889,16 @@
   "Search memory": "Tìm trong bộ nhớ",
   "Searching memory: {what}": "Đang tìm trong bộ nhớ: {what}",
   "Undone": "Đã hoàn tác",
-  "Updated memory: {text}": "Đã cập nhật bộ nhớ: {text}"
+  "Updated memory: {text}": "Đã cập nhật bộ nhớ: {text}",
+  "Applied": "Đã áp dụng",
+  "Apply": "Áp dụng",
+  "Discard": "Bỏ",
+  "Discarded": "Đã bỏ",
+  "It changed since Ask suggested this, so nothing was written.": "Nội dung đã thay đổi kể từ khi Hỏi đề xuất, nên không có gì được ghi.",
+  "Suggested change to {title}": "Thay đổi được đề xuất cho {title}",
+  "Suggested new note: {title}": "Ghi chú mới được đề xuất: {title}",
+  "Suggesting a change to {title}": "Đang đề xuất thay đổi cho {title}",
+  "Suggesting a note: {name}": "Đang đề xuất ghi chú: {name}",
+  "The notes are being written. Try again in a moment.": "Ghi chú đang được viết. Hãy thử lại sau giây lát.",
+  "Yogurt couldn’t write this.": "Yogurt không thể ghi nội dung này."
 }

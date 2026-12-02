@@ -75,15 +75,15 @@ export function meetingTools(d: MeetingToolDeps): Tool[] {
     ...(typeof a.person === 'string' ? [t('with {person}', { person: a.person })] : []),
   ]
   const dates = {
-    from: { type: 'string', description: 'Only meetings on or after this day, like 2026-11-24' },
-    to: { type: 'string', description: 'Only meetings on or before this day, like 2026-11-30' },
-    person: { type: 'string', description: 'Only meetings this person was in (full name)' },
+    from: { type: 'string', description: 'First day, like 2026-11-24' },
+    to: { type: 'string', description: 'Last day' },
+    person: { type: 'string', description: 'Full name of someone in the meeting' },
   }
 
   const search: Tool = {
     name: 'search_meetings',
-    description: 'Search what was said and written in the person\'s meetings. Returns the best passages, each with its meeting, date and id. Cite a passage by its [number].',
-    parameters: { type: 'object', properties: { query: { type: 'string', description: 'What to look for, in words' }, ...dates, limit: { type: 'integer', minimum: 1, maximum: 20, description: 'At most this many passages (8 when left out)' } }, required: ['query'] },
+    description: 'Search what was said and written in meetings: passages with meeting, date and id. Cite by [number].',
+    parameters: { type: 'object', properties: { query: { type: 'string' }, ...dates, limit: { type: 'integer', minimum: 1, maximum: 20 } }, required: ['query'] },
     step: (a) => t('Searching meetings: {what}', { what: [String(a.query ?? ''), ...qualifiers(a)].join(', ') }),
     async run(a) {
       const query = text(a.query, 'query', true)!
@@ -102,8 +102,8 @@ export function meetingTools(d: MeetingToolDeps): Tool[] {
 
   const list: Tool = {
     name: 'list_meetings',
-    description: 'List the person\'s meetings, newest first: id, title, date, length and people.',
-    parameters: { type: 'object', properties: { ...dates, folder: { type: 'string', description: 'Only meetings in this folder' }, limit: { type: 'integer', minimum: 1, maximum: 100, description: 'At most this many (30 when left out)' } } },
+    description: 'List meetings, newest first: id, title, date, length, people.',
+    parameters: { type: 'object', properties: { ...dates, folder: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 100 } } },
     step: (a) => { const q = qualifiers(a); return q.length ? t('Listing meetings: {what}', { what: q.join(', ') }) : t('Listing meetings') },
     async run(a) {
       const folder = text(a.folder, 'folder')?.toLowerCase()
@@ -121,8 +121,8 @@ export function meetingTools(d: MeetingToolDeps): Tool[] {
   const PAGE = 200
   const read: Tool = {
     name: 'read_meeting',
-    description: `Read one meeting: its notes, or its transcript ${PAGE} numbered lines at a time (use offset to go on).`,
-    parameters: { type: 'object', properties: { id: { type: 'string', description: 'The meeting\'s id' }, part: { type: 'string', enum: ['notes', 'transcript'] }, offset: { type: 'integer', minimum: 1, description: 'The first transcript line to read (1 when left out)' }, limit: { type: 'integer', minimum: 1, maximum: 500, description: `How many transcript lines (${PAGE} when left out)` } }, required: ['id', 'part'] },
+    description: `Read a meeting's notes, or its transcript ${PAGE} numbered lines at a time (offset goes on).`,
+    parameters: { type: 'object', properties: { id: { type: 'string' }, part: { type: 'string', enum: ['notes', 'transcript'] }, offset: { type: 'integer', minimum: 1 }, limit: { type: 'integer', minimum: 1, maximum: 500 } }, required: ['id', 'part'] },
     step: (a) => {
       if (a.part !== 'transcript') return t('Reading {title}, notes', { title: titleOf(a.id) })
       const from = typeof a.offset === 'number' ? a.offset : 1, n = typeof a.limit === 'number' ? a.limit : PAGE
@@ -161,7 +161,7 @@ export function clockTools(d: { now(): number; timeZone: string; region: string 
   }
   return [{
     name: 'now',
-    description: 'The date, time, weekday and time zone right now on this computer.',
+    description: 'Date, time, weekday and time zone now.',
     parameters: none,
     step: () => t('Checking the time'),
     async run() {
@@ -172,7 +172,7 @@ export function clockTools(d: { now(): number; timeZone: string; region: string 
     },
   }, {
     name: 'location',
-    description: 'Roughly where this computer is: its time zone and region from the system settings.',
+    description: 'Roughly where this computer is (time zone, region).',
     parameters: none,
     step: () => t('Checking the location'),
     async run() {

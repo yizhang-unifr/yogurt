@@ -145,7 +145,12 @@ export function hookConversations(p: Deps) {
     }
     let written = '', completed: string | undefined
     // what Ask remembers shows under the answer as it happens, with its undo (specs/004-ask-tools, HAR-19)
-    const memoryOpts = { source: `conversation ${cid}`, onMemory: (line: { key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }) => { turn.memoryWrites = [...(turn.memoryWrites ?? []), line]; later() } }
+    const memoryOpts = {
+      source: `conversation ${cid}`,
+      onMemory: (line: NonNullable<ConversationTurn['memoryWrites']>[number]) => { turn.memoryWrites = [...(turn.memoryWrites ?? []), line]; later() },
+      // a change to notes or Obsidian is only proposed: it shows under the answer with Apply and Discard (HAR-34)
+      onPropose: (p: NonNullable<ConversationTurn['proposals']>[number]) => { turn.proposals = [...(turn.proposals ?? []), p]; later() },
+    }
     const job = single ? (async () => {
       for await (const text of askMeeting({ ...p, questionTools: (at) => forQuestion(p, p.tools, at, undefined, memoryOpts) }, single, question, history, {
         signal: ac.signal,

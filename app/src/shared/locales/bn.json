@@ -923,5 +923,16 @@
   "Search memory": "মেমরিতে খুঁজুন",
   "Searching memory: {what}": "মেমরিতে খোঁজা হচ্ছে: {what}",
   "Undone": "পূর্বাবস্থায় ফেরানো হয়েছে",
-  "Updated memory: {text}": "মেমরি আপডেট হয়েছে: {text}"
+  "Updated memory: {text}": "মেমরি আপডেট হয়েছে: {text}",
+  "Applied": "প্রয়োগ করা হয়েছে",
+  "Apply": "প্রয়োগ করুন",
+  "Discard": "বাতিল করুন",
+  "Discarded": "বাতিল করা হয়েছে",
+  "It changed since Ask suggested this, so nothing was written.": "প্রশ্ন এটি প্রস্তাব করার পর থেকে এটি বদলে গেছে, তাই কিছু লেখা হয়নি।",
+  "Suggested change to {title}": "{title}-এ প্রস্তাবিত পরিবর্তন",
+  "Suggested new note: {title}": "প্রস্তাবিত নতুন নোট: {title}",
+  "Suggesting a change to {title}": "{title}-এ পরিবর্তনের প্রস্তাব দেওয়া হচ্ছে",
+  "Suggesting a note: {name}": "একটি নোটের প্রস্তাব দেওয়া হচ্ছে: {name}",
+  "The notes are being written. Try again in a moment.": "নোট লেখা হচ্ছে। একটু পরে আবার চেষ্টা করুন।",
+  "Yogurt couldn’t write this.": "Yogurt এটি লিখতে পারেনি।"
 }

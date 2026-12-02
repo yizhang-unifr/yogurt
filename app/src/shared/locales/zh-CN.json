@@ -889,5 +889,16 @@
   "Search memory": "搜索记忆",
   "Searching memory: {what}": "正在搜索记忆：{what}",
   "Undone": "已撤销",
-  "Updated memory: {text}": "已更新记忆：{text}"
+  "Updated memory: {text}": "已更新记忆：{text}",
+  "Applied": "已应用",
+  "Apply": "应用",
+  "Discard": "放弃",
+  "Discarded": "已放弃",
+  "It changed since Ask suggested this, so nothing was written.": "提问提出建议后内容已改变，因此没有写入任何内容。",
+  "Suggested change to {title}": "建议修改 {title}",
+  "Suggested new note: {title}": "建议新建笔记：{title}",
+  "Suggesting a change to {title}": "正在建议修改 {title}",
+  "Suggesting a note: {name}": "正在建议笔记：{name}",
+  "The notes are being written. Try again in a moment.": "笔记正在生成，请稍后再试。",
+  "Yogurt couldn’t write this.": "Yogurt 无法写入。"
 }

@@ -889,5 +889,16 @@
   "Search memory": "메모리 검색",
   "Searching memory: {what}": "메모리 검색 중: {what}",
   "Undone": "실행 취소됨",
-  "Updated memory: {text}": "메모리 업데이트됨: {text}"
+  "Updated memory: {text}": "메모리 업데이트됨: {text}",
+  "Applied": "적용됨",
+  "Apply": "적용",
+  "Discard": "버리기",
+  "Discarded": "버려짐",
+  "It changed since Ask suggested this, so nothing was written.": "제안 이후 바뀌어서 아무것도 쓰지 않았습니다.",
+  "Suggested change to {title}": "{title}에 대한 변경 제안",
+  "Suggested new note: {title}": "새 노트 제안: {title}",
+  "Suggesting a change to {title}": "{title}에 대한 변경 제안 중",
+  "Suggesting a note: {name}": "노트 제안 중: {name}",
+  "The notes are being written. Try again in a moment.": "메모를 작성하는 중입니다. 잠시 후 다시 시도하세요.",
+  "Yogurt couldn’t write this.": "Yogurt가 이것을 쓸 수 없었습니다."
 }

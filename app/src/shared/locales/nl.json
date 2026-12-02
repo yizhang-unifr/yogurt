@@ -938,5 +938,16 @@
   "Search memory": "Zoeken in geheugen",
   "Searching memory: {what}": "Zoeken in geheugen: {what}",
   "Undone": "Ongedaan gemaakt",
-  "Updated memory: {text}": "Geheugen bijgewerkt: {text}"
+  "Updated memory: {text}": "Geheugen bijgewerkt: {text}",
+  "Applied": "Toegepast",
+  "Apply": "Toepassen",
+  "Discard": "Verwerpen",
+  "Discarded": "Verworpen",
+  "It changed since Ask suggested this, so nothing was written.": "Dit is gewijzigd sinds Vragen het voorstelde, dus er is niets geschreven.",
+  "Suggested change to {title}": "Voorgestelde wijziging in {title}",
+  "Suggested new note: {title}": "Voorgestelde nieuwe notitie: {title}",
+  "Suggesting a change to {title}": "Wijziging voorstellen in {title}",
+  "Suggesting a note: {name}": "Notitie voorstellen: {name}",
+  "The notes are being written. Try again in a moment.": "De notities worden geschreven. Probeer het zo opnieuw.",
+  "Yogurt couldn’t write this.": "Yogurt kon dit niet schrijven."
 }

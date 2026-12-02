@@ -923,5 +923,16 @@
   "Search memory": "Bellekte ara",
   "Searching memory: {what}": "Bellekte aranıyor: {what}",
   "Undone": "Geri alındı",
-  "Updated memory: {text}": "Bellek güncellendi: {text}"
+  "Updated memory: {text}": "Bellek güncellendi: {text}",
+  "Applied": "Uygulandı",
+  "Apply": "Uygula",
+  "Discard": "Vazgeç",
+  "Discarded": "Vazgeçildi",
+  "It changed since Ask suggested this, so nothing was written.": "Sor bunu önerdiğinden beri değişti, bu yüzden hiçbir şey yazılmadı.",
+  "Suggested change to {title}": "{title} için önerilen değişiklik",
+  "Suggested new note: {title}": "Önerilen yeni not: {title}",
+  "Suggesting a change to {title}": "{title} için değişiklik öneriliyor",
+  "Suggesting a note: {name}": "Not öneriliyor: {name}",
+  "The notes are being written. Try again in a moment.": "Notlar şu anda yazılıyor. Birazdan yeniden deneyin.",
+  "Yogurt couldn’t write this.": "Yogurt bunu yazamadı."
 }

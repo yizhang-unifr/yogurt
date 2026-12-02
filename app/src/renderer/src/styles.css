@@ -1131,3 +1131,11 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .ask-memory-list { display: grid; gap: 6px; max-height: 280px; overflow: auto; }
 .ask-memory-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
 .ask-memory-text { flex: 1 1 auto; }
+
+/* a change Ask proposes (specs/004-ask-tools) */
+.chat-proposal { margin-top: 8px; padding: 8px 10px; border: 1px solid var(--border, rgba(0,0,0,.1)); border-radius: 8px; display: grid; gap: 6px; }
+.chat-proposal-diff { margin: 0; font-size: 12px; white-space: pre-wrap; max-height: 240px; overflow: auto; }
+.chat-proposal-diff [data-kind="removed"] { color: var(--danger, #c0392b); text-decoration: line-through; }
+.chat-proposal-diff [data-kind="added"] { color: var(--success, #1e8449); }
+.chat-proposal-diff [data-kind="gap"], .chat-proposal-diff [data-kind="same"] { opacity: .6; }
+.chat-proposal-actions { display: flex; align-items: center; gap: 8px; }

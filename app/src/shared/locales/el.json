@@ -941,5 +941,16 @@
   "Search memory": "Αναζήτηση στη μνήμη",
   "Searching memory: {what}": "Αναζήτηση στη μνήμη: {what}",
   "Undone": "Αναιρέθηκε",
-  "Updated memory: {text}": "Η μνήμη ενημερώθηκε: {text}"
+  "Updated memory: {text}": "Η μνήμη ενημερώθηκε: {text}",
+  "Applied": "Εφαρμόστηκε",
+  "Apply": "Εφαρμογή",
+  "Discard": "Απόρριψη",
+  "Discarded": "Απορρίφθηκε",
+  "It changed since Ask suggested this, so nothing was written.": "Άλλαξε από τότε που προτάθηκε, οπότε δεν γράφτηκε τίποτα.",
+  "Suggested change to {title}": "Προτεινόμενη αλλαγή σε {title}",
+  "Suggested new note: {title}": "Προτεινόμενη νέα σημείωση: {title}",
+  "Suggesting a change to {title}": "Πρόταση αλλαγής σε {title}",
+  "Suggesting a note: {name}": "Πρόταση σημείωσης: {name}",
+  "The notes are being written. Try again in a moment.": "Οι σημειώσεις γράφονται τώρα. Δοκιμάστε ξανά σε λίγο.",
+  "Yogurt couldn’t write this.": "Το Yogurt δεν μπόρεσε να το γράψει."
 }

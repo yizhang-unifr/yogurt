@@ -12,6 +12,7 @@ import { FakeEngine } from '../src/main/notes/fake'
 import { createQueue } from '../src/main/notes/queue'
 import { openStore, type Store } from '../src/main/store'
 import { AskMemory, hookAskMemory } from '../src/main/ask/memory'
+import { hookAskWrites, writeTools } from '../src/main/ask/writes'
 
 // specs/004-ask-tools: Ask with its tools, end to end through the conversations (model scripted). All made up.
 const dirs: string[] = []
@@ -56,12 +57,15 @@ async function rig(o: { script?: Script; meetingsOn?: boolean; memoryOn?: boolea
   const memory = new AskMemory(store.db)
   const handlers = new Map<string, (e: unknown, ...a: unknown[]) => unknown>()
   const memoryHook = hookAskMemory({ memory, ipc: { handle: (ch, f) => { handlers.set(ch, f) } } })
+  const notes = { read: (id: string) => store.notes(id), title: (id: string) => store.meeting(id)?.title, replace: (id: string, side: 'mine' | 'enhanced', md: string) => { store.setNotes(id, side === 'mine' ? { mine: md } : { enhanced: md }); return 'saved' as const } }
+  const writesHook = hookAskWrites({ notes, ipc: { handle: (ch, f) => { handlers.set(ch, f) } } })
   const chats = hookConversations({
     store, library, indexer, embedder, queue, model: { llm: async () => llm }, send: () => {}, sendList: () => {},
     waitsForMeeting: () => false, waitsForModel: () => false, now: () => now,
-    tools: { settings: () => ({ meetings: o.meetingsOn ?? true, memory: o.memoryOn ?? true }), model: () => 'Qwen3.8-27B', region: () => 'CH', timeZone: () => 'Europe/Zurich', memory: { store: memory, record: memoryHook.record } },
+    tools: { settings: () => ({ meetings: o.meetingsOn ?? true, memory: o.memoryOn ?? true }), model: () => 'Qwen3.8-27B', region: () => 'CH', timeZone: () => 'Europe/Zurich', memory: { store: memory, record: memoryHook.record },
+      writes: (onPropose) => writeTools({ notes, folder: () => undefined, propose: (p) => { const v = writesHook.propose(p); onPropose(v); return v } }) },
   })
-  return { store, library, chats, sent, prompts, pricing, launch, queue, memory, undo: (key: string) => handlers.get('ask-memory:undo')!({}, key) }
+  return { store, library, chats, sent, prompts, pricing, launch, queue, memory, undo: (key: string) => handlers.get('ask-memory:undo')!({}, key), apply: (key: string) => handlers.get('ask-writes:apply')!({}, key) }
 }
 const call = (name: string, args: unknown) => ({ id: `c_${name}`, name, arguments: JSON.stringify(args) })
 const toolResult = (req: TurnRequest) => req.messages.filter((m) => m.role === 'tool').map((m) => m.content).join('\n')
@@ -85,7 +89,7 @@ describe('Ask with tools', () => {
     expect(found).toContain('The site goes live on Tuesday.')
     // the model was told who it is and what its tools are (HAR-41), and offered them
     expect(t.sent[0].messages[0]).toMatchObject({ role: 'system', content: expect.stringContaining('Qwen3.8-27B') })
-    expect(t.sent[0].tools.map((x) => x.name)).toEqual(['search_meetings', 'list_meetings', 'read_meeting', 'memory_search', 'memory_save', 'memory_forget', 'now', 'location'])
+    expect(t.sent[0].tools.map((x) => x.name)).toEqual(['search_meetings', 'list_meetings', 'read_meeting', 'edit_notes', 'memory_search', 'memory_save', 'memory_forget', 'now', 'location'])
     expect(t.prompts).toEqual([])
   })
   it('HAR-39: each step shows while it runs and stays listed with the answer', async () => {
@@ -172,5 +176,19 @@ describe('Ask with tools', () => {
     expect(t.chats.view(second.id)!.turns[0].answer).toBe('Email her.')
     expect(await t.undo(turn.memoryWrites![0].key)).toBe(true)
     expect(t.memory.list()).toEqual([])
+  })
+  it('HAR-34: a change Ask proposes shows under the answer and is written only when applied', async () => {
+    const t = await rig({ script: [
+      (req) => ({ text: '', calls: [call('edit_notes', { id: t.pricing.id, old_text: 'twenty dollars', new_text: 'twenty-five dollars' })] }),
+      () => ({ text: 'I proposed the change.', calls: [] }),
+    ] })
+    t.store.setNotes(t.pricing.id, { enhanced: '- Price: twenty dollars a seat' })
+    const { id, done } = t.chats.ask(null, 'Change the price in the pricing notes to twenty-five dollars.')
+    await done
+    const turn = t.chats.view(id)!.turns[0]
+    expect(turn.proposals).toEqual([{ key: expect.any(String), kind: 'notes', title: 'Pricing call', before: '- Price: twenty dollars a seat', after: '- Price: twenty-five dollars a seat' }])
+    expect(t.store.notes(t.pricing.id).enhanced).toBe('- Price: twenty dollars a seat')
+    expect(await t.apply(turn.proposals![0].key)).toEqual({ ok: true })
+    expect(t.store.notes(t.pricing.id).enhanced).toBe('- Price: twenty-five dollars a seat')
   })
 })

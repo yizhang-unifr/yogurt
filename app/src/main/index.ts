@@ -88,6 +88,7 @@ import { createIndexer } from './library/indexer'
 import { hookConversations } from './library/conversations'
 import { askToolSettings } from './ask/toolbox'
 import { AskMemory, hookAskMemory } from './ask/memory'
+import { hookAskWrites, writeTools } from './ask/writes'
 import { hookShare } from './share'
 import { hookBackup } from './backupIpc'
 import { hookAutoExport } from './autoExportIpc'
@@ -984,6 +985,13 @@ app.whenReady().then(() => {
   // Ask's memory, in Yogurt's database (specs/004-ask-tools)
   const askMemory = new AskMemory(store.db)
   const askMemoryHook = hookAskMemory({ memory: askMemory })
+  // what Ask may write: notes and the Obsidian folder meetings are saved to, each applied by the person (specs/004-ask-tools)
+  const askNotes = {
+    read: (id: string) => store.notes(id), title: (id: string) => store.meeting(id)?.title,
+    replace: (id: string, side: 'mine' | 'enhanced', md: string) => { const r = notes.replace(id, side, md); if (r === 'saved') win?.webContents.send('meetings:changed'); return r },
+  }
+  const askWrites = hookAskWrites({ notes: askNotes })
+  const exportFolder = () => { const s = loadSettings(settingsFile); return s.autoExport && s.autoExportFolder ? s.autoExportFolder : undefined }
   // Both Ask surfaces share saved conversations and the same recording-first model queue.
   const conversations = hookConversations({
     store, library, indexer, embedder, queue, model,
@@ -1001,6 +1009,7 @@ app.whenReady().then(() => {
       region: () => app.getLocaleCountryCode() || new Intl.Locale(app.getSystemLocale() || 'en-US').maximize().region || '',
       timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
       memory: { store: askMemory, record: askMemoryHook.record },
+      writes: (onPropose) => writeTools({ notes: askNotes, folder: exportFolder, propose: (p) => { const v = askWrites.propose(p); onPropose(v); return v } }),
     },
   })
   const validChips = (value: unknown): value is ContextChip[] => Array.isArray(value) && value.length <= 40 && value.every(c =>

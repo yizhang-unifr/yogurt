@@ -98,8 +98,8 @@ const line = (e: MemoryEntry) => `id ${e.id}${e.about ? ` · about ${e.about}` :
 export function memoryTools(mem: AskMemory, onWrite: (w: MemoryWrite) => void, source: string): Tool[] {
   return [{
     name: 'memory_search',
-    description: 'Search what you remembered from earlier conversations (facts about people, projects, preferences). Your memory is not shown to you otherwise.',
-    parameters: { type: 'object', properties: { query: { type: 'string', description: 'Words to look for' }, about: { type: 'string', description: 'Only entries about this person or thing' } } },
+    description: 'Search facts you remembered in earlier conversations. Your memory is not shown otherwise.',
+    parameters: { type: 'object', properties: { query: { type: 'string' }, about: { type: 'string', description: 'Person or thing' } } },
     step: (a) => t('Searching memory: {what}', { what: String(a.query ?? a.about ?? '') }),
     async run(a) {
       const found = mem.search(typeof a.query === 'string' ? a.query : '', typeof a.about === 'string' ? a.about : undefined)
@@ -107,8 +107,8 @@ export function memoryTools(mem: AskMemory, onWrite: (w: MemoryWrite) => void, s
     },
   }, {
     name: 'memory_save',
-    description: `Remember one short fact for later conversations (under ${MEMORY_CHARS} characters), or replace an entry by its id. The person sees each one and can undo it.`,
-    parameters: { type: 'object', properties: { text: { type: 'string' }, about: { type: 'string', description: 'Who or what it is about' }, replaces: { type: 'integer', description: 'The id of an entry this one replaces' } }, required: ['text'] },
+    description: `Remember a short fact (under ${MEMORY_CHARS} characters), or replace the entry with id replaces.`,
+    parameters: { type: 'object', properties: { text: { type: 'string' }, about: { type: 'string' }, replaces: { type: 'integer' } }, required: ['text'] },
     step: () => t('Remembering'),
     async run(a) {
       if (typeof a.text !== 'string') throw new ToolError('text must be text')
@@ -124,7 +124,7 @@ export function memoryTools(mem: AskMemory, onWrite: (w: MemoryWrite) => void, s
     },
   }, {
     name: 'memory_forget',
-    description: 'Forget an entry by its id.',
+    description: 'Forget an entry.',
     parameters: { type: 'object', properties: { id: { type: 'integer' } }, required: ['id'] },
     step: () => t('Forgetting'),
     async run(a) {

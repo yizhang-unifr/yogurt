@@ -938,5 +938,16 @@
   "Search memory": "Søk i minnet",
   "Searching memory: {what}": "Søker i minnet: {what}",
   "Undone": "Angret",
-  "Updated memory: {text}": "Minnet er oppdatert: {text}"
+  "Updated memory: {text}": "Minnet er oppdatert: {text}",
+  "Applied": "Brukt",
+  "Apply": "Bruk",
+  "Discard": "Forkast",
+  "Discarded": "Forkastet",
+  "It changed since Ask suggested this, so nothing was written.": "Dette er endret siden Spør foreslo det, så ingenting ble skrevet.",
+  "Suggested change to {title}": "Foreslått endring i {title}",
+  "Suggested new note: {title}": "Foreslått nytt notat: {title}",
+  "Suggesting a change to {title}": "Foreslår en endring i {title}",
+  "Suggesting a note: {name}": "Foreslår et notat: {name}",
+  "The notes are being written. Try again in a moment.": "Notatene skrives nå. Prøv igjen om litt.",
+  "Yogurt couldn’t write this.": "Yogurt kunne ikke skrive dette."
 }

@@ -944,5 +944,16 @@
   "Search memory": "Hae muistista",
   "Searching memory: {what}": "Haetaan muistista: {what}",
   "Undone": "Kumottu",
-  "Updated memory: {text}": "Muisti päivitetty: {text}"
+  "Updated memory: {text}": "Muisti päivitetty: {text}",
+  "Applied": "Otettu käyttöön",
+  "Apply": "Ota käyttöön",
+  "Discard": "Hylkää",
+  "Discarded": "Hylätty",
+  "It changed since Ask suggested this, so nothing was written.": "Tämä on muuttunut ehdotuksen jälkeen, joten mitään ei kirjoitettu.",
+  "Suggested change to {title}": "Ehdotettu muutos: {title}",
+  "Suggested new note: {title}": "Ehdotettu uusi muistiinpano: {title}",
+  "Suggesting a change to {title}": "Ehdotetaan muutosta: {title}",
+  "Suggesting a note: {name}": "Ehdotetaan muistiinpanoa: {name}",
+  "The notes are being written. Try again in a moment.": "Muistiinpanoja kirjoitetaan parhaillaan. Yritä hetken päästä uudelleen.",
+  "Yogurt couldn’t write this.": "Yogurt ei voinut kirjoittaa tätä."
 }

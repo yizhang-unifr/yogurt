@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { t } from '../../../shared/i18n'
 import type { ConversationTurn } from '../../../shared/types'
+import { lineDiff } from '../../../shared/lineDiff'
 
 /**
  * The tools Ask used for an answer (specs/004-ask-tools, HAR-39): folded under the answer, opened to see each step.
@@ -30,4 +31,40 @@ export function MemoryLines({ lines, undone, onUndo }: { lines: Line[]; undone: 
 export function TurnMemory({ lines }: { lines: Line[] }) {
   const [undone, setUndone] = useState<Set<string>>(new Set())
   return <MemoryLines lines={lines} undone={undone} onUndo={(key) => { void window.yogurt.askMemory.undo(key).then((ok) => { if (ok) setUndone((u) => new Set([...u, key])) }) }} />
+}
+
+type Proposal = NonNullable<ConversationTurn['proposals']>[number]
+type ProposalState = 'proposed' | 'applied' | 'discarded' | 'undone'
+const problemWords = (p: string) => p === 'changed' ? t('It changed since Ask suggested this, so nothing was written.')
+  : p === 'busy' ? t('The notes are being written. Try again in a moment.') : t('Yogurt couldn’t write this.')
+
+/** A change Ask proposes, line by line, with Apply and Discard; applied, it can be undone (specs/004-ask-tools, HAR-34) */
+export function ProposalCard({ p, state, problem, onApply, onDiscard, onUndo }: { p: Proposal; state: ProposalState; problem?: string; onApply(): void; onDiscard(): void; onUndo(): void }) {
+  return <div data-testid="chat-proposal" data-state={state} className="chat-proposal">
+    <p className="chat-proposal-title text-xs">{p.kind === 'notes' ? t('Suggested change to {title}', { title: p.title }) : p.before === null ? t('Suggested new note: {title}', { title: p.title }) : t('Suggested change to {title}', { title: p.title })}</p>
+    {state === 'proposed' && <pre className="chat-proposal-diff">{lineDiff(p.before, p.after).map((l, k) => l.kind === 'gap'
+      ? <span key={k} data-kind="gap">…{'\n'}</span>
+      : <span key={k} data-kind={l.kind}>{l.text}{'\n'}</span>)}</pre>}
+    {problem && <p role="alert" className="text-xs text-danger">{problemWords(problem)}</p>}
+    <div className="chat-proposal-actions">
+      {state === 'proposed' && <><button type="button" data-testid="proposal-apply" className="workspace-button" onClick={onApply}>{t('Apply')}</button>
+        <button type="button" data-testid="proposal-discard" className="text-action" onClick={onDiscard}>{t('Discard')}</button></>}
+      {state === 'applied' && <><span className="text-xs text-muted">{t('Applied')}</span> <button type="button" data-testid="proposal-undo" className="text-action" onClick={onUndo}>{t('Undo')}</button></>}
+      {state === 'discarded' && <span className="text-xs text-muted">{t('Discarded')}</span>}
+      {state === 'undone' && <span className="text-xs text-muted">{t('Undone')}</span>}
+    </div>
+  </div>
+}
+
+/** ProposalCards wired to main */
+export function TurnProposals({ proposals }: { proposals: Proposal[] }) {
+  const [states, setStates] = useState<Record<string, { state: ProposalState; problem?: string }>>({})
+  const set = (key: string, state: ProposalState, problem?: string) => setStates((s) => ({ ...s, [key]: { state, problem } }))
+  return <>{proposals.map((p) => {
+    const s = states[p.key] ?? { state: 'proposed' as const }
+    return <ProposalCard key={p.key} p={p} state={s.state} problem={s.problem}
+      onApply={() => { void window.yogurt.askWrites.apply(p.key).then((r) => r.ok ? set(p.key, 'applied') : set(p.key, r.problem === 'gone' ? 'discarded' : 'proposed', r.problem === 'gone' ? undefined : r.problem)) }}
+      onDiscard={() => { void window.yogurt.askWrites.discard(p.key).then(() => set(p.key, 'discarded')) }}
+      onUndo={() => { void window.yogurt.askWrites.undo(p.key).then((ok) => set(p.key, ok ? 'undone' : 'applied', ok ? undefined : 'changed')) }} />
+  })}</>
 }

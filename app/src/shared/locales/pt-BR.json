@@ -957,5 +957,16 @@
   "Search memory": "Pesquisar na memória",
   "Searching memory: {what}": "Pesquisando na memória: {what}",
   "Undone": "Desfeito",
-  "Updated memory: {text}": "Memória atualizada: {text}"
+  "Updated memory: {text}": "Memória atualizada: {text}",
+  "Applied": "Aplicado",
+  "Apply": "Aplicar",
+  "Discard": "Descartar",
+  "Discarded": "Descartado",
+  "It changed since Ask suggested this, so nothing was written.": "Isso mudou desde que o Perguntar sugeriu, então nada foi escrito.",
+  "Suggested change to {title}": "Alteração sugerida em {title}",
+  "Suggested new note: {title}": "Nova nota sugerida: {title}",
+  "Suggesting a change to {title}": "Sugerindo uma alteração em {title}",
+  "Suggesting a note: {name}": "Sugerindo uma nota: {name}",
+  "The notes are being written. Try again in a moment.": "As notas estão sendo escritas. Tente de novo em um instante.",
+  "Yogurt couldn’t write this.": "O Yogurt não conseguiu escrever isto."
 }

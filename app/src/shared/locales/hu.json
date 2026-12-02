@@ -923,5 +923,16 @@
   "Search memory": "Keresés a memóriában",
   "Searching memory: {what}": "Keresés a memóriában: {what}",
   "Undone": "Visszavonva",
-  "Updated memory: {text}": "Memória frissítve: {text}"
+  "Updated memory: {text}": "Memória frissítve: {text}",
+  "Applied": "Alkalmazva",
+  "Apply": "Alkalmazás",
+  "Discard": "Elvetés",
+  "Discarded": "Elvetve",
+  "It changed since Ask suggested this, so nothing was written.": "Ez megváltozott a javaslat óta, ezért semmi sem lett beírva.",
+  "Suggested change to {title}": "Javasolt módosítás: {title}",
+  "Suggested new note: {title}": "Javasolt új jegyzet: {title}",
+  "Suggesting a change to {title}": "Módosítás javaslata: {title}",
+  "Suggesting a note: {name}": "Jegyzet javaslata: {name}",
+  "The notes are being written. Try again in a moment.": "A jegyzetek most készülnek. Próbáld újra egy pillanat múlva.",
+  "Yogurt couldn’t write this.": "A Yogurt nem tudta ezt beírni."
 }

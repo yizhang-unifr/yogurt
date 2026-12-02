@@ -972,5 +972,16 @@
   "Search memory": "Искать в памяти",
   "Searching memory: {what}": "Поиск в памяти: {what}",
   "Undone": "Отменено",
-  "Updated memory: {text}": "Память обновлена: {text}"
+  "Updated memory: {text}": "Память обновлена: {text}",
+  "Applied": "Применено",
+  "Apply": "Применить",
+  "Discard": "Отклонить",
+  "Discarded": "Отклонено",
+  "It changed since Ask suggested this, so nothing was written.": "С момента предложения это изменилось, поэтому ничего не записано.",
+  "Suggested change to {title}": "Предлагаемое изменение: {title}",
+  "Suggested new note: {title}": "Предлагаемая новая заметка: {title}",
+  "Suggesting a change to {title}": "Предлагаю изменение: {title}",
+  "Suggesting a note: {name}": "Предлагаю заметку: {name}",
+  "The notes are being written. Try again in a moment.": "Заметки сейчас пишутся. Попробуйте ещё раз через минуту.",
+  "Yogurt couldn’t write this.": "Yogurt не удалось это записать."
 }

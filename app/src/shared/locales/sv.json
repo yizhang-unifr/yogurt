@@ -938,5 +938,16 @@
   "Search memory": "Sök i minnet",
   "Searching memory: {what}": "Söker i minnet: {what}",
   "Undone": "Ångrat",
-  "Updated memory: {text}": "Minnet uppdaterat: {text}"
+  "Updated memory: {text}": "Minnet uppdaterat: {text}",
+  "Applied": "Tillämpat",
+  "Apply": "Tillämpa",
+  "Discard": "Släng",
+  "Discarded": "Slängt",
+  "It changed since Ask suggested this, so nothing was written.": "Det har ändrats sedan Fråga föreslog det, så inget skrevs.",
+  "Suggested change to {title}": "Föreslagen ändring i {title}",
+  "Suggested new note: {title}": "Föreslagen ny anteckning: {title}",
+  "Suggesting a change to {title}": "Föreslår en ändring i {title}",
+  "Suggesting a note: {name}": "Föreslår en anteckning: {name}",
+  "The notes are being written. Try again in a moment.": "Anteckningarna skrivs just nu. Försök igen om en stund.",
+  "Yogurt couldn’t write this.": "Yogurt kunde inte skriva detta."
 }
