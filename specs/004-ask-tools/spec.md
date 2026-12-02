@@ -7,7 +7,7 @@
 ### 现在的 Ask
 
 - 回答之前，Yogurt 先检索一次（`library/retrieve.ts`：向量和关键词），把找到的片段放进提示词，模型据此作答。模型本身**没有任何工具**：它不能再搜一次，不能按日期或人筛选，也不能读整段转写。
-- 模型却常说自己能联网、能跑代码。用 `tool_choice: "none"` 关掉服务端的工具后，Flash 仍然声称有 "Web Search, Code Interpreter"。这是模型的幻觉，和蒸馏数据有关；问它"你是谁"，它也答 Claude。
+- 模型却常说自己能联网、能跑代码。用 `tool_choice: "none"` 关掉服务端的工具后，Flash 仍然声称有 "Web Search, Code Interpreter"。这是模型的幻觉，和蒸馏数据有关；问它"你是谁"，它也自称是别家公司的商用模型。
 
 ### vMLX 的服务端 MCP 工具（2026-12-01 实测）
 
