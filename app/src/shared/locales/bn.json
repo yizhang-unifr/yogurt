@@ -910,5 +910,18 @@
   "{count} steps": {
     "one": "{count}টি ধাপ",
     "other": "{count}টি ধাপ"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "আপনি যে ছোট তথ্য বলেন, প্রশ্ন তা এই কম্পিউটারে মনে রাখে। প্রতিটি উত্তরের নিচে পূর্বাবস্থায় ফেরানোর সুযোগসহ দেখায়।",
+  "Clear all": "সব মুছুন",
+  "Forgetting": "ভুলে যাওয়া হচ্ছে",
+  "Forgot: {text}": "ভুলে গেছে: {text}",
+  "Let Ask remember facts between conversations": "প্রশ্নকে কথোপকথনের মধ্যে তথ্য মনে রাখতে দিন",
+  "Memory": "মেমরি",
+  "Nothing remembered yet.": "এখনও কিছু মনে রাখা হয়নি।",
+  "Remembered: {text}": "মনে রাখা হয়েছে: {text}",
+  "Remembering": "মনে রাখা হচ্ছে",
+  "Search memory": "মেমরিতে খুঁজুন",
+  "Searching memory: {what}": "মেমরিতে খোঁজা হচ্ছে: {what}",
+  "Undone": "পূর্বাবস্থায় ফেরানো হয়েছে",
+  "Updated memory: {text}": "মেমরি আপডেট হয়েছে: {text}"
 }

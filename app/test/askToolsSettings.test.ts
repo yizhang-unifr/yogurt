@@ -6,7 +6,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { hookExternalLlm } from '../src/main/externalLlmIpc'
 import { loadSettings } from '../src/main/settings'
-import { ToolSteps } from '../src/renderer/src/components/AskToolSteps'
+import { MemoryLines, ToolSteps } from '../src/renderer/src/components/AskToolSteps'
+import { MemoryList } from '../src/renderer/src/components/AskMemorySettings'
 import { ExternalLlmForm, type ExternalLlmFormProps } from '../src/renderer/src/components/ExternalLlm'
 import type { ExternalLlmView } from '../src/shared/externalLlm'
 import { stepText } from '../src/shared/askStep'
@@ -23,20 +24,20 @@ describe('the switch', () => {
 
   it('HAR-40: reading meetings is on by default, turns off and on at once (no restart), and ignores anything malformed', async () => {
     hookExternalLlm({ file, env: {}, inUse: undefined, lastError: () => null, relaunch: () => true, ipc })
-    expect(((await call('external-llm:get')) as ExternalLlmView).askTools).toEqual({ meetings: true })
+    expect(((await call('external-llm:get')) as ExternalLlmView).askTools).toEqual({ meetings: true, memory: true })
     const off = await call('external-llm:ask-tools', { meetings: false }) as ExternalLlmView
-    expect(off.askTools).toEqual({ meetings: false })
+    expect(off.askTools).toEqual({ meetings: false, memory: true })
     expect(off.restartNeeded).toBe(false)
     expect(loadSettings(file).askTools).toEqual({ meetings: false })
     await call('external-llm:ask-tools', { meetings: 'no', shell: true })
     expect(loadSettings(file).askTools).toEqual({ meetings: false })
-    await call('external-llm:ask-tools', { meetings: true })
-    expect(loadSettings(file).askTools).toEqual({ meetings: true })
+    await call('external-llm:ask-tools', { meetings: true, memory: false })
+    expect(loadSettings(file).askTools).toEqual({ meetings: true, memory: false })
   })
 })
 
 describe('the form', () => {
-  const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true } }
+  const view: ExternalLlmView = { enabled: true, baseUrl: 'http://127.0.0.1:1234/v1', liveModel: 'small', afterModel: '', hasKey: true, keyFromEnv: false, restartNeeded: false, lastError: null, askTools: { meetings: true, memory: true } }
   const noop = () => {}
   const props = (over: Partial<ExternalLlmFormProps> = {}): ExternalLlmFormProps => ({
     view, form: { enabled: true, baseUrl: view.baseUrl, key: '', liveModel: 'small', afterModel: '' }, models: [], busy: false, test: null, problem: null, restartRefused: false,
@@ -47,8 +48,15 @@ describe('the form', () => {
     expect(out).toContain("Ask's tools")
     expect(out).toMatch(/data-testid="ask-tools-meetings"[^>]*aria-checked="true"|aria-checked="true"[^>]*data-testid="ask-tools-meetings"/)
     expect(out).toContain('Let Ask search and read your meetings')
-    const offed = html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { meetings: false } } })))
+    const offed = html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { meetings: false, memory: true } } })))
     expect(offed).toMatch(/data-testid="ask-tools-meetings"[^>]*aria-checked="false"|aria-checked="false"[^>]*data-testid="ask-tools-meetings"/)
+  })
+  it('HAR-40: memory has its own switch, and its list shows while it is on', () => {
+    const out = html(createElement(ExternalLlmForm, props()))
+    expect(out).toMatch(/data-testid="ask-tools-memory"[^>]*aria-checked="true"|aria-checked="true"[^>]*data-testid="ask-tools-memory"/)
+    expect(out).toContain('Let Ask remember facts between conversations')
+    expect(out).toContain('data-testid="ask-memory"')
+    expect(html(createElement(ExternalLlmForm, props({ view: { ...view, askTools: { meetings: true, memory: false } } })))).not.toContain('data-testid="ask-memory"')
   })
   it('HAR-40: with the server off there are no tool switches', () => {
     expect(html(createElement(ExternalLlmForm, props({ form: { ...props().form, enabled: false } })))).not.toContain('ask-tools-meetings')
@@ -68,5 +76,39 @@ describe('the steps', () => {
     expect(out).toContain('<li>Searching meetings: logistics</li>')
     expect(out).toContain('<li>Checking the time</li>')
     expect(html(createElement(ToolSteps, { steps: [] }))).toBe('')
+  })
+  it('HAR-19: each memory write shows under the answer with Undo, and says when it was undone', () => {
+    const out = html(createElement(MemoryLines, { lines: [{ key: 'm1', kind: 'saved', text: 'Giulia prefers email' }, { key: 'm2', kind: 'forgot', text: 'Old fact' }], undone: new Set(['m2']), onUndo: () => {} }))
+    expect(out).toContain('Remembered: Giulia prefers email')
+    expect(out).toContain('Forgot: Old fact')
+    expect(out).toMatch(/data-testid="memory-undo"[^>]*>Undo</)
+    expect(out).toContain('Undone')
+    expect(out.match(/data-testid="memory-undo"/g)).toHaveLength(1)
+  })
+})
+
+describe('Settings → Memory', () => {
+  const entries = [
+    { id: 2, text: 'Helix renews in March', about: 'Helix', createdAt: 1, updatedAt: 2, source: null },
+    { id: 1, text: 'Giulia prefers email', about: 'Giulia Conti', createdAt: 1, updatedAt: 1, source: null },
+  ]
+  const noop = () => {}
+  const list = (over: Partial<Parameters<typeof MemoryList>[0]> = {}) => html(createElement(MemoryList, { entries, query: '', editing: null, draft: '', busy: false, onQuery: noop, onEdit: noop, onDraft: noop, onSave: noop, onCancel: noop, onRemove: noop, onClear: noop, ...over }))
+  it('HAR-20: lists every entry with whom it is about, with search, edit, delete and clear all', () => {
+    const out = list()
+    expect(out).toContain('Helix renews in March')
+    expect(out).toContain('Giulia Conti')
+    for (const id of ['ask-memory-search', 'ask-memory-edit', 'ask-memory-remove', 'ask-memory-clear']) expect(out).toContain(`data-testid="${id}"`)
+    expect(out.match(/data-testid="ask-memory-entry"/g)).toHaveLength(2)
+  })
+  it('HAR-20: editing an entry shows its text in a field with Save and Cancel', () => {
+    const out = list({ editing: 1, draft: 'Giulia prefers email, never calls' })
+    expect(out).toContain('value="Giulia prefers email, never calls"')
+    expect(out).toContain('data-testid="ask-memory-save"')
+  })
+  it('HAR-20: says when nothing is remembered', () => {
+    const out = list({ entries: [] })
+    expect(out).toContain('Nothing remembered yet.')
+    expect(out).not.toContain('data-testid="ask-memory-clear"')
   })
 })

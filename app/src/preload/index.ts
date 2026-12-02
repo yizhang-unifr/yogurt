@@ -281,6 +281,13 @@ const api: YogurtApi = {
     restart: () => ipcRenderer.invoke('external-llm:restart'),
     askTools: (input) => ipcRenderer.invoke('external-llm:ask-tools', input),
   },
+  askMemory: {
+    list: (query) => ipcRenderer.invoke('ask-memory:list', query),
+    update: (id, text) => ipcRenderer.invoke('ask-memory:update', id, text),
+    remove: (id) => ipcRenderer.invoke('ask-memory:remove', id),
+    clear: () => ipcRenderer.invoke('ask-memory:clear'),
+    undo: (key) => ipcRenderer.invoke('ask-memory:undo', key),
+  },
   backup: {
     status: () => ipcRenderer.invoke('backup:status'),
     export: () => ipcRenderer.invoke('backup:export'),

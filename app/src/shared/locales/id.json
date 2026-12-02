@@ -876,5 +876,18 @@
   "with {person}": "dengan {person}",
   "{count} steps": {
     "other": "{count} langkah"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Tanya menyimpan fakta singkat yang Anda sampaikan, di komputer ini. Masing-masing muncul di bawah jawaban, dengan Urungkan.",
+  "Clear all": "Hapus semua",
+  "Forgetting": "Melupakan",
+  "Forgot: {text}": "Dilupakan: {text}",
+  "Let Ask remember facts between conversations": "Izinkan Tanya mengingat fakta antar percakapan",
+  "Memory": "Memori",
+  "Nothing remembered yet.": "Belum ada yang diingat.",
+  "Remembered: {text}": "Diingat: {text}",
+  "Remembering": "Mengingat",
+  "Search memory": "Cari di memori",
+  "Searching memory: {what}": "Mencari di memori: {what}",
+  "Undone": "Diurungkan",
+  "Updated memory: {text}": "Memori diperbarui: {text}"
 }

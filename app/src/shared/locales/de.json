@@ -925,5 +925,18 @@
   "{count} steps": {
     "one": "{count} Schritt",
     "other": "{count} Schritte"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Fragen merkt sich kurze Fakten, die du nennst, auf diesem Computer. Jede erscheint unter der Antwort, mit Rückgängig.",
+  "Clear all": "Alles löschen",
+  "Forgetting": "Wird vergessen",
+  "Forgot: {text}": "Vergessen: {text}",
+  "Let Ask remember facts between conversations": "Beim Fragen Fakten zwischen Unterhaltungen merken",
+  "Memory": "Gedächtnis",
+  "Nothing remembered yet.": "Noch nichts gemerkt.",
+  "Remembered: {text}": "Gemerkt: {text}",
+  "Remembering": "Wird gemerkt",
+  "Search memory": "Gedächtnis durchsuchen",
+  "Searching memory: {what}": "Gedächtnis wird durchsucht: {what}",
+  "Undone": "Rückgängig gemacht",
+  "Updated memory: {text}": "Gedächtnis aktualisiert: {text}"
 }

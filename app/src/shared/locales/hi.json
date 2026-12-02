@@ -910,5 +910,18 @@
   "{count} steps": {
     "one": "{count} चरण",
     "other": "{count} चरण"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "पूछें आपके बताए छोटे तथ्य इसी कंप्यूटर पर याद रखता है। हर तथ्य जवाब के नीचे पूर्ववत करें के साथ दिखता है।",
+  "Clear all": "सब साफ़ करें",
+  "Forgetting": "भुलाया जा रहा है",
+  "Forgot: {text}": "भुलाया गया: {text}",
+  "Let Ask remember facts between conversations": "पूछें को बातचीत के बीच तथ्य याद रखने दें",
+  "Memory": "मेमोरी",
+  "Nothing remembered yet.": "अभी तक कुछ याद नहीं रखा गया।",
+  "Remembered: {text}": "याद रखा गया: {text}",
+  "Remembering": "याद रखा जा रहा है",
+  "Search memory": "मेमोरी में खोजें",
+  "Searching memory: {what}": "मेमोरी में खोजा जा रहा है: {what}",
+  "Undone": "पूर्ववत किया गया",
+  "Updated memory: {text}": "मेमोरी अपडेट हुई: {text}"
 }

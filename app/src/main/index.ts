@@ -87,6 +87,7 @@ import { createEmbedder } from './library/embedder'
 import { createIndexer } from './library/indexer'
 import { hookConversations } from './library/conversations'
 import { askToolSettings } from './ask/toolbox'
+import { AskMemory, hookAskMemory } from './ask/memory'
 import { hookShare } from './share'
 import { hookBackup } from './backupIpc'
 import { hookAutoExport } from './autoExportIpc'
@@ -980,6 +981,9 @@ app.whenReady().then(() => {
     onMeetingStart(changed)
     onMeetingStop(changed)
   }
+  // Ask's memory, in Yogurt's database (specs/004-ask-tools)
+  const askMemory = new AskMemory(store.db)
+  const askMemoryHook = hookAskMemory({ memory: askMemory })
   // Both Ask surfaces share saved conversations and the same recording-first model queue.
   const conversations = hookConversations({
     store, library, indexer, embedder, queue, model,
@@ -996,6 +1000,7 @@ app.whenReady().then(() => {
       model: () => (external ? modelForPhase(external, !!activeMeeting()) : undefined),
       region: () => app.getLocaleCountryCode() || new Intl.Locale(app.getSystemLocale() || 'en-US').maximize().region || '',
       timeZone: () => Intl.DateTimeFormat().resolvedOptions().timeZone,
+      memory: { store: askMemory, record: askMemoryHook.record },
     },
   })
   const validChips = (value: unknown): value is ContextChip[] => Array.isArray(value) && value.length <= 40 && value.every(c =>

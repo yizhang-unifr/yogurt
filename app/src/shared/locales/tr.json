@@ -910,5 +910,18 @@
   "{count} steps": {
     "one": "{count} adım",
     "other": "{count} adım"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Sor, söylediğiniz kısa bilgileri bu bilgisayarda hatırlar. Her biri yanıtın altında Geri Al ile görünür.",
+  "Clear all": "Tümünü temizle",
+  "Forgetting": "Unutuluyor",
+  "Forgot: {text}": "Unutuldu: {text}",
+  "Let Ask remember facts between conversations": "Sor özelliğinin sohbetler arasında bilgileri hatırlamasına izin ver",
+  "Memory": "Bellek",
+  "Nothing remembered yet.": "Henüz hatırlanan bir şey yok.",
+  "Remembered: {text}": "Hatırlandı: {text}",
+  "Remembering": "Hatırlanıyor",
+  "Search memory": "Bellekte ara",
+  "Searching memory: {what}": "Bellekte aranıyor: {what}",
+  "Undone": "Geri alındı",
+  "Updated memory: {text}": "Bellek güncellendi: {text}"
 }

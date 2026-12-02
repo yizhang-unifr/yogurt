@@ -925,5 +925,18 @@
   "{count} steps": {
     "one": "{count} trinn",
     "other": "{count} trinn"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Spør tar vare på korte fakta du forteller, på denne datamaskinen. Hvert vises under svaret, med Angre.",
+  "Clear all": "Tøm alt",
+  "Forgetting": "Glemmer",
+  "Forgot: {text}": "Glemt: {text}",
+  "Let Ask remember facts between conversations": "La Spør huske fakta mellom samtaler",
+  "Memory": "Minne",
+  "Nothing remembered yet.": "Ingenting husket ennå.",
+  "Remembered: {text}": "Husket: {text}",
+  "Remembering": "Husker",
+  "Search memory": "Søk i minnet",
+  "Searching memory: {what}": "Søker i minnet: {what}",
+  "Undone": "Angret",
+  "Updated memory: {text}": "Minnet er oppdatert: {text}"
 }

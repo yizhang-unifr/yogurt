@@ -959,5 +959,18 @@
     "few": "{count} шага",
     "many": "{count} шагов",
     "other": "{count} шага"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Вопросы запоминают на этом компьютере короткие факты, которые вы сообщаете. Каждый показывается под ответом с кнопкой «Отменить».",
+  "Clear all": "Очистить всё",
+  "Forgetting": "Забываю",
+  "Forgot: {text}": "Забыто: {text}",
+  "Let Ask remember facts between conversations": "Разрешить вопросам помнить факты между разговорами",
+  "Memory": "Память",
+  "Nothing remembered yet.": "Пока ничего не запомнено.",
+  "Remembered: {text}": "Запомнено: {text}",
+  "Remembering": "Запоминаю",
+  "Search memory": "Искать в памяти",
+  "Searching memory: {what}": "Поиск в памяти: {what}",
+  "Undone": "Отменено",
+  "Updated memory: {text}": "Память обновлена: {text}"
 }

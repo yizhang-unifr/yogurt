@@ -910,5 +910,18 @@
   "{count} steps": {
     "one": "{count} lépés",
     "other": "{count} lépés"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "A Kérdezz ezen a számítógépen megjegyzi a neki elmondott rövid tényeket. Mindegyik megjelenik a válasz alatt, visszavonási lehetőséggel.",
+  "Clear all": "Összes törlése",
+  "Forgetting": "Elfelejtés",
+  "Forgot: {text}": "Elfelejtve: {text}",
+  "Let Ask remember facts between conversations": "A Kérdezz megjegyezhet tényeket a beszélgetések között",
+  "Memory": "Memória",
+  "Nothing remembered yet.": "Még nincs semmi megjegyezve.",
+  "Remembered: {text}": "Megjegyezve: {text}",
+  "Remembering": "Megjegyzés",
+  "Search memory": "Keresés a memóriában",
+  "Searching memory: {what}": "Keresés a memóriában: {what}",
+  "Undone": "Visszavonva",
+  "Updated memory: {text}": "Memória frissítve: {text}"
 }

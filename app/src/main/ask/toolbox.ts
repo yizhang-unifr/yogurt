@@ -1,5 +1,6 @@
 import type { Tool } from './harness'
 import { clockTools, meetingTools, type MeetingToolDeps } from './tools'
+import { memoryTools, type AskMemory, type MemoryWrite } from './memory'
 
 /**
  * Which of Ask's tools are on (Settings, HAR-40) and what Ask is told about itself (HAR-41): its model, today, its
@@ -8,9 +9,10 @@ import { clockTools, meetingTools, type MeetingToolDeps } from './tools'
  */
 
 /** as kept in settings.json; a missing switch is its default */
-export type AskToolSettings = { meetings: boolean }
+export type AskToolSettings = { meetings: boolean; memory: boolean }
 export const askToolSettings = (s: { askTools?: Partial<Record<keyof AskToolSettings, unknown>> }): AskToolSettings => ({
   meetings: s.askTools?.meetings !== false,
+  memory: s.askTools?.memory !== false,
 })
 
 /** the instructions and every tool's definition together, at most (HAR-10; pi's four tools take under 1000) */
@@ -31,18 +33,20 @@ export function whoYouAre(o: { model: string; now: number; timeZone: string; too
   ].join(' ')
 }
 
-export type ToolParts = { meetings(): Tool[]; clock(): Tool[] }
+export type ToolParts = { meetings(): Tool[]; clock(): Tool[]; memory?(): Tool[] }
 
 /** the tools that are on and the system message that goes with them; undefined when every tool is off */
 export function askToolbox(o: { settings: AskToolSettings; parts: ToolParts; model: string; now: number; timeZone: string }): { tools: Tool[]; system: string } | undefined {
-  if (!o.settings.meetings) return undefined
-  const tools = [...o.parts.meetings(), ...o.parts.clock()]
+  const memory = o.settings.memory && o.parts.memory ? o.parts.memory() : []
+  if (!o.settings.meetings && !memory.length) return undefined
+  const tools = [...(o.settings.meetings ? o.parts.meetings() : []), ...memory, ...o.parts.clock()]
   const system = [
     whoYouAre({ model: o.model, now: o.now, timeZone: o.timeZone, tools: tools.map((t) => t.name) }),
     '',
     'Using the tools:',
     '- What you were given may already answer the question: then answer without tools.',
-    '- Otherwise search, list or read meetings until you can answer, then answer. Dates are days like 2026-11-24; work out "last week" from today.',
+    '- Otherwise use the tools until you can answer, then answer. Dates are days like 2026-11-24; work out "last week" from today.',
+    ...(memory.length ? ['- Memory: search it when a person or project may have come up before. Save a short fact only when the person tells you one worth keeping, or asks you to remember. Never save passwords, keys or codes.'] : []),
     '- A tool result that starts with "Error:" says what to fix: fix it and call again, or answer from what you have.',
     '- Cite what you found by its [number], as with the parts you were given. Never cite a number you were not given.',
   ].join('\n')
@@ -50,19 +54,27 @@ export function askToolbox(o: { settings: AskToolSettings; parts: ToolParts; mod
 }
 
 /** what Ask needs to know to give its model tools: only an external model has a name (built in, Ask is as it was) */
-export type AskToolDeps = { settings(): AskToolSettings; model(): string | undefined; region(): string; timeZone(): string }
+export type AskToolDeps = { settings(): AskToolSettings; model(): string | undefined; region(): string; timeZone(): string
+  /** Ask's memory and its undo (HAR-18 to HAR-21) */
+  memory?: { store: AskMemory; record(w: MemoryWrite): string } }
+/** a memory write as Ask shows it under the answer: the key undoes it */
+export type MemoryLine = { key: string; kind: MemoryWrite['kind']; text: string }
 
 /**
  * For one question: the toolbox (undefined with every tool off) and, for a prompt without tools, the line saying who
  * Ask is. Nothing at all for the built-in model.
  */
-export function forQuestion(d: Omit<MeetingToolDeps, 'now' | 'timeZone' | 'cite'>, t: AskToolDeps | undefined, now: number, cite?: MeetingToolDeps['cite']): { box?: { tools: Tool[]; system: string }; about?: string } {
+export function forQuestion(d: Omit<MeetingToolDeps, 'now' | 'timeZone' | 'cite'>, t: AskToolDeps | undefined, now: number, cite?: MeetingToolDeps['cite'],
+  o: { source?: string; onMemory?: (line: MemoryLine) => void } = {}): { box?: { tools: Tool[]; system: string }; about?: string } {
   const model = t?.model()
   if (!t || !model) return {}
   const timeZone = t.timeZone()
   const box = askToolbox({
     settings: t.settings(), model, now, timeZone,
-    parts: { meetings: () => meetingTools({ ...d, now: () => now, timeZone, cite }), clock: () => clockTools({ now: () => now, timeZone, region: t.region() }) },
+    parts: {
+      meetings: () => meetingTools({ ...d, now: () => now, timeZone, cite }), clock: () => clockTools({ now: () => now, timeZone, region: t.region() }),
+      ...(t.memory ? { memory: () => memoryTools(t.memory!.store, (w) => o.onMemory?.({ key: t.memory!.record(w), kind: w.kind, text: w.entry.text }), o.source ?? 'Ask') } : {}),
+    },
   })
   return { box, about: whoYouAre({ model, now, timeZone, tools: [] }) }
 }

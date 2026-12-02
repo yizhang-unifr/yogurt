@@ -947,5 +947,18 @@
     "one": "{count} passaggio",
     "many": "{count} passaggi",
     "other": "{count} passaggi"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Chiedi conserva brevi informazioni che gli dai, su questo computer. Ognuna appare sotto la risposta, con Annulla.",
+  "Clear all": "Cancella tutto",
+  "Forgetting": "Dimenticando",
+  "Forgot: {text}": "Dimenticato: {text}",
+  "Let Ask remember facts between conversations": "Consenti a Chiedi di ricordare informazioni tra le conversazioni",
+  "Memory": "Memoria",
+  "Nothing remembered yet.": "Ancora niente in memoria.",
+  "Remembered: {text}": "Ricordato: {text}",
+  "Remembering": "Memorizzazione",
+  "Search memory": "Cerca nella memoria",
+  "Searching memory: {what}": "Ricerca nella memoria: {what}",
+  "Undone": "Annullato",
+  "Updated memory: {text}": "Memoria aggiornata: {text}"
 }

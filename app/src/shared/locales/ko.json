@@ -876,5 +876,18 @@
   "with {person}": "{person} 참석",
   "{count} steps": {
     "other": "{count}단계"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "질문은 알려 준 짧은 사실을 이 컴퓨터에 기억합니다. 각 항목은 답변 아래에 실행 취소와 함께 표시됩니다.",
+  "Clear all": "모두 지우기",
+  "Forgetting": "잊는 중",
+  "Forgot: {text}": "잊음: {text}",
+  "Let Ask remember facts between conversations": "질문이 대화 사이에 사실을 기억하도록 허용",
+  "Memory": "메모리",
+  "Nothing remembered yet.": "아직 기억한 내용이 없습니다.",
+  "Remembered: {text}": "기억함: {text}",
+  "Remembering": "기억하는 중",
+  "Search memory": "메모리 검색",
+  "Searching memory: {what}": "메모리 검색 중: {what}",
+  "Undone": "실행 취소됨",
+  "Updated memory: {text}": "메모리 업데이트됨: {text}"
 }

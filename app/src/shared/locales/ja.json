@@ -876,5 +876,18 @@
   "with {person}": "{person}と",
   "{count} steps": {
     "other": "{count} ステップ"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "質問は、あなたが伝えた短い事実をこのコンピュータに保存します。各項目は回答の下に表示され、取り消せます。",
+  "Clear all": "すべて消去",
+  "Forgetting": "忘れています",
+  "Forgot: {text}": "忘れました：{text}",
+  "Let Ask remember facts between conversations": "会話をまたいで質問が事実を覚えられるようにする",
+  "Memory": "メモリ",
+  "Nothing remembered yet.": "まだ何も覚えていません。",
+  "Remembered: {text}": "覚えました：{text}",
+  "Remembering": "覚えています",
+  "Search memory": "メモリを検索",
+  "Searching memory: {what}": "メモリを検索中：{what}",
+  "Undone": "取り消しました",
+  "Updated memory: {text}": "メモリを更新しました：{text}"
 }

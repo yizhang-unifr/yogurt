@@ -1123,3 +1123,11 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .chat-tool-steps { margin-top: 6px; }
 .chat-tool-steps summary { cursor: pointer; width: fit-content; }
 .chat-tool-steps ul { margin: 4px 0 0 18px; list-style: disc; }
+
+/* what Ask remembered (specs/004-ask-tools) */
+.chat-memory { margin-top: 6px; display: grid; gap: 2px; }
+.chat-memory .text-action { margin-left: 6px; }
+.ask-memory-body { display: grid; gap: 8px; width: 100%; }
+.ask-memory-list { display: grid; gap: 6px; max-height: 280px; overflow: auto; }
+.ask-memory-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.ask-memory-text { flex: 1 1 auto; }

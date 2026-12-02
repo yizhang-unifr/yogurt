@@ -944,5 +944,18 @@
     "one": "{count} etapa",
     "many": "{count} etapas",
     "other": "{count} etapas"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "O Perguntar guarda fatos curtos que você conta, neste computador. Cada um aparece abaixo da resposta, com Desfazer.",
+  "Clear all": "Limpar tudo",
+  "Forgetting": "Esquecendo",
+  "Forgot: {text}": "Esquecido: {text}",
+  "Let Ask remember facts between conversations": "Deixar o Perguntar lembrar fatos entre conversas",
+  "Memory": "Memória",
+  "Nothing remembered yet.": "Nada lembrado ainda.",
+  "Remembered: {text}": "Lembrado: {text}",
+  "Remembering": "Lembrando",
+  "Search memory": "Pesquisar na memória",
+  "Searching memory: {what}": "Pesquisando na memória: {what}",
+  "Undone": "Desfeito",
+  "Updated memory: {text}": "Memória atualizada: {text}"
 }

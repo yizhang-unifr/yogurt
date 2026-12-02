@@ -16,7 +16,7 @@ export type ExternalLlmView = {
   restartNeeded: boolean
   lastError: { kind: RemoteLlmErrorKind; at: number } | null
   /** Ask's own tools, each on or off (specs/004-ask-tools, HAR-40): saved at once, no restart */
-  askTools: { meetings: boolean }
+  askTools: { meetings: boolean; memory: boolean }
 }
 /** key: a new one; empty or left out keeps the saved one. removeKey: forget the saved one */
 export type ExternalLlmInput = { enabled: boolean; baseUrl: string; liveModel: string; afterModel: string; key?: string; removeKey?: boolean }

@@ -233,6 +233,14 @@ export type YogurtApi = {
     /** Ask's tools on or off, saved at once (specs/004-ask-tools) */
     askTools(input: Partial<ExternalLlmView['askTools']>): Promise<ExternalLlmView>
   }
+  /** Ask's memory (specs/004-ask-tools): Settings → Memory, and Undo under an answer */
+  askMemory: {
+    list(query?: string): Promise<Array<{ id: number; text: string; about: string | null; createdAt: number; updatedAt: number; source: string | null }>>
+    update(id: number, text: string): Promise<boolean>
+    remove(id: number): Promise<boolean>
+    clear(): Promise<number>
+    undo(key: string): Promise<boolean>
+  }
   backup: {
     /** import waits while a meeting records */
     status(): Promise<{ recording: boolean }>
@@ -534,7 +542,9 @@ export type LibrarySource = {
 export type AskStep = { kind: 'loading' | 'searching' | 'reading' | 'tool'; title?: string; meetings?: number; /** tool: what it is doing, already in the person's language (specs/004-ask-tools) */ label?: string }
 export type ConversationTurn = { id: number; question: string; answer: string; scope?: ContextTarget[]; status: ChatTurn['status']; sources: LibrarySource[]; step?: AskStep
   /** the tools Ask used for this answer, one line each (specs/004-ask-tools, HAR-39); only while the conversation is open */
-  toolSteps?: string[] }
+  toolSteps?: string[]
+  /** what Ask remembered or forgot for this answer, each with the key that undoes it (HAR-19) */
+  memoryWrites?: Array<{ key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }> }
 export type ConversationView = {
   waitsForTranscript?: boolean
   id: string; title: string; chips: ContextTarget[]; draft: string; draftChips: ContextTarget[]; firstChips: ContextTarget[] | null; turns: ConversationTurn[]

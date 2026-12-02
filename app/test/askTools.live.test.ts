@@ -25,7 +25,7 @@ describe.skipIf(!url || !model)('Ask with tools (live)', () => {
       step: (a) => `Searching meetings: ${a.query}`,
       run: async (a) => { searched.push(a); return '[1] Q1 logistics pilot · 2026-11-24 (id: m1)\nGiulia Conti: I will update the onboarding deck with the Helix process before Wednesday.' },
     }
-    const box = askToolbox({ settings: { meetings: true }, model: model!, now: Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    const box = askToolbox({ settings: { meetings: true, memory: false }, model: model!, now: Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       parts: { meetings: () => [search], clock: () => clockTools({ now: () => Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, region: 'CH' }) } })!
     const steps: string[] = []
     const t0 = performance.now()

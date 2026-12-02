@@ -928,5 +928,18 @@
   "{count} steps": {
     "one": "{count} βήμα",
     "other": "{count} βήματα"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Οι ερωτήσεις κρατούν σύντομα στοιχεία που τους λέτε, σε αυτόν τον υπολογιστή. Το καθένα εμφανίζεται κάτω από την απάντηση, με Αναίρεση.",
+  "Clear all": "Διαγραφή όλων",
+  "Forgetting": "Γίνεται διαγραφή από τη μνήμη",
+  "Forgot: {text}": "Ξεχάστηκε: {text}",
+  "Let Ask remember facts between conversations": "Να θυμούνται οι ερωτήσεις στοιχεία ανάμεσα στις συνομιλίες",
+  "Memory": "Μνήμη",
+  "Nothing remembered yet.": "Δεν υπάρχει τίποτα στη μνήμη ακόμη.",
+  "Remembered: {text}": "Απομνημονεύτηκε: {text}",
+  "Remembering": "Γίνεται απομνημόνευση",
+  "Search memory": "Αναζήτηση στη μνήμη",
+  "Searching memory: {what}": "Αναζήτηση στη μνήμη: {what}",
+  "Undone": "Αναιρέθηκε",
+  "Updated memory: {text}": "Η μνήμη ενημερώθηκε: {text}"
 }

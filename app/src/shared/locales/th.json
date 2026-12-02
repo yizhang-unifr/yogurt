@@ -876,5 +876,18 @@
   "with {person}": "กับ {person}",
   "{count} steps": {
     "other": "{count} ขั้นตอน"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "การถามจะจำข้อเท็จจริงสั้นๆ ที่คุณบอกไว้ในคอมพิวเตอร์เครื่องนี้ แต่ละรายการจะแสดงใต้คำตอบพร้อมปุ่มเลิกทำ",
+  "Clear all": "ล้างทั้งหมด",
+  "Forgetting": "กำลังลืม",
+  "Forgot: {text}": "ลืมแล้ว: {text}",
+  "Let Ask remember facts between conversations": "ให้การถามจำข้อเท็จจริงข้ามการสนทนา",
+  "Memory": "ความจำ",
+  "Nothing remembered yet.": "ยังไม่มีสิ่งที่จำไว้",
+  "Remembered: {text}": "จำแล้ว: {text}",
+  "Remembering": "กำลังจำ",
+  "Search memory": "ค้นหาในความจำ",
+  "Searching memory: {what}": "กำลังค้นหาในความจำ: {what}",
+  "Undone": "เลิกทำแล้ว",
+  "Updated memory: {text}": "อัปเดตความจำแล้ว: {text}"
 }

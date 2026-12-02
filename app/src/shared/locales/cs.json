@@ -962,5 +962,18 @@
     "few": "{count} kroky",
     "many": "{count} kroku",
     "other": "{count} kroků"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Dotazy si na tomto počítači pamatují krátká fakta, která jim řeknete. Každé se zobrazí pod odpovědí s možností Zpět.",
+  "Clear all": "Vymazat vše",
+  "Forgetting": "Zapomínám",
+  "Forgot: {text}": "Zapomenuto: {text}",
+  "Let Ask remember facts between conversations": "Povolit dotazům pamatovat si fakta mezi konverzacemi",
+  "Memory": "Paměť",
+  "Nothing remembered yet.": "Zatím si nic nepamatuji.",
+  "Remembered: {text}": "Zapamatováno: {text}",
+  "Remembering": "Zapamatovávám",
+  "Search memory": "Hledat v paměti",
+  "Searching memory: {what}": "Hledám v paměti: {what}",
+  "Undone": "Vráceno",
+  "Updated memory: {text}": "Paměť upravena: {text}"
 }

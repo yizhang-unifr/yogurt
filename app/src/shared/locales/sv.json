@@ -925,5 +925,18 @@
   "{count} steps": {
     "one": "{count} steg",
     "other": "{count} steg"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Fråga sparar korta fakta som du berättar, på den här datorn. Varje visas under svaret, med Ångra.",
+  "Clear all": "Rensa allt",
+  "Forgetting": "Glömmer",
+  "Forgot: {text}": "Glömt: {text}",
+  "Let Ask remember facts between conversations": "Låt Fråga minnas fakta mellan samtal",
+  "Memory": "Minne",
+  "Nothing remembered yet.": "Inget sparat ännu.",
+  "Remembered: {text}": "Sparat: {text}",
+  "Remembering": "Sparar",
+  "Search memory": "Sök i minnet",
+  "Searching memory: {what}": "Söker i minnet: {what}",
+  "Undone": "Ångrat",
+  "Updated memory: {text}": "Minnet uppdaterat: {text}"
 }

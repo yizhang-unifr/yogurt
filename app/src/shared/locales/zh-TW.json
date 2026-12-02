@@ -876,5 +876,18 @@
   "with {person}": "{person} 參加",
   "{count} steps": {
     "other": "{count} 個步驟"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "提問會在這台電腦上記住你告訴它的簡短資訊。每一則都顯示在回答下方，可以復原。",
+  "Clear all": "全部清除",
+  "Forgetting": "正在忘記",
+  "Forgot: {text}": "已忘記：{text}",
+  "Let Ask remember facts between conversations": "允許提問在對話之間記住資訊",
+  "Memory": "記憶",
+  "Nothing remembered yet.": "還沒有記住任何內容。",
+  "Remembered: {text}": "已記住：{text}",
+  "Remembering": "正在記住",
+  "Search memory": "搜尋記憶",
+  "Searching memory: {what}": "正在搜尋記憶：{what}",
+  "Undone": "已復原",
+  "Updated memory: {text}": "已更新記憶：{text}"
 }

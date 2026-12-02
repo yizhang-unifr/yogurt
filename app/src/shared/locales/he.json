@@ -938,5 +938,18 @@
     "one": "שלב אחד",
     "two": "{count} שלבים",
     "other": "{count} שלבים"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "השאלות שומרות עובדות קצרות שסיפרת להן, במחשב הזה. כל אחת מופיעה מתחת לתשובה, עם ביטול.",
+  "Clear all": "ניקוי הכול",
+  "Forgetting": "שוכח",
+  "Forgot: {text}": "נשכח: {text}",
+  "Let Ask remember facts between conversations": "לאפשר לשאלות לזכור עובדות בין שיחות",
+  "Memory": "זיכרון",
+  "Nothing remembered yet.": "עדיין לא נשמר כלום.",
+  "Remembered: {text}": "נשמר: {text}",
+  "Remembering": "שומר בזיכרון",
+  "Search memory": "חיפוש בזיכרון",
+  "Searching memory: {what}": "מחפש בזיכרון: {what}",
+  "Undone": "בוטל",
+  "Updated memory: {text}": "הזיכרון עודכן: {text}"
 }

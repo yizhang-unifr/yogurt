@@ -4,6 +4,7 @@ import { problemText, type ExternalLlmProblem, type ExternalLlmTest, type Extern
 import { ChevronDown } from './Icons'
 import { LoadingContent } from './LoadingContent'
 import { SettingsToggle } from './SettingsToggle'
+import { AskMemorySettings } from './AskMemorySettings'
 
 /**
  * Settings → Recording & notes → Local AI server (specs/001-local-llm, LLM-16 to LLM-20): summaries and answers from a
@@ -131,6 +132,15 @@ export function ExternalLlmForm(p: ExternalLlmFormProps) {
         <SettingsToggle id="ask-tools-meetings" data-testid="ask-tools-meetings" role="switch" aria-checked={view.askTools.meetings} aria-describedby="ask-tools-meetings-description"
           aria-label={t('Let Ask search and read your meetings')} disabled={p.busy} className="settings-toggle" onClick={() => p.onAskTools({ meetings: !view.askTools.meetings })}><span className="settings-toggle-knob" /></SettingsToggle>
       </div>}
+      {form.enabled && <div className="settings-row">
+        <div className="settings-row-copy">
+          <label htmlFor="ask-tools-memory" className="settings-label">{t('Let Ask remember facts between conversations')}</label>
+          <p id="ask-tools-memory-description" className="settings-description">{t('Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.')}</p>
+        </div>
+        <SettingsToggle id="ask-tools-memory" data-testid="ask-tools-memory" role="switch" aria-checked={view.askTools.memory} aria-describedby="ask-tools-memory-description"
+          disabled={p.busy} className="settings-toggle" onClick={() => p.onAskTools({ memory: !view.askTools.memory })}><span className="settings-toggle-knob" /></SettingsToggle>
+      </div>}
+      {form.enabled && view.askTools.memory && <AskMemorySettings />}
     </div>
   )
 }

@@ -941,5 +941,18 @@
     "one": "{count} paso",
     "many": "{count} pasos",
     "other": "{count} pasos"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Preguntar guarda datos breves que le cuentes, en este ordenador. Cada uno aparece bajo la respuesta, con Deshacer.",
+  "Clear all": "Borrar todo",
+  "Forgetting": "Olvidando",
+  "Forgot: {text}": "Olvidado: {text}",
+  "Let Ask remember facts between conversations": "Permitir que Preguntar recuerde datos entre conversaciones",
+  "Memory": "Memoria",
+  "Nothing remembered yet.": "Aún no hay nada recordado.",
+  "Remembered: {text}": "Recordado: {text}",
+  "Remembering": "Recordando",
+  "Search memory": "Buscar en la memoria",
+  "Searching memory: {what}": "Buscando en la memoria: {what}",
+  "Undone": "Deshecho",
+  "Updated memory: {text}": "Memoria actualizada: {text}"
 }

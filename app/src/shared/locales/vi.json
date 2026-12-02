@@ -876,5 +876,18 @@
   "with {person}": "với {person}",
   "{count} steps": {
     "other": "{count} bước"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Hỏi ghi nhớ những thông tin ngắn bạn cho biết, trên máy tính này. Mỗi mục hiện dưới câu trả lời, kèm Hoàn tác.",
+  "Clear all": "Xóa tất cả",
+  "Forgetting": "Đang quên",
+  "Forgot: {text}": "Đã quên: {text}",
+  "Let Ask remember facts between conversations": "Cho phép Hỏi ghi nhớ thông tin giữa các cuộc trò chuyện",
+  "Memory": "Bộ nhớ",
+  "Nothing remembered yet.": "Chưa ghi nhớ gì.",
+  "Remembered: {text}": "Đã ghi nhớ: {text}",
+  "Remembering": "Đang ghi nhớ",
+  "Search memory": "Tìm trong bộ nhớ",
+  "Searching memory: {what}": "Đang tìm trong bộ nhớ: {what}",
+  "Undone": "Đã hoàn tác",
+  "Updated memory: {text}": "Đã cập nhật bộ nhớ: {text}"
 }

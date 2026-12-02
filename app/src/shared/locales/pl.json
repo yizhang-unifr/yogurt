@@ -967,5 +967,18 @@
     "few": "{count} kroki",
     "many": "{count} kroków",
     "other": "{count} kroku"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Pytania zapamiętują na tym komputerze krótkie fakty, które im podasz. Każdy pojawia się pod odpowiedzią z opcją Cofnij.",
+  "Clear all": "Wyczyść wszystko",
+  "Forgetting": "Zapominanie",
+  "Forgot: {text}": "Zapomniano: {text}",
+  "Let Ask remember facts between conversations": "Pozwól pytaniom pamiętać fakty między rozmowami",
+  "Memory": "Pamięć",
+  "Nothing remembered yet.": "Jeszcze nic nie zapamiętano.",
+  "Remembered: {text}": "Zapamiętano: {text}",
+  "Remembering": "Zapamiętywanie",
+  "Search memory": "Szukaj w pamięci",
+  "Searching memory: {what}": "Szukanie w pamięci: {what}",
+  "Undone": "Cofnięto",
+  "Updated memory: {text}": "Zaktualizowano pamięć: {text}"
 }

@@ -876,5 +876,18 @@
   "with {person}": "{person} 参加",
   "{count} steps": {
     "other": "{count} 个步骤"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "提问会在这台电脑上记住你告诉它的简短信息。每一条都显示在回答下方，可以撤销。",
+  "Clear all": "全部清除",
+  "Forgetting": "正在忘记",
+  "Forgot: {text}": "已忘记：{text}",
+  "Let Ask remember facts between conversations": "允许提问在对话之间记住信息",
+  "Memory": "记忆",
+  "Nothing remembered yet.": "还没有记住任何内容。",
+  "Remembered: {text}": "已记住：{text}",
+  "Remembering": "正在记住",
+  "Search memory": "搜索记忆",
+  "Searching memory: {what}": "正在搜索记忆：{what}",
+  "Undone": "已撤销",
+  "Updated memory: {text}": "已更新记忆：{text}"
 }

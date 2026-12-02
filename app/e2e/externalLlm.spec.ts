@@ -78,6 +78,15 @@ test("turns Ask's tools off and on", async ({}, info) => {
     await sw.click()
     await expect(sw).toHaveAttribute('aria-checked', 'true')
     expect(JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).askTools).toEqual({ meetings: true })
+    // memory (HAR-20): on by default, with its list; off hides the list
+    const memory = page.getByTestId('ask-tools-memory')
+    await expect(memory).toHaveAttribute('aria-checked', 'true')
+    await expect(page.getByTestId('ask-memory')).toContainText('Nothing remembered yet.')
+    await page.getByTestId('external-llm').screenshot({ path: info.outputPath('ask-memory.png') })
+    await memory.click()
+    await expect(memory).toHaveAttribute('aria-checked', 'false')
+    await expect(page.getByTestId('ask-memory')).toHaveCount(0)
+    expect(JSON.parse(readFileSync(join(root, 'settings.json'), 'utf8')).askTools).toEqual({ meetings: true, memory: false })
   } finally {
     await app.close()
   }

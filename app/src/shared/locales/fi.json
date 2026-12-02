@@ -931,5 +931,18 @@
   "{count} steps": {
     "one": "{count} vaihe",
     "other": "{count} vaihetta"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Kysy muistaa lyhyitä asioita, jotka kerrot sille, tällä tietokoneella. Jokainen näkyy vastauksen alla, ja sen voi kumota.",
+  "Clear all": "Tyhjennä kaikki",
+  "Forgetting": "Unohdetaan",
+  "Forgot: {text}": "Unohdettu: {text}",
+  "Let Ask remember facts between conversations": "Anna Kysy-toiminnon muistaa asioita keskustelujen välillä",
+  "Memory": "Muisti",
+  "Nothing remembered yet.": "Ei vielä mitään muistissa.",
+  "Remembered: {text}": "Muistettu: {text}",
+  "Remembering": "Muistetaan",
+  "Search memory": "Hae muistista",
+  "Searching memory: {what}": "Haetaan muistista: {what}",
+  "Undone": "Kumottu",
+  "Updated memory: {text}": "Muisti päivitetty: {text}"
 }

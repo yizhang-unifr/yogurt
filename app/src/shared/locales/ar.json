@@ -993,5 +993,18 @@
     "few": "{count} خطوات",
     "many": "{count} خطوة",
     "other": "{count} خطوة"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "يحتفظ «اسأل» بحقائق قصيرة تخبره بها، على هذا الكمبيوتر. تظهر كل واحدة تحت الإجابة مع خيار التراجع.",
+  "Clear all": "مسح الكل",
+  "Forgetting": "جارٍ النسيان",
+  "Forgot: {text}": "تم النسيان: {text}",
+  "Let Ask remember facts between conversations": "السماح لـ«اسأل» بتذكّر الحقائق بين المحادثات",
+  "Memory": "الذاكرة",
+  "Nothing remembered yet.": "لا شيء محفوظ بعد.",
+  "Remembered: {text}": "تم التذكّر: {text}",
+  "Remembering": "جارٍ التذكّر",
+  "Search memory": "البحث في الذاكرة",
+  "Searching memory: {what}": "جارٍ البحث في الذاكرة: {what}",
+  "Undone": "تم التراجع",
+  "Updated memory: {text}": "تم تحديث الذاكرة: {text}"
 }

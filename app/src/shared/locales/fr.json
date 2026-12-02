@@ -944,5 +944,18 @@
     "one": "{count} étape",
     "many": "{count} étapes",
     "other": "{count} étapes"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Demander garde de courts faits que vous lui donnez, sur cet ordinateur. Chacun s’affiche sous la réponse, avec Annuler.",
+  "Clear all": "Tout effacer",
+  "Forgetting": "Oubli en cours",
+  "Forgot: {text}": "Oublié : {text}",
+  "Let Ask remember facts between conversations": "Laisser Demander retenir des faits d’une conversation à l’autre",
+  "Memory": "Mémoire",
+  "Nothing remembered yet.": "Rien en mémoire pour l’instant.",
+  "Remembered: {text}": "Retenu : {text}",
+  "Remembering": "Mémorisation",
+  "Search memory": "Rechercher dans la mémoire",
+  "Searching memory: {what}": "Recherche dans la mémoire : {what}",
+  "Undone": "Annulé",
+  "Updated memory: {text}": "Mémoire mise à jour : {text}"
 }

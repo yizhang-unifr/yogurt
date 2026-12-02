@@ -81,7 +81,7 @@ export function hookExternalLlm(d: { file: string; env: Record<string, string | 
   // Ask's tools (specs/004-ask-tools, HAR-40): read for each question, so saved at once; only known switches, only true or false
   ipc.handle('external-llm:ask-tools', (_e, input: unknown) => {
     const i = (input ?? {}) as Record<string, unknown>
-    if (typeof i.meetings === 'boolean') updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, meetings: i.meetings } })
+    for (const k of ['meetings', 'memory'] as const) if (typeof i[k] === 'boolean') updateSettings(d.file, { askTools: { ...loadSettings(d.file).askTools, [k]: i[k] } })
     return view()
   })
 }

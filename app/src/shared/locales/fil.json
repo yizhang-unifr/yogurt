@@ -925,5 +925,18 @@
   "{count} steps": {
     "one": "{count} hakbang",
     "other": "{count} hakbang"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Itinatabi ng Magtanong ang maiikling impormasyong sinasabi mo, sa computer na ito. Lumalabas ang bawat isa sa ilalim ng sagot, may I-undo.",
+  "Clear all": "I-clear lahat",
+  "Forgetting": "Kinakalimutan",
+  "Forgot: {text}": "Kinalimutan: {text}",
+  "Let Ask remember facts between conversations": "Hayaang tandaan ng Magtanong ang mga impormasyon sa pagitan ng mga usapan",
+  "Memory": "Memorya",
+  "Nothing remembered yet.": "Wala pang naaalala.",
+  "Remembered: {text}": "Naalala: {text}",
+  "Remembering": "Inaalala",
+  "Search memory": "Maghanap sa memorya",
+  "Searching memory: {what}": "Hinahanap sa memorya: {what}",
+  "Undone": "Na-undo",
+  "Updated memory: {text}": "Na-update ang memorya: {text}"
 }

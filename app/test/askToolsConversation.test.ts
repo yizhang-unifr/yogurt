@@ -11,6 +11,7 @@ import type { Llm } from '../src/main/notes/enhance'
 import { FakeEngine } from '../src/main/notes/fake'
 import { createQueue } from '../src/main/notes/queue'
 import { openStore, type Store } from '../src/main/store'
+import { AskMemory, hookAskMemory } from '../src/main/ask/memory'
 
 // specs/004-ask-tools: Ask with its tools, end to end through the conversations (model scripted). All made up.
 const dirs: string[] = []
@@ -22,7 +23,7 @@ afterEach(() => {
 const now = new Date(2026, 10, 4, 15, 30).getTime()
 
 type Script = Array<(req: TurnRequest) => TurnResult>
-async function rig(o: { script?: Script; meetingsOn?: boolean; turn?: boolean; queue?: ReturnType<typeof createQueue> } = {}) {
+async function rig(o: { script?: Script; meetingsOn?: boolean; memoryOn?: boolean; turn?: boolean; queue?: ReturnType<typeof createQueue> } = {}) {
   const d = mkdtempSync(join(tmpdir(), 'yogurt-asktools-c-')); dirs.push(d)
   const store = openStore(join(d, 'yogurt.db')); stores.push(store)
   const library = new Library(store.db)
@@ -52,12 +53,15 @@ async function rig(o: { script?: Script; meetingsOn?: boolean; turn?: boolean; q
       },
     }),
   }
+  const memory = new AskMemory(store.db)
+  const handlers = new Map<string, (e: unknown, ...a: unknown[]) => unknown>()
+  const memoryHook = hookAskMemory({ memory, ipc: { handle: (ch, f) => { handlers.set(ch, f) } } })
   const chats = hookConversations({
     store, library, indexer, embedder, queue, model: { llm: async () => llm }, send: () => {}, sendList: () => {},
     waitsForMeeting: () => false, waitsForModel: () => false, now: () => now,
-    tools: { settings: () => ({ meetings: o.meetingsOn ?? true }), model: () => 'Qwen3.8-27B', region: () => 'CH', timeZone: () => 'Europe/Zurich' },
+    tools: { settings: () => ({ meetings: o.meetingsOn ?? true, memory: o.memoryOn ?? true }), model: () => 'Qwen3.8-27B', region: () => 'CH', timeZone: () => 'Europe/Zurich', memory: { store: memory, record: memoryHook.record } },
   })
-  return { store, library, chats, sent, prompts, pricing, launch, queue }
+  return { store, library, chats, sent, prompts, pricing, launch, queue, memory, undo: (key: string) => handlers.get('ask-memory:undo')!({}, key) }
 }
 const call = (name: string, args: unknown) => ({ id: `c_${name}`, name, arguments: JSON.stringify(args) })
 const toolResult = (req: TurnRequest) => req.messages.filter((m) => m.role === 'tool').map((m) => m.content).join('\n')
@@ -81,7 +85,7 @@ describe('Ask with tools', () => {
     expect(found).toContain('The site goes live on Tuesday.')
     // the model was told who it is and what its tools are (HAR-41), and offered them
     expect(t.sent[0].messages[0]).toMatchObject({ role: 'system', content: expect.stringContaining('Qwen3.8-27B') })
-    expect(t.sent[0].tools.map((x) => x.name)).toEqual(['search_meetings', 'list_meetings', 'read_meeting', 'now', 'location'])
+    expect(t.sent[0].tools.map((x) => x.name)).toEqual(['search_meetings', 'list_meetings', 'read_meeting', 'memory_search', 'memory_save', 'memory_forget', 'now', 'location'])
     expect(t.prompts).toEqual([])
   })
   it('HAR-39: each step shows while it runs and stays listed with the answer', async () => {
@@ -107,7 +111,7 @@ describe('Ask with tools', () => {
     expect(t.sent[0].messages.at(-1)).toMatchObject({ role: 'user', content: expect.stringContaining('Twenty dollars a seat') })
   })
   it('HAR-40: with the tools off, Ask answers the way it did, and still knows its model and the day (HAR-41)', async () => {
-    const t = await rig({ meetingsOn: false })
+    const t = await rig({ meetingsOn: false, memoryOn: false })
     const { id, done } = t.chats.ask(null, 'What did Tarun say about the price?')
     await done
     expect(t.chats.view(id)!.turns[0].answer).toBe('Plain answer.')
@@ -150,5 +154,23 @@ describe('Ask with tools', () => {
     await done
     expect(t.sent).toHaveLength(2)
     expect(t.chats.view(id)!.turns[0]).toMatchObject({ status: 'done', answer: 'After the meeting.' })
+  })
+  it('HAR-19: what Ask remembers shows under the answer, can be undone, and is found again in a later conversation', async () => {
+    const t = await rig({ script: [
+      () => ({ text: '', calls: [call('memory_save', { text: 'Giulia prefers email over calls', about: 'Giulia Conti' })] }),
+      () => ({ text: 'Noted.', calls: [] }),
+      () => ({ text: '', calls: [call('memory_search', { about: 'Giulia Conti' })] }),
+      (req) => ({ text: toolResult(req).includes('email') ? 'Email her.' : 'No idea.', calls: [] }),
+    ] })
+    const first = t.chats.ask(null, 'Remember that Giulia prefers email over calls.')
+    await first.done
+    const turn = t.chats.view(first.id)!.turns[0]
+    expect(turn.memoryWrites).toEqual([{ key: expect.any(String), kind: 'saved', text: 'Giulia prefers email over calls' }])
+    expect(t.memory.list()).toEqual([expect.objectContaining({ text: 'Giulia prefers email over calls', about: 'Giulia Conti', source: expect.stringContaining(first.id) })])
+    const second = t.chats.ask(null, 'How should I contact Giulia?')
+    await second.done
+    expect(t.chats.view(second.id)!.turns[0].answer).toBe('Email her.')
+    expect(await t.undo(turn.memoryWrites![0].key)).toBe(true)
+    expect(t.memory.list()).toEqual([])
   })
 })

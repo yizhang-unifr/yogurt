@@ -144,8 +144,10 @@ export function hookConversations(p: Deps) {
       if (wait <= 0) flush(); else timer = setTimeout(flush, wait)
     }
     let written = '', completed: string | undefined
+    // what Ask remembers shows under the answer as it happens, with its undo (specs/004-ask-tools, HAR-19)
+    const memoryOpts = { source: `conversation ${cid}`, onMemory: (line: { key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }) => { turn.memoryWrites = [...(turn.memoryWrites ?? []), line]; later() } }
     const job = single ? (async () => {
-      for await (const text of askMeeting({ ...p, questionTools: (at) => forQuestion(p, p.tools, at) }, single, question, history, {
+      for await (const text of askMeeting({ ...p, questionTools: (at) => forQuestion(p, p.tools, at, undefined, memoryOpts) }, single, question, history, {
         signal: ac.signal,
         onStart: () => { p.library.startTurn(turn.id); turn.status = 'answering'; later() },
         onStep: (step) => { turn.step = step; if (step.kind === 'tool' && step.label) (turn.toolSteps ??= []).push(step.label); later() },
@@ -186,7 +188,7 @@ export function hookConversations(p: Deps) {
           if (!over) flush()
           return n
         }
-        const asked = forQuestion(p, p.tools, now(), cite)
+        const asked = forQuestion(p, p.tools, now(), cite, memoryOpts)
         const box = llm.turn ? asked.box : undefined
         const fitted = await fit(llm, got.items, question, history, spelling, box ? Math.min(16_000, Math.floor(llm.contextSize / 4)) : 0)
         const items = byMeeting(fitted.items), recent = fitted.history

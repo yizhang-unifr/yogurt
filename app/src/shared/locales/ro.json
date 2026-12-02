@@ -945,5 +945,18 @@
     "one": "{count} pas",
     "few": "{count} pași",
     "other": "{count} de pași"
-  }
+  },
+  "Ask keeps short facts you tell it, on this computer. Each one shows under the answer, with Undo.": "Întrebările păstrează pe acest computer scurte informații pe care le spui. Fiecare apare sub răspuns, cu Anulează.",
+  "Clear all": "Șterge tot",
+  "Forgetting": "Se uită",
+  "Forgot: {text}": "Uitat: {text}",
+  "Let Ask remember facts between conversations": "Permite întrebărilor să rețină informații între conversații",
+  "Memory": "Memorie",
+  "Nothing remembered yet.": "Nimic reținut încă.",
+  "Remembered: {text}": "Reținut: {text}",
+  "Remembering": "Se reține",
+  "Search memory": "Caută în memorie",
+  "Searching memory: {what}": "Se caută în memorie: {what}",
+  "Undone": "Anulat",
+  "Updated memory: {text}": "Memorie actualizată: {text}"
 }
