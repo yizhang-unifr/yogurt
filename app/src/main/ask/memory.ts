@@ -98,7 +98,7 @@ const line = (e: MemoryEntry) => `id ${e.id}${e.about ? ` · about ${e.about}` :
 export function memoryTools(mem: AskMemory, onWrite: (w: MemoryWrite) => void, source: string): Tool[] {
   return [{
     name: 'memory_search',
-    description: 'Search facts you remembered in earlier conversations. Your memory is not shown otherwise.',
+    description: 'Search facts you remembered in earlier conversations; memory is shown only here.',
     parameters: { type: 'object', properties: { query: { type: 'string' }, about: { type: 'string', description: 'Person or thing' } } },
     step: (a) => t('Searching memory: {what}', { what: String(a.query ?? a.about ?? '') }),
     async run(a) {

@@ -982,5 +982,7 @@
   "Ran: {command}": "הורץ: {command}",
   "Run": "הרצה",
   "The shell needs Docker, which isn’t running on this computer.": "המעטפת צריכה את Docker, שלא פועל במחשב הזה.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "כל פגישה נשמרת כקובצי Markdown (סיכום, ההערות שלך, תמלול) ומתעדכנת. עובד עם Obsidian‏, Dropbox ו-Google Drive."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "כל פגישה נשמרת כקובצי Markdown (סיכום, ההערות שלך, תמלול) ומתעדכנת. עובד עם Obsidian‏, Dropbox ו-Google Drive.",
+  "Suggested change to My notes of {title}": "שינוי מוצע בהערות שלי של {title}",
+  "Suggested change to the summary of {title}": "שינוי מוצע בסיכום של {title}"
 }

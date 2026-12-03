@@ -61,7 +61,7 @@ export function askToolbox(o: { settings: AskToolSettings; parts: ToolParts; mod
     '',
     'Using the tools:',
     '- If what you were given answers the question, answer; otherwise use tools until you can. Dates are days like 2026-11-24.',
-    ...(writes.length ? ['- edit_notes and write_obsidian only propose; do so only when asked, and say so.'] : []),
+    ...(writes.length ? ['- edit_notes and write_obsidian only propose; do so only when asked, and say where it would go.'] : []),
     ...(memory.length ? ['- Search memory when a person or project may have come up before; save only facts you are told to keep. Never save passwords or keys.'] : []),
     '- Cite what you found by its [number]; never a number you were not given.',
     ...(web.length ? [

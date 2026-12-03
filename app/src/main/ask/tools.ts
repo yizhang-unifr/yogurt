@@ -136,8 +136,9 @@ export function meetingTools(d: MeetingToolDeps): Tool[] {
       const head = `${m.title} · ${day(m.startedAt)}`
       if (a.part === 'notes') {
         const notes = d.store.notes(id)
-        const body = notes.enhanced?.trim() || notes.mine?.trim()
-        return body ? `${head}\n${body}` : `${head}\nThis meeting has no notes yet. Read its transcript instead.`
+        const summary = notes.enhanced?.trim(), mine = notes.mine?.trim()
+        if (!summary && !mine) return `${head}\nThis meeting has no notes yet. Read its transcript instead.`
+        return `${head}\n## Summary\n${summary || '(empty)'}\n\n## My notes\n${mine || '(empty)'}`
       }
       const lines = d.store.segments(id)
       const offset = whole(a.offset, 'offset', 1, 1, Math.max(1, lines.length))

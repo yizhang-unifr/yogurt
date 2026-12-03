@@ -920,5 +920,7 @@
   "Ran: {command}": "已執行：{command}",
   "Run": "執行",
   "The shell needs Docker, which isn’t running on this computer.": "shell 需要 Docker，但這台電腦上沒有執行 Docker。",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "每場會議儲存為幾個 Markdown 檔案（摘要、你的筆記、逐字稿），並保持更新。適用於 Obsidian、Dropbox 和 Google 雲端硬碟。"
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "每場會議儲存為幾個 Markdown 檔案（摘要、你的筆記、逐字稿），並保持更新。適用於 Obsidian、Dropbox 和 Google 雲端硬碟。",
+  "Suggested change to My notes of {title}": "建議修改 {title} 的我的筆記",
+  "Suggested change to the summary of {title}": "建議修改 {title} 的摘要"
 }

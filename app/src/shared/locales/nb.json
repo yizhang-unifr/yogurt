@@ -969,5 +969,7 @@
   "Ran: {command}": "Kjørte: {command}",
   "Run": "Kjør",
   "The shell needs Docker, which isn’t running on this computer.": "Skallet trenger Docker, som ikke kjører på denne datamaskinen.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Hvert møte lagres som Markdown-filer (sammendrag, notatene dine, transkripsjon) og holdes oppdatert. Fungerer med Obsidian, Dropbox og Google Disk."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Hvert møte lagres som Markdown-filer (sammendrag, notatene dine, transkripsjon) og holdes oppdatert. Fungerer med Obsidian, Dropbox og Google Disk.",
+  "Suggested change to My notes of {title}": "Foreslått endring i Mine notater for {title}",
+  "Suggested change to the summary of {title}": "Foreslått endring i sammendraget av {title}"
 }

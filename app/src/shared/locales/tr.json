@@ -954,5 +954,7 @@
   "Ran: {command}": "Çalıştırıldı: {command}",
   "Run": "Çalıştır",
   "The shell needs Docker, which isn’t running on this computer.": "Kabuk için Docker gerekiyor, ancak bu bilgisayarda çalışmıyor.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Her toplantı Markdown dosyaları (özet, notlarınız, döküm) olarak kaydedilir ve güncel tutulur. Obsidian, Dropbox ve Google Drive ile çalışır."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Her toplantı Markdown dosyaları (özet, notlarınız, döküm) olarak kaydedilir ve güncel tutulur. Obsidian, Dropbox ve Google Drive ile çalışır.",
+  "Suggested change to My notes of {title}": "{title} için Notlarım'da önerilen değişiklik",
+  "Suggested change to the summary of {title}": "{title} özetinde önerilen değişiklik"
 }

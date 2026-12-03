@@ -41,7 +41,7 @@ const problemWords = (p: string) => p === 'changed' ? t('It changed since Ask su
 /** A change Ask proposes, line by line, with Apply and Discard; applied, it can be undone (specs/004-ask-tools, HAR-34) */
 export function ProposalCard({ p, state, problem, onApply, onDiscard, onUndo }: { p: Proposal; state: ProposalState; problem?: string; onApply(): void; onDiscard(): void; onUndo(): void }) {
   return <div data-testid="chat-proposal" data-state={state} className="chat-proposal">
-    <p className="chat-proposal-title text-xs">{p.kind === 'notes' ? t('Suggested change to {title}', { title: p.title }) : p.before === null ? t('Suggested new note: {title}', { title: p.title }) : t('Suggested change to {title}', { title: p.title })}</p>
+    <p className="chat-proposal-title text-xs">{p.kind === 'notes' ? (p.side === 'mine' ? t('Suggested change to My notes of {title}', { title: p.title }) : p.side === 'enhanced' ? t('Suggested change to the summary of {title}', { title: p.title }) : t('Suggested change to {title}', { title: p.title })) : p.before === null ? t('Suggested new note: {title}', { title: p.title }) : t('Suggested change to {title}', { title: p.title })}</p>
     {state === 'proposed' && <pre className="chat-proposal-diff">{lineDiff(p.before, p.after).map((l, k) => l.kind === 'gap'
       ? <span key={k} data-kind="gap">…{'\n'}</span>
       : <span key={k} data-kind={l.kind}>{l.text}{'\n'}</span>)}</pre>}

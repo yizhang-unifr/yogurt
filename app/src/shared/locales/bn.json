@@ -954,5 +954,7 @@
   "Ran: {command}": "চালানো হয়েছে: {command}",
   "Run": "চালান",
   "The shell needs Docker, which isn’t running on this computer.": "শেলের জন্য Docker দরকার, যা এই কম্পিউটারে চলছে না।",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "প্রতিটি মিটিং Markdown ফাইলে (সারাংশ, আপনার নোট, ট্রান্সক্রিপ্ট) সংরক্ষিত হয় এবং হালনাগাদ থাকে। Obsidian, Dropbox ও Google Drive-এর সঙ্গে কাজ করে।"
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "প্রতিটি মিটিং Markdown ফাইলে (সারাংশ, আপনার নোট, ট্রান্সক্রিপ্ট) সংরক্ষিত হয় এবং হালনাগাদ থাকে। Obsidian, Dropbox ও Google Drive-এর সঙ্গে কাজ করে।",
+  "Suggested change to My notes of {title}": "{title}-এর আমার নোটে প্রস্তাবিত পরিবর্তন",
+  "Suggested change to the summary of {title}": "{title}-এর সারাংশে প্রস্তাবিত পরিবর্তন"
 }

@@ -95,6 +95,9 @@ describe('reading meetings', () => {
     expect(last).not.toMatch(/offset \d+/)
     expect(await t.use('read_meeting', { id: t.pricing.id, part: 'transcript' })).toContain('1. [00:00] You: Thanks for joining.')
     await expect(t.use('read_meeting', { id: 'nope', part: 'notes' })).rejects.toThrow(/no meeting/i)
+    // HAR-49: both parts of the notes, each under its name, the empty one said to be empty
+    const both = await t.use('read_meeting', { id: t.pricing.id, part: 'notes' })
+    expect(both).toMatch(/## Summary\n## Pricing\n- Twenty dollars a seat\.[\s\S]*## My notes\n\(empty\)/)
     await expect(t.use('read_meeting', { id: t.pricing.id, part: 'audio' })).rejects.toThrow(/notes.*transcript/)
   })
   it('HAR-14: dates are days in the local time zone; anything else is explained to the model', () => {

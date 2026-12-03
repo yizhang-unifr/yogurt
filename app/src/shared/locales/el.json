@@ -972,5 +972,7 @@
   "Ran: {command}": "Εκτελέστηκε: {command}",
   "Run": "Εκτέλεση",
   "The shell needs Docker, which isn’t running on this computer.": "Το κέλυφος χρειάζεται Docker, που δεν τρέχει σε αυτόν τον υπολογιστή.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Κάθε σύσκεψη αποθηκεύεται σε αρχεία Markdown (σύνοψη, οι σημειώσεις σας, απομαγνητοφώνηση) και ενημερώνεται. Λειτουργεί με Obsidian, Dropbox και Google Drive."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Κάθε σύσκεψη αποθηκεύεται σε αρχεία Markdown (σύνοψη, οι σημειώσεις σας, απομαγνητοφώνηση) και ενημερώνεται. Λειτουργεί με Obsidian, Dropbox και Google Drive.",
+  "Suggested change to My notes of {title}": "Προτεινόμενη αλλαγή στις σημειώσεις μου σε {title}",
+  "Suggested change to the summary of {title}": "Προτεινόμενη αλλαγή στη σύνοψη του {title}"
 }
