@@ -15,7 +15,7 @@ export type Proposal =
   | { kind: 'notes'; meetingId: string; side: 'mine' | 'enhanced'; title: string; before: string; after: string }
   | { kind: 'obsidian'; file: string; title: string; before: string | null; after: string }
 /** what the window shows: never the file's full path */
-export type ProposalView = { key: string; kind: Proposal['kind']; title: string; before: string | null; after: string }
+export type ProposalView = { key: string; kind: Proposal['kind']; side?: 'mine' | 'enhanced'; title: string; before: string | null; after: string }
 export type ApplyResult = { ok: true } | { ok: false; problem: 'gone' | 'changed' | 'busy' | 'unsafe' | 'failed' }
 
 type Notes = {
@@ -49,27 +49,34 @@ export function writeTools(d: { notes: Notes; folder(): string | undefined; prop
   const said = 'It is not written yet: the person sees the change and chooses Apply or Discard.'
   const edit: Tool = {
     name: 'edit_notes',
-    description: 'Propose replacing text in a meeting\'s notes; old_text must appear exactly once.',
-    parameters: { type: 'object', properties: { id: { type: 'string' }, old_text: { type: 'string' }, new_text: { type: 'string' } }, required: ['id', 'old_text', 'new_text'] },
+    description: 'Propose changing a meeting\'s notes: old_text (found once) becomes new_text; no old_text appends.',
+    parameters: { type: 'object', properties: { id: { type: 'string' }, notes: { type: 'string', enum: ['my_notes', 'summary'] }, old_text: { type: 'string' }, new_text: { type: 'string' } }, required: ['id', 'notes', 'new_text'] },
     step: (a) => t('Suggesting a change to {title}', { title: (typeof a.id === 'string' && d.notes.title(a.id)) || t('a meeting') }),
     async run(a) {
-      if (typeof a.id !== 'string' || typeof a.old_text !== 'string' || typeof a.new_text !== 'string') throw new ToolError('id, old_text and new_text must be text')
+      const old = a.old_text ?? ''
+      if (typeof a.id !== 'string' || typeof old !== 'string' || typeof a.new_text !== 'string') throw new ToolError('id, old_text and new_text must be text')
+      if (a.notes !== 'my_notes' && a.notes !== 'summary') throw new ToolError('notes must be "my_notes" or "summary"')
       const title = d.notes.title(a.id)
       if (title === undefined) throw new ToolError(`there is no meeting with id ${a.id}`)
       const n = d.notes.read(a.id)
-      const side = n.enhanced?.trim() ? 'enhanced' : 'mine'
+      const side = a.notes === 'summary' ? 'enhanced' : 'mine'
       const before = (side === 'enhanced' ? n.enhanced : n.mine) ?? ''
-      const count = a.old_text ? before.split(a.old_text).length - 1 : 0
-      if (count === 0) throw new ToolError('old_text was not found in the notes; read them with read_meeting and copy the text exactly')
-      if (count > 1) throw new ToolError(`old_text was found ${count} times; include more of the text around it so it is found once`)
-      d.propose({ kind: 'notes', meetingId: a.id, side, title, before, after: before.replace(a.old_text, () => a.new_text as string) })
-      return `Proposed a change to the notes of ${title}. ${said}`
+      let after: string
+      if (!old) after = before.trim() ? `${before.replace(/\s+$/, '')}\n\n${a.new_text}` : a.new_text
+      else {
+        const count = before.split(old).length - 1
+        if (count === 0) throw new ToolError('old_text was not found in those notes; read them with read_meeting and copy the text exactly')
+        if (count > 1) throw new ToolError(`old_text was found ${count} times; include more of the text around it so it is found once`)
+        after = before.replace(old, () => a.new_text as string)
+      }
+      d.propose({ kind: 'notes', meetingId: a.id, side, title, before, after })
+      return `Proposed a change to the ${side === 'mine' ? 'My notes' : 'summary'} of ${title}. ${said}`
     },
   }
   const write: Tool = {
     name: 'write_obsidian',
-    description: 'Propose writing a Markdown note in the Obsidian folder.',
-    parameters: { type: 'object', properties: { name: { type: 'string', description: 'File name, like "Helix follow-up"' }, content: { type: 'string', description: 'Markdown' } }, required: ['name', 'content'] },
+    description: 'Propose a Markdown file in the Obsidian folder (not a meeting\'s notes).',
+    parameters: { type: 'object', properties: { name: { type: 'string', description: 'File name' }, content: { type: 'string', description: 'Markdown' } }, required: ['name', 'content'] },
     step: (a) => t('Suggesting a note: {name}', { name: String(a.name ?? '') }),
     async run(a) {
       const folder = d.folder()
@@ -80,7 +87,7 @@ export function writeTools(d: { notes: Notes; folder(): string | undefined; prop
       if (before !== null && MEETING_EXPORT.test(before)) throw new ToolError('that file is a meeting Yogurt exports there; choose another name')
       const title = file.slice(dirname(file).length + 1)
       d.propose({ kind: 'obsidian', file, title, before, after: a.content })
-      return `Proposed ${before === null ? 'a new note' : 'replacing the note'} ${title}. ${said}`
+      return `Proposed ${before === null ? 'a new file' : 'replacing the file'} ${title} in the Obsidian folder (a file of its own, not a meeting's notes). ${said}`
     },
   }
   // the folder is checked when the tools are made: no folder, no write_obsidian
@@ -131,7 +138,7 @@ export function hookAskWrites(d: { notes: Notes; ipc?: Ipc }) {
     propose(p: Proposal): ProposalView {
       const key = `w${++next}`
       proposals.set(key, { p, state: 'proposed' })
-      return { key, kind: p.kind, title: p.title, before: p.before, after: p.after }
+      return { key, kind: p.kind, ...(p.kind === 'notes' ? { side: p.side } : {}), title: p.title, before: p.before, after: p.after }
     },
   }
 }

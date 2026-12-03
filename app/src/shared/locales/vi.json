@@ -920,5 +920,7 @@
   "Ran: {command}": "Đã chạy: {command}",
   "Run": "Chạy",
   "The shell needs Docker, which isn’t running on this computer.": "Shell cần Docker, nhưng Docker không chạy trên máy tính này.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Mỗi cuộc họp được lưu thành các tệp Markdown (tóm tắt, ghi chú của bạn, bản chép lời) và luôn được cập nhật. Dùng được với Obsidian, Dropbox và Google Drive."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Mỗi cuộc họp được lưu thành các tệp Markdown (tóm tắt, ghi chú của bạn, bản chép lời) và luôn được cập nhật. Dùng được với Obsidian, Dropbox và Google Drive.",
+  "Suggested change to My notes of {title}": "Thay đổi được đề xuất cho Ghi chú của tôi trong {title}",
+  "Suggested change to the summary of {title}": "Thay đổi được đề xuất cho bản tóm tắt của {title}"
 }

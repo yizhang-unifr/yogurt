@@ -554,7 +554,7 @@ export type ConversationTurn = { id: number; question: string; answer: string; s
   /** what Ask remembered or forgot for this answer, each with the key that undoes it (HAR-19) */
   memoryWrites?: Array<{ key: string; kind: 'saved' | 'replaced' | 'forgot'; text: string }>
   /** changes Ask proposes to notes or Obsidian notes, applied only by the person (HAR-33, HAR-34) */
-  proposals?: Array<{ key: string; kind: 'notes' | 'obsidian'; title: string; before: string | null; after: string }>
+  proposals?: Array<{ key: string; kind: 'notes' | 'obsidian'; side?: 'mine' | 'enhanced'; title: string; before: string | null; after: string }>
   /** what Ask asked the person to allow, and what they decided (HAR-36) */
   approvals?: Array<{ key: string; kind: 'web' | 'location' | 'shell'; text: string; state: 'pending' | 'allowed' | 'denied' }> }
 export type ConversationView = {

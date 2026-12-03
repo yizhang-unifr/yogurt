@@ -1006,5 +1006,7 @@
   "Ran: {command}": "Spuštěno: {command}",
   "Run": "Spustit",
   "The shell needs Docker, which isn’t running on this computer.": "Shell potřebuje Docker, který na tomto počítači neběží.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Každá schůzka se ukládá jako soubory Markdown (shrnutí, vaše poznámky, přepis) a průběžně se aktualizuje. Funguje s Obsidianem, Dropboxem a Diskem Google."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Každá schůzka se ukládá jako soubory Markdown (shrnutí, vaše poznámky, přepis) a průběžně se aktualizuje. Funguje s Obsidianem, Dropboxem a Diskem Google.",
+  "Suggested change to My notes of {title}": "Navržená změna: Moje poznámky – {title}",
+  "Suggested change to the summary of {title}": "Navržená změna: Souhrn – {title}"
 }

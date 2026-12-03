@@ -969,5 +969,7 @@
   "Ran: {command}": "Uitgevoerd: {command}",
   "Run": "Uitvoeren",
   "The shell needs Docker, which isn’t running on this computer.": "De shell heeft Docker nodig, dat niet draait op deze computer.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Elke vergadering wordt opgeslagen als Markdown-bestanden (samenvatting, je notities, transcript) en bijgewerkt. Werkt met Obsidian, Dropbox en Google Drive."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Elke vergadering wordt opgeslagen als Markdown-bestanden (samenvatting, je notities, transcript) en bijgewerkt. Werkt met Obsidian, Dropbox en Google Drive.",
+  "Suggested change to My notes of {title}": "Voorgestelde wijziging in Mijn notities van {title}",
+  "Suggested change to the summary of {title}": "Voorgestelde wijziging in de samenvatting van {title}"
 }

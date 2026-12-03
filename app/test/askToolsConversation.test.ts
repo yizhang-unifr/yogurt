@@ -184,14 +184,14 @@ describe('Ask with tools', () => {
   })
   it('HAR-34: a change Ask proposes shows under the answer and is written only when applied', async () => {
     const t = await rig({ script: [
-      (req) => ({ text: '', calls: [call('edit_notes', { id: t.pricing.id, old_text: 'twenty dollars', new_text: 'twenty-five dollars' })] }),
+      (req) => ({ text: '', calls: [call('edit_notes', { id: t.pricing.id, notes: 'summary', old_text: 'twenty dollars', new_text: 'twenty-five dollars' })] }),
       () => ({ text: 'I proposed the change.', calls: [] }),
     ] })
     t.store.setNotes(t.pricing.id, { enhanced: '- Price: twenty dollars a seat' })
     const { id, done } = t.chats.ask(null, 'Change the price in the pricing notes to twenty-five dollars.')
     await done
     const turn = t.chats.view(id)!.turns[0]
-    expect(turn.proposals).toEqual([{ key: expect.any(String), kind: 'notes', title: 'Pricing call', before: '- Price: twenty dollars a seat', after: '- Price: twenty-five dollars a seat' }])
+    expect(turn.proposals).toEqual([{ key: expect.any(String), kind: 'notes', side: 'enhanced', title: 'Pricing call', before: '- Price: twenty dollars a seat', after: '- Price: twenty-five dollars a seat' }])
     expect(t.store.notes(t.pricing.id).enhanced).toBe('- Price: twenty dollars a seat')
     expect(await t.apply(turn.proposals![0].key)).toEqual({ ok: true })
     expect(t.store.notes(t.pricing.id).enhanced).toBe('- Price: twenty-five dollars a seat')

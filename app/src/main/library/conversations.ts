@@ -157,7 +157,7 @@ export function hookConversations(p: Deps) {
       },
     }
     const job = single ? (async () => {
-      for await (const text of askMeeting({ ...p, questionTools: (at) => forQuestion(p, p.tools, at, undefined, memoryOpts) }, single, question, history, {
+      for await (const text of askMeeting({ ...p, questionTools: () => forQuestion(p, p.tools, now(), undefined, memoryOpts) }, single, question, history, {
         signal: ac.signal,
         onStart: () => { p.library.startTurn(turn.id); turn.status = 'answering'; later() },
         onStep: (step) => { turn.step = step; if (step.kind === 'tool' && step.label) (turn.toolSteps ??= []).push(step.label); later() },

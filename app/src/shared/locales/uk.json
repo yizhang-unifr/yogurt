@@ -1003,5 +1003,7 @@
   "Ran: {command}": "Виконано: {command}",
   "Run": "Виконати",
   "The shell needs Docker, which isn’t running on this computer.": "Для оболонки потрібен Docker, але він не запущений на цьому комп’ютері.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Кожна зустріч зберігається у файли Markdown (підсумок, ваші нотатки, розшифровка) і оновлюється. Працює з Obsidian, Dropbox і Google Диском."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Кожна зустріч зберігається у файли Markdown (підсумок, ваші нотатки, розшифровка) і оновлюється. Працює з Obsidian, Dropbox і Google Диском.",
+  "Suggested change to My notes of {title}": "Запропонована зміна: Мої нотатки — {title}",
+  "Suggested change to the summary of {title}": "Запропонована зміна: Підсумок — {title}"
 }

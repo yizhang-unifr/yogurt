@@ -175,6 +175,11 @@ describe('a proposed change', () => {
     expect(out).toContain('data-testid="proposal-discard"')
     expect(out).not.toContain('data-testid="proposal-undo"')
   })
+  it('HAR-51: the title says which notes of which meeting', () => {
+    const titled = (side: 'mine' | 'enhanced') => html(createElement(ProposalCard, { p: { ...p, side }, state: 'proposed', onApply: () => {}, onDiscard: () => {}, onUndo: () => {} }))
+    expect(titled('mine')).toContain('Suggested change to My notes of Q1 logistics pilot')
+    expect(titled('enhanced')).toContain('Suggested change to the summary of Q1 logistics pilot')
+  })
   it('HAR-34: once applied it can be undone; discarded or undone it says so', () => {
     expect(card('applied')).toContain('data-testid="proposal-undo"')
     expect(card('applied')).not.toContain('data-testid="proposal-apply"')

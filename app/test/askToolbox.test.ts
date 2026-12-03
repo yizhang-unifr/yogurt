@@ -55,5 +55,7 @@ describe('the toolbox', () => {
     console.info(`toolbox: ${Math.ceil(chars / 3.5)} tokens`)
     expect(Math.ceil(chars / 3.5)).toBeLessThanOrEqual(TOOLBOX_TOKENS)
     expect(TOOLBOX_TOKENS).toBe(1500)
+    // HAR-51: the answer says where a proposed change would go
+    expect(box.system).toMatch(/propose.*say where/)
   })
 })

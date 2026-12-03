@@ -134,10 +134,13 @@ Ask 一旦同时具备这三样，就形成了一条泄露路径：
 ### 写入
 
 - **HAR-31** Ask 只能写入三处：记忆库（HAR-19）、会议笔记、Obsidian 的 Yogurt 文件夹（003 里设置的自动导出文件夹）。其他位置一律不能写入。
-- **HAR-32** `edit_notes(id, old_text, new_text)`：`old_text` 必须原样出现在这场会的笔记里，并且只出现一次；否则返回错误，说明是没找到还是找到多处（照搬 pi 的 `edit`）。
+- **HAR-32** `edit_notes(id, notes, old_text, new_text)`（`notes` 见 HAR-49）：`old_text` 必须原样出现在这场会的笔记里，并且只出现一次；否则返回错误，说明是没找到还是找到多处（照搬 pi 的 `edit`）。
 - **HAR-33** `write_obsidian(name, content)`：在 Yogurt 文件夹下新建或覆盖一个 `.md` 文件。`name` 不能包含 `/`、`\`、`..`，不能以 `.` 开头；路径解析后必须仍在 Yogurt 文件夹里（解析符号链接后再检查）。不能覆盖 Yogurt 自动导出的会议文件（按 003 的 `yogurt-id` 判断）。
 - **HAR-34** `edit_notes` 和 `write_obsidian` 都不会直接写入。Ask 里显示改动前后的对比（新文件则显示全文），以及"应用"和"放弃"两个按钮；用户点"应用"后才写入。写入后可以撤销。
 - **HAR-35** 应用 `edit_notes` 后，如果开启了自动导出，Obsidian 里的 md 随之更新（003 的规则不变）。
+- **HAR-49** 笔记有两部分："My notes"（用户自己写的）和摘要（summary）。`edit_notes` 多一个必填参数 `notes`，取值 `my_notes` 或 `summary`，由模型指定改哪一部分；`read_meeting` 读笔记时两部分都给出，各带标题，空的那部分写明"空"。（2026-12-03 实测：用户要求"把摘要翻译成中文放进 My notes"。当时 `edit_notes` 只要有摘要就只改摘要，读笔记也只看得到摘要，模型没法写进 My notes，就改用 `write_obsidian` 在 Obsidian 文件夹里另建了一个文件。）
+- **HAR-50** `old_text` 为空时，`new_text` 加到这部分笔记的末尾（不为空时，先空一行）。这样空的 My notes 也能写进去。确认、放弃、撤销的规则和 HAR-34 一样。
+- **HAR-51** 提议要写明写到哪里：工具结果写明是"某场会议的 My notes / 摘要"还是"Obsidian 文件夹里的文件某某（不是会议笔记）"；提议卡片的标题同样写明（"建议修改 {会议} 的 My notes"）。提示词要求模型在回答里照实说出写到哪里。`write_obsidian` 的描述写明它写的是单独的文件，不是会议的笔记。
 
 ### 安全规则
 

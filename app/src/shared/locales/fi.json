@@ -975,5 +975,7 @@
   "Ran: {command}": "Suoritettu: {command}",
   "Run": "Suorita",
   "The shell needs Docker, which isn’t running on this computer.": "Komentotulkki tarvitsee Dockerin, joka ei ole käynnissä tällä tietokoneella.",
-  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Jokainen kokous tallennetaan Markdown-tiedostoina (yhteenveto, omat muistiinpanot, litterointi) ja pidetään ajan tasalla. Toimii Obsidianin, Dropboxin ja Google Driven kanssa."
+  "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Jokainen kokous tallennetaan Markdown-tiedostoina (yhteenveto, omat muistiinpanot, litterointi) ja pidetään ajan tasalla. Toimii Obsidianin, Dropboxin ja Google Driven kanssa.",
+  "Suggested change to My notes of {title}": "Ehdotettu muutos: Omat muistiinpanot – {title}",
+  "Suggested change to the summary of {title}": "Ehdotettu muutos: Yhteenveto – {title}"
 }
