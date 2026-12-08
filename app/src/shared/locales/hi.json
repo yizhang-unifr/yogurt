@@ -956,5 +956,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "शेल को Docker चाहिए, जो इस कंप्यूटर पर नहीं चल रहा है।",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "हर मीटिंग Markdown फ़ाइलों (सारांश, आपके नोट्स, ट्रांसक्रिप्ट) के रूप में सेव होती है और अपडेट रहती है। Obsidian, Dropbox और Google Drive के साथ काम करता है।",
   "Suggested change to My notes of {title}": "{title} के मेरे नोट्स में सुझाया गया बदलाव",
-  "Suggested change to the summary of {title}": "{title} के सारांश में सुझाया गया बदलाव"
+  "Suggested change to the summary of {title}": "{title} के सारांश में सुझाया गया बदलाव",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "मॉडल का जवाब पूरा होने से पहले ही कट गया, इसलिए कुछ भी नहीं लिखा गया। फिर से कोशिश करें, या छोटा हिस्सा माँगें।"
 }

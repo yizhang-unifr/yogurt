@@ -1005,5 +1005,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Для оболонки потрібен Docker, але він не запущений на цьому комп’ютері.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Кожна зустріч зберігається у файли Markdown (підсумок, ваші нотатки, розшифровка) і оновлюється. Працює з Obsidian, Dropbox і Google Диском.",
   "Suggested change to My notes of {title}": "Запропонована зміна: Мої нотатки — {title}",
-  "Suggested change to the summary of {title}": "Запропонована зміна: Підсумок — {title}"
+  "Suggested change to the summary of {title}": "Запропонована зміна: Підсумок — {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Відповідь моделі обірвалася, не дійшовши до кінця, тож нічого не записано. Спробуйте ще раз або попросіть коротший фрагмент."
 }

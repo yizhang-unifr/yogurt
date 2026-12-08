@@ -922,5 +922,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "เชลล์ต้องใช้ Docker ซึ่งไม่ได้ทำงานอยู่บนคอมพิวเตอร์เครื่องนี้",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "การประชุมแต่ละครั้งจะบันทึกเป็นไฟล์ Markdown (สรุป บันทึกของคุณ ข้อความถอดเสียง) และอัปเดตอยู่เสมอ ใช้ได้กับ Obsidian, Dropbox และ Google Drive",
   "Suggested change to My notes of {title}": "การเปลี่ยนแปลงที่แนะนำในโน้ตของฉันของ {title}",
-  "Suggested change to the summary of {title}": "การเปลี่ยนแปลงที่แนะนำในสรุปของ {title}"
+  "Suggested change to the summary of {title}": "การเปลี่ยนแปลงที่แนะนำในสรุปของ {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "คำตอบของโมเดลถูกตัดก่อนจะเสร็จ จึงไม่มีอะไรถูกเขียน ลองอีกครั้ง หรือขอส่วนที่สั้นลง"
 }

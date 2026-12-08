@@ -1,3 +1,4 @@
+import { t } from '../../shared/i18n'
 import type { ToolMessage, ToolSpec, TurnRequest, TurnResult } from './types'
 
 /**
@@ -22,6 +23,8 @@ export class ToolError extends Error { name = 'ToolError' }
 
 export const MAX_ROUNDS = 8
 export const RESULT_TOKENS = 4000
+/** what a round that offers tools may write: a long change goes whole into a call's arguments (HAR-53) */
+export const CALL_TOKENS = 8192
 /** past this share of the context, no more tools: the next turn answers */
 const FULL = 0.8
 
@@ -49,7 +52,7 @@ export async function runWithTools(o: {
   let full = false
   // the checks on an answer, each at most once a question (HAR-47, HAR-48)
   const hasWeb = byName.has('web_search')
-  let webCalled = false, webChecked = false, linksChecked = false
+  let webCalled = false, webChecked = false, linksChecked = false, emptyAgain = false
   /** what the checks add: never a source for a link */
   const ours = new WeakSet<ToolMessage>()
   const sendBack = (answer: string, why: string) => { const m: ToolMessage = { role: 'user', content: why }; ours.add(m); messages.push({ role: 'assistant', content: answer }, m) }
@@ -57,9 +60,21 @@ export async function runWithTools(o: {
     if (o.signal.aborted) throw stopped()
     const final = full || round >= maxRounds || !specs.length
     let wrote = false
-    const r = await o.turn({ messages, tools: specs, final, ...(o.maxTokens ? { maxTokens: o.maxTokens } : {}) }, (t) => { wrote = true; o.onToken(t) }, o.signal)
+    const maxTokens = final ? o.maxTokens : Math.max(o.maxTokens ?? 0, CALL_TOKENS)
+    const r = await o.turn({ messages, tools: specs, final, ...(maxTokens ? { maxTokens } : {}) }, (t) => { wrote = true; o.onToken(t) }, o.signal)
     if (final || !r.calls.length) {
       const room = !final && !full
+      // nothing at all, most likely cut off mid-call: once more, saying to write in parts; never silence (HAR-54)
+      if (!r.text.trim() && !r.calls.length) {
+        if (room && !emptyAgain) {
+          emptyAgain = true
+          sendBack(r.text, 'Your reply was cut off or empty, so nothing was done. Write a long change in parts: several edit_notes calls with no old_text, each adding the next part at the end. Otherwise just answer.')
+          continue
+        }
+        const said = t('The model\'s reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.')
+        o.onToken(said)
+        return said
+      }
       // a link in neither the meetings nor a tool result was made up: once more, then it goes (HAR-48)
       const made = madeUpLinks(r.text, messages.filter((m) => m.role !== 'assistant' && !ours.has(m)))
       if (made.length) {

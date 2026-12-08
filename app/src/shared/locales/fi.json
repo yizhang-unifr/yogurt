@@ -977,5 +977,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Komentotulkki tarvitsee Dockerin, joka ei ole käynnissä tällä tietokoneella.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Jokainen kokous tallennetaan Markdown-tiedostoina (yhteenveto, omat muistiinpanot, litterointi) ja pidetään ajan tasalla. Toimii Obsidianin, Dropboxin ja Google Driven kanssa.",
   "Suggested change to My notes of {title}": "Ehdotettu muutos: Omat muistiinpanot – {title}",
-  "Suggested change to the summary of {title}": "Ehdotettu muutos: Yhteenveto – {title}"
+  "Suggested change to the summary of {title}": "Ehdotettu muutos: Yhteenveto – {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Mallin vastaus katkesi ennen kuin se valmistui, joten mitään ei kirjoitettu. Yritä uudelleen tai pyydä lyhyempi osa."
 }

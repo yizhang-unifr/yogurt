@@ -971,5 +971,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Kailangan ng shell ang Docker, na hindi tumatakbo sa computer na ito.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Ang bawat meeting ay sine-save bilang mga Markdown file (buod, iyong mga tala, transcript) at pinananatiling updated. Gumagana sa Obsidian, Dropbox at Google Drive.",
   "Suggested change to My notes of {title}": "Iminungkahing pagbabago sa Mga note ko ng {title}",
-  "Suggested change to the summary of {title}": "Iminungkahing pagbabago sa buod ng {title}"
+  "Suggested change to the summary of {title}": "Iminungkahing pagbabago sa buod ng {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Naputol ang sagot ng model bago ito natapos, kaya walang naisulat. Subukang muli, o humingi ng mas maikling bahagi."
 }

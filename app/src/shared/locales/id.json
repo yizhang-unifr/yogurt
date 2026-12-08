@@ -922,5 +922,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Shell memerlukan Docker, yang tidak berjalan di komputer ini.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Setiap rapat disimpan sebagai file Markdown (ringkasan, catatan Anda, transkrip) dan selalu diperbarui. Bisa dipakai dengan Obsidian, Dropbox, dan Google Drive.",
   "Suggested change to My notes of {title}": "Perubahan yang disarankan untuk Catatan saya di {title}",
-  "Suggested change to the summary of {title}": "Perubahan yang disarankan untuk ringkasan {title}"
+  "Suggested change to the summary of {title}": "Perubahan yang disarankan untuk ringkasan {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Jawaban model terpotong sebelum selesai, jadi tidak ada yang ditulis. Coba lagi, atau minta bagian yang lebih pendek."
 }
