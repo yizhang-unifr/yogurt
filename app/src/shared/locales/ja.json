@@ -922,5 +922,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "シェルにはDockerが必要ですが、このコンピュータでは動いていません。",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "各会議はMarkdownファイル（要約、自分のメモ、文字起こし）として保存され、常に最新の状態に保たれます。Obsidian、Dropbox、Googleドライブで使えます。",
   "Suggested change to My notes of {title}": "{title}のマイノートへの変更案",
-  "Suggested change to the summary of {title}": "{title}の要約への変更案"
+  "Suggested change to the summary of {title}": "{title}の要約への変更案",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "モデルの返答が完了する前に途切れたため、何も書き込まれませんでした。もう一度試すか、短い部分を頼んでください。"
 }

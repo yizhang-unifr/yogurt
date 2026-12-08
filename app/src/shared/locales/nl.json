@@ -971,5 +971,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "De shell heeft Docker nodig, dat niet draait op deze computer.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Elke vergadering wordt opgeslagen als Markdown-bestanden (samenvatting, je notities, transcript) en bijgewerkt. Werkt met Obsidian, Dropbox en Google Drive.",
   "Suggested change to My notes of {title}": "Voorgestelde wijziging in Mijn notities van {title}",
-  "Suggested change to the summary of {title}": "Voorgestelde wijziging in de samenvatting van {title}"
+  "Suggested change to the summary of {title}": "Voorgestelde wijziging in de samenvatting van {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Het antwoord van het model werd afgebroken voordat het klaar was, dus er is niets geschreven. Probeer het opnieuw, of vraag om een korter stuk."
 }

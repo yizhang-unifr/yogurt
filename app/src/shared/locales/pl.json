@@ -1013,5 +1013,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Powłoka wymaga Dockera, który nie działa na tym komputerze.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Każde spotkanie jest zapisywane w plikach Markdown (podsumowanie, Twoje notatki, transkrypcja) i na bieżąco aktualizowane. Działa z Obsidianem, Dropboxem i Dyskiem Google.",
   "Suggested change to My notes of {title}": "Sugerowana zmiana w Moich notatkach: {title}",
-  "Suggested change to the summary of {title}": "Sugerowana zmiana w podsumowaniu: {title}"
+  "Suggested change to the summary of {title}": "Sugerowana zmiana w podsumowaniu: {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Odpowiedź modelu została ucięta przed końcem, więc nic nie zostało zapisane. Spróbuj ponownie albo poproś o krótszy fragment."
 }

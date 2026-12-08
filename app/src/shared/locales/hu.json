@@ -956,5 +956,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "A shellhez Docker kell, ami nem fut ezen a számítógépen.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Minden megbeszélés Markdown-fájlokként (összefoglaló, saját jegyzetek, átirat) mentődik, és naprakész marad. Működik az Obsidiannal, a Dropboxszal és a Google Drive-val.",
   "Suggested change to My notes of {title}": "Javasolt módosítás: Saját jegyzetek – {title}",
-  "Suggested change to the summary of {title}": "Javasolt módosítás: Összefoglaló – {title}"
+  "Suggested change to the summary of {title}": "Javasolt módosítás: Összefoglaló – {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "A modell válasza megszakadt, mielőtt befejeződött volna, így semmi sem lett beírva. Próbáld újra, vagy kérj rövidebb részt."
 }

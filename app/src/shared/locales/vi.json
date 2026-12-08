@@ -922,5 +922,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Shell cần Docker, nhưng Docker không chạy trên máy tính này.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Mỗi cuộc họp được lưu thành các tệp Markdown (tóm tắt, ghi chú của bạn, bản chép lời) và luôn được cập nhật. Dùng được với Obsidian, Dropbox và Google Drive.",
   "Suggested change to My notes of {title}": "Thay đổi được đề xuất cho Ghi chú của tôi trong {title}",
-  "Suggested change to the summary of {title}": "Thay đổi được đề xuất cho bản tóm tắt của {title}"
+  "Suggested change to the summary of {title}": "Thay đổi được đề xuất cho bản tóm tắt của {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Câu trả lời của mô hình bị cắt trước khi xong, nên không có gì được ghi. Hãy thử lại, hoặc yêu cầu một đoạn ngắn hơn."
 }
