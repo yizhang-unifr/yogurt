@@ -20,6 +20,8 @@ describe('Ask knows what it is', () => {
 
   it('is in a question about one meeting, after the transcript, so the start the notes share stays the same', () => {
     const p = chatPrompt({ context: '<transcript>\nYou: hi\n</transcript>', question: 'what can you do', history: [], recording: false })
+    // HAR-52: no id without tools to use it
+    expect(p).not.toMatch(/id, for the tools/)
     expect(p).toContain(aboutAsk)
     expect(chatPrefix('ctx')).not.toContain(aboutAsk)
     expect(p.indexOf(aboutAsk)).toBeGreaterThan(p.indexOf('</transcript>'))

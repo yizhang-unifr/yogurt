@@ -141,6 +141,7 @@ Ask 一旦同时具备这三样，就形成了一条泄露路径：
 - **HAR-49** 笔记有两部分："My notes"（用户自己写的）和摘要（summary）。`edit_notes` 多一个必填参数 `notes`，取值 `my_notes` 或 `summary`，由模型指定改哪一部分；`read_meeting` 读笔记时两部分都给出，各带标题，空的那部分写明"空"。（2026-12-03 实测：用户要求"把摘要翻译成中文放进 My notes"。当时 `edit_notes` 只要有摘要就只改摘要，读笔记也只看得到摘要，模型没法写进 My notes，就改用 `write_obsidian` 在 Obsidian 文件夹里另建了一个文件。）
 - **HAR-50** `old_text` 为空时，`new_text` 加到这部分笔记的末尾（不为空时，先空一行）。这样空的 My notes 也能写进去。确认、放弃、撤销的规则和 HAR-34 一样。
 - **HAR-51** 提议要写明写到哪里：工具结果写明是"某场会议的 My notes / 摘要"还是"Obsidian 文件夹里的文件某某（不是会议笔记）"；提议卡片的标题同样写明（"建议修改 {会议} 的 My notes"）。提示词要求模型在回答里照实说出写到哪里。`write_obsidian` 的描述写明它写的是单独的文件，不是会议的笔记。
+- **HAR-52** 针对单场会议的 Ask 开着工具时，提示词里写明这场会议的 id（"这场会议的 id：…"），模型调用 `read_meeting`、`edit_notes` 时直接用它，不用猜，也不用先去 `list_meetings` 找。（2026-12-08 实测：在一场会议里问"把中文翻译给我加入到 My notes 里"，提示词里只有会议标题，模型猜了一个 id，`read_meeting` 失败，接着调用 `list_meetings`，最后没有给出回答。）
 
 ### 安全规则
 
@@ -218,6 +219,8 @@ Ask 一旦同时具备这三样，就形成了一条泄露路径：
 另外发现：英文问题有时把"项目"理解成 Obsidian，因为转写把 Yogurt 写成了 "Skilgorge"、"Yogot"。这属于转写准确度问题（见 002）。
 
 ### 其他实测
+
+- HAR-49～52（`test/askMyNotes.live.test.ts`，2026-12-08，Qwen4-35B-A3B）：单场会议里问"把summary翻译成中文存进my notes"。提示词里有会议 id 时，My notes 为空和不为空两种情况都一次就提议写进 My notes（不为空时先空一行再接在后面），回答里说明写到 My notes。去掉 id 再跑，模型猜 id、`read_meeting` 失败，接着反复调用 `list_meetings` 和 `search_meetings`，最终没有提议。
 
 - 工具循环（`test/askTools.live.test.ts`，2026-12-02）：27B 和 Flash 都会先搜索、再根据结果作答，并正确引用 [1]。27B 共 44 秒（含切换模型），Flash 共 170 秒（大部分是切换模型）。Flash 能根据提示词里的日期把"上周"换算成 `from: 2026-11-23`。
 - HAR-10：所有工具都开启时（11 个），系统提示词加工具定义约 1448 token，接近 1500 的上限；第 6 步加 shell 时需要再精简或调整上限。
