@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { runWithTools, type Tool } from '../src/main/ask/harness'
+import { CALL_TOKENS, runWithTools, type Tool } from '../src/main/ask/harness'
 import type { ToolMessage, TurnRequest, TurnResult } from '../src/main/ask/types'
 
 // specs/004-ask-tools: the loop that lets the model call Yogurt's tools before it answers
@@ -178,5 +178,25 @@ describe('checks on the answer, more', () => {
     const m = scripted([{ text: 'Not in the meeting; I can search the web if you like.', calls: [] }, { text: 'NO', calls: [] }, { text: 'From the web: it is X.', calls: [] }])
     await run(m, [tool('web_search', () => 'x')]).done
     expect(m.sent[1].messages.at(-1)!.content).toMatch(/the thing they asked for itself.*not only that it is missing/)
+  })
+})
+
+describe('long writes and empty rounds', () => {
+  it('HAR-53: a round that offers tools may write 8192 tokens, the last one only the answer\'s length', async () => {
+    expect(CALL_TOKENS).toBe(8192)
+    const m = scripted([{ text: '', calls: [call('a', {})] }, { text: 'done', calls: [] }])
+    await run(m, [tool('a', () => 'A')], { maxTokens: 1024, maxRounds: 1 }).done
+    expect(m.sent.map((r) => [r.final ?? false, r.maxTokens])).toEqual([[false, 8192], [true, 1024]])
+  })
+  it('HAR-54: a round with neither text nor a call is sent back once, saying to write a long change in parts', async () => {
+    const m = scripted([{ text: '', calls: [] }, { text: '', calls: [call('a', {})] }, { text: 'Proposed in two parts.', calls: [] }])
+    expect(await run(m, [tool('a', () => 'A')]).done).toBe('Proposed in two parts.')
+    expect(m.sent[1].messages.at(-1)).toMatchObject({ role: 'user', content: expect.stringMatching(/cut off.*nothing was done[\s\S]*parts.*edit_notes/) })
+  })
+  it('HAR-54: empty again, the answer says the model was cut off and nothing was written', async () => {
+    const m = scripted([{ text: '', calls: [] }, { text: '  ', calls: [] }])
+    expect(await run(m, [tool('a', () => 'A')]).done).toMatch(/cut off before it finished.*nothing was written/i)
+    // and with no tools at all, an empty answer says so too
+    expect(await run(scripted([{ text: '', calls: [] }]), []).done).toMatch(/cut off/i)
   })
 })

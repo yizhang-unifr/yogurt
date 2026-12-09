@@ -991,5 +991,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Shell-ul are nevoie de Docker, care nu rulează pe acest computer.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Fiecare întâlnire este salvată ca fișiere Markdown (rezumat, notițele tale, transcriere) și ținută la zi. Funcționează cu Obsidian, Dropbox și Google Drive.",
   "Suggested change to My notes of {title}": "Modificare sugerată pentru Notițele mele din {title}",
-  "Suggested change to the summary of {title}": "Modificare sugerată pentru rezumatul {title}"
+  "Suggested change to the summary of {title}": "Modificare sugerată pentru rezumatul {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "Răspunsul modelului s-a întrerupt înainte să se termine, așa că nu s-a scris nimic. Încearcă din nou sau cere o parte mai scurtă."
 }

@@ -109,6 +109,12 @@ describe('Ask with tools', () => {
     expect(turn.toolSteps).toEqual(['Listing meetings: since 2026-10-20', 'Checking the time'])
     expect(turn.step).toBeUndefined()
   })
+  it('HAR-52: about one meeting, the model is given its id, so read_meeting and edit_notes need no guess', async () => {
+    const t = await rig({ script: [() => ({ text: 'Done.', calls: [] })] })
+    const id = t.library.current([{ kind: 'meeting', id: t.pricing.id }])
+    await t.chats.ask(id, 'Put a Chinese translation of the summary into My notes.').done
+    expect(t.sent[0].messages.at(-1)!.content).toContain(`This meeting's id, for the tools: ${t.pricing.id}`)
+  })
   it('HAR-04: about one meeting, the model can use the tools too', async () => {
     const t = await rig({ script: [
       () => ({ text: '', calls: [call('now', {})] }),

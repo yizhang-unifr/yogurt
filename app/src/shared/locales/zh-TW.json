@@ -922,5 +922,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "shell 需要 Docker，但這台電腦上沒有執行 Docker。",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "每場會議儲存為幾個 Markdown 檔案（摘要、你的筆記、逐字稿），並保持更新。適用於 Obsidian、Dropbox 和 Google 雲端硬碟。",
   "Suggested change to My notes of {title}": "建議修改 {title} 的我的筆記",
-  "Suggested change to the summary of {title}": "建議修改 {title} 的摘要"
+  "Suggested change to the summary of {title}": "建議修改 {title} 的摘要",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "模型的輸出在完成前被截斷，什麼都沒寫入。可以再試一次，或者要一段短一點的。"
 }

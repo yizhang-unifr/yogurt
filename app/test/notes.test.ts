@@ -689,6 +689,9 @@ describe('notes replaced from another app (MCP)', () => {
     expect(s.notes.replace(s.m.id, 'enhanced', '## From Claude')).toBe('saved')
     expect(s.store.notes(s.m.id)).toEqual({ mine: 'from Claude', enhanced: '## From Claude', edited: true })
     expect(s.sent.at(-1)).toMatchObject({ mine: 'from Claude', enhanced: '## From Claude' })
+    // HAR-55: the window is told what was replaced, so an open note shows the new text
+    expect(s.sent.at(-2)).toMatchObject({ mine: 'from Claude', replaced: { side: 'mine', from: 'typed here' } })
+    expect(s.sent.at(-1)).toMatchObject({ replaced: { side: 'enhanced', from: '' } })
     // the editor's next revision still saves
     expect(s.notes.setMine(s.m.id, 'typed again', 5).status).toBe('saved')
     expect(s.store.notes(s.m.id).mine).toBe('typed again')

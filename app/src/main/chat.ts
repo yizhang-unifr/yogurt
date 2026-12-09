@@ -127,11 +127,12 @@ export type History = Array<{ question: string; answer: string }>
  */
 export const chatPrefix = (context: string): string => context + '\n'
 
-export function chatPrompt(i: { context: string; question: string; history: History; recording: boolean; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string; /** web search is on: what the meeting lacks is searched for (HAR-45) */ web?: boolean }): string {
+export function chatPrompt(i: { context: string; question: string; history: History; recording: boolean; /** who Ask is: its model, the day (specs/004-ask-tools, HAR-41) */ about?: string; /** web search is on: what the meeting lacks is searched for (HAR-45) */ web?: boolean; /** with tools: the meeting's id for them (HAR-52) */ meetingId?: string }): string {
   return chatPrefix(i.context) + [
     '',
     ...(i.recording ? ['The meeting is still going on: the transcript is what has been said so far.'] : []),
     'Answer the question below about this meeting, for the person who recorded it ("You" in the transcript).',
+    ...(i.meetingId ? [`This meeting's id, for the tools: ${i.meetingId}`] : []),
     ...(i.history.length ? ['', 'Earlier in this chat:', ...i.history.flatMap((h) => ['<asked>', h.question, '</asked>', '<answered>', h.answer, '</answered>'])] : []),
     '',
     // after the transcript, not before it: the start stays the notes prompt's, so the model keeps the meeting read
@@ -239,7 +240,7 @@ export async function* ask(d: Deps, meetingId: string, question: string, history
       const { context, recent } = await prepare(d, llm, m, question, history, recording, box ? Math.min(16_000, Math.floor(llm.contextSize / 4)) : 0)
       if (signal.aborted) return
       o.onStep?.({ kind: 'reading', title: m.title })
-      const prompt = chatPrompt({ context, question, history: recent, recording, ...(box ? { web: box.tools.some((t) => t.name === 'web_search') } : { about: asked.about }) })
+      const prompt = chatPrompt({ context, question, history: recent, recording, ...(box ? { web: box.tools.some((t) => t.name === 'web_search'), meetingId: m.id } : { about: asked.about }) })
       const shown = (t: string) => { if (!signal.aborted) push(t) }
       // the engine ends an answer it is told to stop and returns what it had (no error)
       const answer = box

@@ -990,5 +990,6 @@
   "The shell needs Docker, which isn’t running on this computer.": "Le shell a besoin de Docker, qui ne tourne pas sur cet ordinateur.",
   "Each meeting is saved as Markdown files (summary, your notes, transcript) and kept up to date. Works with Obsidian, Dropbox and Google Drive.": "Chaque réunion est enregistrée en fichiers Markdown (résumé, vos notes, transcription) et tenue à jour. Fonctionne avec Obsidian, Dropbox et Google Drive.",
   "Suggested change to My notes of {title}": "Modification suggérée pour Mes notes de {title}",
-  "Suggested change to the summary of {title}": "Modification suggérée pour le résumé de {title}"
+  "Suggested change to the summary of {title}": "Modification suggérée pour le résumé de {title}",
+  "The model's reply was cut off before it finished, so nothing was written. Try again, or ask for a shorter piece.": "La réponse du modèle a été coupée avant la fin, donc rien n’a été écrit. Réessaie, ou demande un passage plus court."
 }
