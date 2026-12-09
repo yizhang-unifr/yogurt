@@ -50,3 +50,11 @@ describe('mergeNoteView: a note open on screen when it is written again for new 
     })
   })
 })
+
+describe('notes replaced by Ask or another app', () => {
+  it('HAR-55: the screen takes the new text when it still shows what was replaced; typing since keeps the typing', () => {
+    expect(mergeNoteView(view({ mine: '' }), view({ mine: '## 摘要', replaced: { side: 'mine', from: '' } })).view.mine).toBe('## 摘要')
+    expect(mergeNoteView(view({ mine: 'typed', enhanced: '## A' }), view({ mine: 'typed', enhanced: '## B', replaced: { side: 'enhanced', from: '## A' } })).view.enhanced).toBe('## B')
+    expect(mergeNoteView(view({ mine: 'typed since' }), view({ mine: '## 摘要', replaced: { side: 'mine', from: '' } })).view.mine).toBe('typed since')
+  })
+})

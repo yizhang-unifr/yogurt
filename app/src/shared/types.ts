@@ -484,6 +484,8 @@ export type NoteView = {
   rewrittenFrom?: string
   /** My notes were just changed from the iPhone: what they replaced, so an open editor with no edits since takes them */
   mineFrom?: string
+  /** Ask or another app replaced one side: the text it replaced, so an open note takes the new one (specs/004-ask-tools, HAR-55) */
+  replaced?: { side: 'mine' | 'enhanced'; from: string }
   /** latest acknowledged edit revision on each side; failed text is retained in main and overlaid above */
   saves?: Partial<Record<NoteSide, NoteSaveResult>>
 }
